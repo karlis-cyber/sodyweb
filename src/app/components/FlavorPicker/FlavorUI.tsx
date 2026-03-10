@@ -49,11 +49,11 @@ export function FlavorDetails({
       )}
 
       {/* Benefits Grid */}
-      <div className="flex flex-wrap justify-center md:justify-start gap-2 md:gap-3 max-w-[480px]">
+      <div className="flex flex-wrap justify-center md:justify-start gap-2 md:gap-3 max-w-[480px] px-6 md:px-0">
         {pills.map((pill) => (
           <div 
             key={pill}
-            className="bg-[#414141] px-3.5 py-1.5 md:px-5 md:py-2.5 rounded-full shadow-sm border-none outline-none"
+            className="bg-[#414141] px-4 py-2 md:px-5 md:py-2.5 rounded-full shadow-sm border-none outline-none"
           >
             <span className="font-['Decalotype:Bold',sans-serif] text-white/90 text-[13px] md:text-[16px] uppercase tracking-[-0.01em] leading-none block pt-[1px]">
               {pill}
@@ -67,17 +67,21 @@ export function FlavorDetails({
         <div className="hidden md:flex gap-4">
           <button 
             onClick={onPrev}
-            className="w-12 h-12 md:w-[50px] md:h-[50px] rounded-full bg-white border-2 border-transparent flex items-center justify-center text-black text-2xl hover:bg-black hover:text-white hover:border-white transition-all pointer-events-auto shadow-md"
+            className="w-[56px] h-[56px] rounded-full bg-white border-2 border-transparent flex items-center justify-center text-black hover:bg-black hover:text-white hover:border-white transition-all pointer-events-auto shadow-md"
             aria-label="Previous Flavor"
           >
-            <span className="mb-1 leading-none mr-0.5 md:mr-1 font-bold">‹</span>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className="mr-1">
+              <path d="M15 18L9 12L15 6" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round"/>
+            </svg>
           </button>
           <button 
             onClick={onNext}
-            className="w-12 h-12 md:w-[50px] md:h-[50px] rounded-full bg-white border-2 border-transparent flex items-center justify-center text-black text-2xl hover:bg-black hover:text-white hover:border-white transition-all pointer-events-auto shadow-md"
+            className="w-[56px] h-[56px] rounded-full bg-white border-2 border-transparent flex items-center justify-center text-black hover:bg-black hover:text-white hover:border-white transition-all pointer-events-auto shadow-md"
             aria-label="Next Flavor"
           >
-            <span className="mb-1 leading-none ml-0.5 md:ml-1 font-bold">›</span>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className="ml-1">
+              <path d="M9 18L15 12L9 6" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round"/>
+            </svg>
           </button>
         </div>
       </div>

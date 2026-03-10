@@ -308,20 +308,24 @@ export function FlavorScene({
       </Canvas>
 
       {/* Mobile Arrows positioned on the circle */}
-      <div className="absolute inset-x-0 top-1/2 -translate-y-1/2 flex items-center justify-between px-10 md:hidden pointer-events-none">
+      <div className="absolute inset-x-0 top-1/2 -translate-y-1/2 flex items-center justify-between px-8 md:hidden pointer-events-none">
         <button 
           onClick={onPrev}
-          className="w-10 h-10 rounded-full bg-white/90 flex items-center justify-center text-black text-xl pointer-events-auto active:scale-95 shadow-lg"
+          className="w-14 h-14 rounded-full bg-white flex items-center justify-center text-black pointer-events-auto active:scale-95 shadow-lg"
           aria-label="Previous flavor"
         >
-          <span className="mb-0.5 mr-0.5">‹</span>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className="mr-1">
+            <path d="M15 18L9 12L15 6" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round"/>
+          </svg>
         </button>
         <button 
           onClick={onNext}
-          className="w-10 h-10 rounded-full bg-white/90 flex items-center justify-center text-black text-xl pointer-events-auto active:scale-95 shadow-lg"
+          className="w-14 h-14 rounded-full bg-white flex items-center justify-center text-black pointer-events-auto active:scale-95 shadow-lg"
           aria-label="Next flavor"
         >
-          <span className="mb-0.5 ml-0.5">›</span>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className="ml-1">
+            <path d="M9 18L15 12L9 6" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round"/>
+          </svg>
         </button>
       </div>
     </div>

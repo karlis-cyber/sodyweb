@@ -1,0 +1,88 @@
+/* Load Decalotype for headlines */
+@font-face {
+	font-family: "Decalotype:Bold";
+	src: url('/src/assets/fonts/Decalotype-Bold.woff2') format('woff2');
+	font-weight: 700;
+	font-style: normal;
+	font-display: swap;
+}
+
+/* Load Neutral Sans variable font for body / regular text */
+@font-face {
+	font-family: "Neutral_Sans:Regular";
+	src: url('/src/assets/fonts/NeutralSansVF.woff2') format('woff2');
+	font-weight: 100 900;
+	font-style: normal;
+	font-display: swap;
+}
+
+/* Provide a Medium alias used in some components */
+@font-face {
+	font-family: "Neutral_Sans:Medium";
+	src: url('/src/assets/fonts/NeutralSansVF.woff2') format('woff2');
+	font-weight: 500;
+	font-style: normal;
+	font-display: swap;
+}
+
+/* Optional: set sensible base font fallback */
+:root {
+	--font-headline: "Decalotype:Bold", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+	--font-body: "Neutral_Sans:Regular", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+/* Headline reveal animation */
+@keyframes reveal-up {
+	from { opacity: 0; transform: translateY(18px); }
+	to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-reveal {
+	opacity: 0;
+	transform: translateY(18px);
+	animation-name: reveal-up;
+	animation-duration: 700ms;
+	animation-timing-function: cubic-bezier(.22,.1,.12,1);
+	animation-fill-mode: forwards;
+}
+
+/* Slight upward nudge for the large logo in the above-fold section */
+.abovefold-logo {
+		transform: translateY(0px);
+	transition: transform 260ms cubic-bezier(.22,.1,.12,1);
+}
+
+@media (min-width: 768px) {
+	.abovefold-logo {
+		transform: translateY(0px);
+	}
+}
+
+/* Simple Scale/Pulse Effect on Hover
+   - Targets rounded-[100px] buttons except the benefits table.
+   - Smooth scale up on hover, scale down on click.
+   - No color changes.
+*/
+[class*="rounded-[100px]"]:not([data-name="benefits-table"]) {
+	transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+	will-change: transform;
+}
+
+[class*="rounded-[100px]"]:not([data-name="benefits-table"]):hover {
+	transform: scale(1.06);
+	box-shadow: 0 10px 30px -4px rgba(0,0,0,0.15); /* Soft shadow on lift */
+	z-index: 10;
+}
+
+[class*="rounded-[100px]"]:not([data-name="benefits-table"]):active {
+	transform: scale(0.96);
+	transition-duration: 0.1s;
+}
+
+/* Explicitly reset the benefits table to have no pointer events or transformations if it happens to inherit something */
+[data-name="benefits-table"] {
+	transform: none !important;
+	transition: none !important;
+	box-shadow: none !important;
+	cursor: default !important;
+}
