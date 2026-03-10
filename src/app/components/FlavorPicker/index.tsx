@@ -55,6 +55,8 @@ export function FlavorPickerSection({ flavors, className = "bg-[#101010]", style
           flavorIndex={currentFlavor} 
           flavors={flavors}
           isChanging={isChanging}
+          onNext={nextFlavor}
+          onPrev={prevFlavor}
         />
       </div>
       

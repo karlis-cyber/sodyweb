@@ -264,11 +264,15 @@ function AnimatedLights() {
 export function FlavorScene({ 
   flavorIndex, 
   flavors,
-  isChanging
+  isChanging,
+  onNext,
+  onPrev
 }: { 
   flavorIndex: number; 
   flavors: FlavorData[];
   isChanging: boolean;
+  onNext?: () => void;
+  onPrev?: () => void;
 }) {
   const currentFlavor = flavors[flavorIndex];
 
@@ -302,6 +306,24 @@ export function FlavorScene({
 
         <Environment preset="city" />
       </Canvas>
+
+      {/* Mobile Arrows positioned on the circle */}
+      <div className="absolute inset-x-0 top-1/2 -translate-y-1/2 flex items-center justify-between px-10 md:hidden pointer-events-none">
+        <button 
+          onClick={onPrev}
+          className="w-10 h-10 rounded-full bg-white/90 flex items-center justify-center text-black text-xl pointer-events-auto active:scale-95 shadow-lg"
+          aria-label="Previous flavor"
+        >
+          <span className="mb-0.5 mr-0.5">‹</span>
+        </button>
+        <button 
+          onClick={onNext}
+          className="w-10 h-10 rounded-full bg-white/90 flex items-center justify-center text-black text-xl pointer-events-auto active:scale-95 shadow-lg"
+          aria-label="Next flavor"
+        >
+          <span className="mb-0.5 ml-0.5">›</span>
+        </button>
+      </div>
     </div>
   );
 }

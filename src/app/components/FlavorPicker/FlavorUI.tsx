@@ -63,7 +63,8 @@ export function FlavorDetails({
       </div>
 
       <div className="flex flex-col gap-6 md:gap-8 items-center md:items-start w-full">
-        <div className="flex gap-4">
+        {/* Navigation Arrows - Hidden on mobile as they are now in the 3D scene */}
+        <div className="hidden md:flex gap-4">
           <button 
             onClick={onPrev}
             className="w-12 h-12 md:w-[50px] md:h-[50px] rounded-full bg-white border-2 border-transparent flex items-center justify-center text-black text-2xl hover:bg-black hover:text-white hover:border-white transition-all pointer-events-auto shadow-md"
