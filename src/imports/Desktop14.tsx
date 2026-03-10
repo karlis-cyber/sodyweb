@@ -240,7 +240,7 @@ function AboveFoldSection() {
         style={{ 
           position: isMobile ? "absolute" : ("fixed" as any),
           top: isMobile ? "auto" : logoTop,
-          bottom: "40px",
+          bottom: isMobile ? "60px" : "40px",
           left: "50%",
           x: "-50%",
           y: 0,
@@ -251,11 +251,8 @@ function AboveFoldSection() {
         }}
         className="flex justify-center pointer-events-none"
       >
-        <div className="md:block hidden w-full h-full">
+        <div className="w-full h-full flex items-center justify-center">
           <Group4 logoWidth={isMobile ? dummyMotionValue : logoWidth} windowWidth={windowSize.w} />
-        </div>
-        <div className="md:hidden block w-full px-2 flex items-end justify-center h-full">
-          <img src={imgSodyStacked} alt="SODY" className="w-full max-w-none h-auto object-contain max-h-[60svh]" />
         </div>
       </motion.div>
     </div>
