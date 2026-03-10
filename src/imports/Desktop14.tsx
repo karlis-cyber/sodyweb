@@ -229,9 +229,9 @@ function AboveFoldSection() {
   const logoTranslateY = isMobile ? "-50%" : "0%";
 
   return (
-    <div className="bg-[#e5ef19] relative shrink-0 w-full h-[70svh] md:h-screen" data-name="above-fold-section">
+    <div className="bg-[#e5ef19] relative shrink-0 w-full h-[50svh] md:h-screen" data-name="above-fold-section">
       {/* Background/Navbar wrapper */}
-      <div className="fixed top-0 left-0 w-full p-6 md:p-8 lg:px-[60px] lg:py-[15px] z-[90]">
+      <div className="fixed top-0 left-0 w-full p-6 md:p-8 lg:px-[60px] lg:py-[15px] z-[150]">
         <NavBar />
       </div>
 
@@ -596,7 +596,7 @@ function Layer2() {
 
 function DecorativeElementCat() {
   return (
-    <div className="grid-cols-[max-content] grid-rows-[max-content] inline-grid leading-[0] pt-24 md:pt-0 mb-0 md:mb-[-170px] place-items-start relative shrink-0 scale-[0.4] md:scale-100 origin-top max-h-[500px] md:max-h-none" data-name="decorative-element-cat">
+    <div className="grid-cols-[max-content] grid-rows-[max-content] inline-grid leading-[0] pt-24 md:pt-0 mb-0 md:mb-[-170px] place-items-start relative shrink-0 scale-[0.6] md:scale-100 origin-top max-h-[500px] md:max-h-none" data-name="decorative-element-cat">
       <motion.div
         animate={{ scale: [1, 1.15, 1] }}
         transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
@@ -690,8 +690,8 @@ function Section() {
 function Frame() {
   return (
     <div className="content-stretch flex flex-col h-auto items-center not-italic relative shrink-0 text-center text-white uppercase w-fit gap-1">
-      <p className="font-['Neutral_Sans:Medium',sans-serif] leading-[normal] relative shrink-0 text-[10px] md:text-[clamp(10px,1.1vw,13px)] tracking-[-0.3444px]">FIBRE</p>
-      <p className="font-['Decalotype:Bold',sans-serif] leading-[0.84] relative shrink-0 text-[26px] md:text-[30px]">5.28G</p>
+      <p className="font-['Neutral_Sans:Medium',sans-serif] leading-[normal] relative shrink-0 text-[8px] md:text-[clamp(10px,1.1vw,13px)] tracking-[-0.3444px]">FIBRE</p>
+      <p className="font-['Decalotype:Bold',sans-serif] leading-[0.84] relative shrink-0 text-[18px] md:text-[30px]">5.28G</p>
     </div>
   );
 }
@@ -699,8 +699,8 @@ function Frame() {
 function Frame9() {
   return (
     <div className="content-stretch flex flex-col h-auto items-center not-italic relative shrink-0 text-center text-white uppercase w-fit gap-1">
-      <p className="font-['Neutral_Sans:Medium',sans-serif] leading-[normal] relative shrink-0 text-[10px] md:text-[clamp(10px,1.1vw,13px)] tracking-[-0.3444px]">LION’S MANE</p>
-      <p className="font-['Decalotype:Bold',sans-serif] leading-[0.84] relative shrink-0 text-[26px] md:text-[30px]">500MG</p>
+      <p className="font-['Neutral_Sans:Medium',sans-serif] leading-[normal] relative shrink-0 text-[8px] md:text-[clamp(10px,1.1vw,13px)] tracking-[-0.3444px]">LION’S MANE</p>
+      <p className="font-['Decalotype:Bold',sans-serif] leading-[0.84] relative shrink-0 text-[18px] md:text-[30px]">500MG</p>
     </div>
   );
 }
@@ -708,8 +708,8 @@ function Frame9() {
 function Frame10() {
   return (
     <div className="content-stretch flex flex-col h-auto items-center not-italic relative shrink-0 text-center text-white uppercase w-fit gap-1">
-      <p className="font-['Neutral_Sans:Medium',sans-serif] Fleetwood leading-[normal] relative shrink-0 text-[10px] md:text-[clamp(10px,1.1vw,13px)] tracking-[-0.3444px]">L-THEANINE</p>
-      <p className="font-['Decalotype:Bold',sans-serif] leading-[0.84] relative shrink-0 text-[26px] md:text-[30px]">100MG</p>
+      <p className="font-['Neutral_Sans:Medium',sans-serif] leading-[normal] relative shrink-0 text-[8px] md:text-[clamp(10px,1.1vw,13px)] tracking-[-0.3444px]">L-THEANINE</p>
+      <p className="font-['Decalotype:Bold',sans-serif] leading-[0.84] relative shrink-0 text-[18px] md:text-[30px]">100MG</p>
     </div>
   );
 }
@@ -717,8 +717,8 @@ function Frame10() {
 function Frame11() {
   return (
     <div className="content-stretch flex flex-col h-auto items-center not-italic relative shrink-0 text-center text-white uppercase w-fit gap-1">
-      <p className="font-['Neutral_Sans:Medium',sans-serif] leading-[normal] relative shrink-0 text-[10px] md:text-[clamp(10px,1.1vw,13px)] tracking-[-0.3444px]">CAFFEINE</p>
-      <p className="font-['Decalotype:Bold',sans-serif] leading-[0.84] relative shrink-0 text-[26px] md:text-[30px]">100MG</p>
+      <p className="font-['Neutral_Sans:Medium',sans-serif] leading-[normal] relative shrink-0 text-[8px] md:text-[clamp(10px,1.1vw,13px)] tracking-[-0.3444px]">CAFFEINE</p>
+      <p className="font-['Decalotype:Bold',sans-serif] leading-[0.84] relative shrink-0 text-[18px] md:text-[30px]">100MG</p>
     </div>
   );
 }
@@ -726,15 +726,15 @@ function Frame11() {
 function Frame12() {
   return (
     <div className="content-stretch flex flex-col h-[29.522px] items-center not-italic relative shrink-0 text-center text-white uppercase w-[52.894px]">
-      <p className="font-['Neutral_Sans:Medium',sans-serif] leading-[normal] relative shrink-0 text-[8.611px] tracking-[-0.3444px]">FIBRE</p>
-      <p className="font-['Decalotype:Bold',sans-serif] leading-[0.84] relative shrink-0 text-[22.757px]">5.28G</p>
+      <p className="font-['Neutral_Sans:Medium',sans-serif] leading-[normal] relative shrink-0 text-[8px] tracking-[-0.3444px]">FIBRE</p>
+      <p className="font-['Decalotype:Bold',sans-serif] leading-[0.84] relative shrink-0 text-[18px]">5.28G</p>
     </div>
   );
 }
 
 function BenefitsTable() {
   return (
-    <div className="bg-[#2B2B2B] border-[2px] border-white content-stretch flex gap-6 md:gap-[clamp(30px,4.5vw,60px)] items-center px-6 md:px-[clamp(30px,4vw,60px)] py-[10px] md:py-[clamp(8px,1vw,16px)] relative rounded-[80px] md:rounded-[100px] flex-wrap justify-center md:flex-nowrap" data-name="benefits-table">
+    <div className="bg-[#2B2B2B] border-[2px] border-white content-stretch flex gap-3 md:gap-[clamp(30px,4.5vw,60px)] items-center px-4 md:px-[clamp(30px,4vw,60px)] py-[10px] md:py-[clamp(8px,1vw,16px)] relative rounded-[80px] md:rounded-[100px] flex-nowrap justify-center" data-name="benefits-table">
       <Frame />
       <Frame9 />
       <Frame10 />
@@ -999,6 +999,15 @@ function BenefitsWrap() {
     offset: ["start end", "end start"]
   });
 
+  const [isMobile, setIsMobile] = React.useState(false);
+  
+  React.useEffect(() => {
+    const checkMobile = () => setIsMobile(window.innerWidth < 768);
+    checkMobile();
+    window.addEventListener("resize", checkMobile);
+    return () => window.removeEventListener("resize", checkMobile);
+  }, []);
+
   const gap = useTransform(scrollYProgress, [0, 0.4, 0.6, 1], ["-2vw", "0vw", "1.5vw", "4vw"]);
   const springGap = useSpring(gap, { stiffness: 100, damping: 30, restDelta: 0.001 });
 
@@ -1016,9 +1025,13 @@ function BenefitsWrap() {
 
   return (
     <div ref={containerRef} className="relative w-full overflow-visible z-50 flex justify-center -mt-[120px] md:-mt-[170px] mb-[100px] md:mb-[280px]" data-name="benefits-wrap">
-      <div className="grid grid-cols-1 md:flex md:flex-row md:flex-nowrap justify-items-center justify-center items-center gap-3 md:gap-4 lg:gap-8 w-full max-w-[500px] md:max-w-none md:w-fit px-10 md:px-10 lg:px-20">
+      <div className="grid grid-cols-1 md:flex md:flex-row md:flex-nowrap justify-items-center justify-center items-center gap-6 md:gap-4 lg:gap-8 w-full max-w-[500px] md:max-w-none md:w-fit px-10 md:px-10 lg:px-20">
         <motion.div 
-          style={{ x: smoothX1 }}
+          style={{ x: isMobile ? 0 : smoothX1 }}
+          initial={isMobile ? { opacity: 0, y: 30 } : false}
+          whileInView={isMobile ? { opacity: 1, y: 0 } : false}
+          viewport={{ once: true, margin: "-10% 0px" }}
+          transition={isMobile ? { duration: 0.8, delay: 0, ease: [0.21, 0.47, 0.32, 0.98] } : undefined}
           className="flex md:aspect-[286/350] items-center justify-center relative shrink-0 w-full md:w-[clamp(260px,28vw,320px)]"
         >
           <div className="flex-none size-full md:rotate-[-4.68deg]">
@@ -1026,7 +1039,11 @@ function BenefitsWrap() {
           </div>
         </motion.div>
         <motion.div 
-          style={{ x: smoothX2 }}
+          style={{ x: isMobile ? 0 : smoothX2 }}
+          initial={isMobile ? { opacity: 0, y: 30 } : false}
+          whileInView={isMobile ? { opacity: 1, y: 0 } : false}
+          viewport={{ once: true, margin: "-10% 0px" }}
+          transition={isMobile ? { duration: 0.8, delay: 0.1, ease: [0.21, 0.47, 0.32, 0.98] } : undefined}
           className="flex md:aspect-[286/350] items-center justify-center relative shrink-0 w-full md:w-[clamp(260px,28vw,320px)]"
         >
           <div className="flex-none size-full md:rotate-[6.6deg]">
@@ -1034,7 +1051,11 @@ function BenefitsWrap() {
           </div>
         </motion.div>
         <motion.div 
-          style={{ x: smoothX3 }}
+          style={{ x: isMobile ? 0 : smoothX3 }}
+          initial={isMobile ? { opacity: 0, y: 30 } : false}
+          whileInView={isMobile ? { opacity: 1, y: 0 } : false}
+          viewport={{ once: true, margin: "-10% 0px" }}
+          transition={isMobile ? { duration: 0.8, delay: 0.2, ease: [0.21, 0.47, 0.32, 0.98] } : undefined}
           className="flex md:aspect-[286/350] items-center justify-center relative shrink-0 w-full md:w-[clamp(260px,28vw,320px)]"
         >
           <div className="flex-none size-full md:rotate-[-6.3deg]">
@@ -1042,7 +1063,11 @@ function BenefitsWrap() {
           </div>
         </motion.div>
         <motion.div 
-          style={{ x: smoothX4 }}
+          style={{ x: isMobile ? 0 : smoothX4 }}
+          initial={isMobile ? { opacity: 0, y: 30 } : false}
+          whileInView={isMobile ? { opacity: 1, y: 0 } : false}
+          viewport={{ once: true, margin: "-10% 0px" }}
+          transition={isMobile ? { duration: 0.8, delay: 0.3, ease: [0.21, 0.47, 0.32, 0.98] } : undefined}
           className="flex md:aspect-[286/350] items-center justify-center relative shrink-0 w-full md:w-[clamp(260px,28vw,320px)]"
         >
           <div className="flex-none size-full md:rotate-[5.12deg]">
@@ -1056,9 +1081,9 @@ function BenefitsWrap() {
 
 function PriceTag() {
   return (
-    <div className="bg-white content-stretch flex items-center justify-center px-[18px] py-[8px] relative rounded-[5px] shrink-0" data-name="price-tag">
+    <div className="bg-white content-stretch flex items-center justify-center px-[12px] md:px-[18px] py-[6px] md:py-[8px] relative rounded-[5px] shrink-0 w-fit" data-name="price-tag">
       <div aria-hidden="true" className="absolute border-2 border-solid border-white inset-0 pointer-events-none rounded-[5px]" />
-      <p className="font-['Decalotype:Bold',sans-serif] h-[22px] leading-none not-italic relative shrink-0 text-[20px] text-center text-black tracking-[-0.2px] uppercase w-[80px] whitespace-pre-wrap">FROM 2.95</p>
+      <p className="font-['Decalotype:Bold',sans-serif] leading-none not-italic relative shrink-0 text-[16px] md:text-[20px] text-center text-black tracking-[-0.2px] uppercase whitespace-nowrap">FROM 2.95</p>
     </div>
   );
 }
@@ -1126,9 +1151,9 @@ function FlavoursWrap() {
 
 function PriceTag1() {
   return (
-    <div className="bg-white content-stretch flex items-center justify-center px-[18px] py-[8px] relative rounded-[5px] shrink-0" data-name="price-tag">
+    <div className="bg-white content-stretch flex items-center justify-center px-[12px] md:px-[18px] py-[6px] md:py-[8px] relative rounded-[5px] shrink-0 w-fit" data-name="price-tag">
       <div aria-hidden="true" className="absolute border-2 border-solid border-white inset-0 pointer-events-none rounded-[5px]" />
-      <p className="font-['Decalotype:Bold',sans-serif] h-[22px] leading-none not-italic relative shrink-0 text-[20px] text-center text-black tracking-[-0.2px] uppercase w-[80px] whitespace-pre-wrap">FROM 2.95</p>
+      <p className="font-['Decalotype:Bold',sans-serif] leading-none not-italic relative shrink-0 text-[16px] md:text-[20px] text-center text-black tracking-[-0.2px] uppercase whitespace-nowrap">FROM 2.95</p>
     </div>
   );
 }
@@ -1196,9 +1221,9 @@ function FlavoursWrap1() {
 
 function PriceTag2() {
   return (
-    <div className="bg-white content-stretch flex items-center justify-center px-[18px] py-[8px] relative rounded-[5px] shrink-0" data-name="price-tag">
+    <div className="bg-white content-stretch flex items-center justify-center px-[12px] md:px-[18px] py-[6px] md:py-[8px] relative rounded-[5px] shrink-0 w-fit" data-name="price-tag">
       <div aria-hidden="true" className="absolute border-2 border-solid border-white inset-0 pointer-events-none rounded-[5px]" />
-      <p className="font-['Decalotype:Bold',sans-serif] h-[22px] leading-none not-italic relative shrink-0 text-[20px] text-center text-black tracking-[-0.2px] uppercase w-[80px] whitespace-pre-wrap">FROM 2.95</p>
+      <p className="font-['Decalotype:Bold',sans-serif] leading-none not-italic relative shrink-0 text-[16px] md:text-[20px] text-center text-black tracking-[-0.2px] uppercase whitespace-nowrap">FROM 2.95</p>
     </div>
   );
 }
@@ -1284,7 +1309,7 @@ function Button2() {
 
 function ContentWrap1() {
   return (
-    <div className="content-stretch flex flex-col gap-[20px] md:gap-[30px] items-center px-6 md:px-0 pt-10 md:pt-0 relative shrink-0 w-full md:max-w-[65%]" data-name="content-wrap">
+    <div className="content-stretch flex flex-col gap-[20px] md:gap-[30px] items-center px-6 md:px-0 pt-0 md:pt-0 relative shrink-0 w-full md:max-w-[65%]" data-name="content-wrap">
       <FadeInView>
         <h2 className="font-['Decalotype:Bold',sans-serif] leading-[0.9] min-w-full not-italic relative shrink-0 text-[48px] md:text-[80px] lg:text-[100px] text-black text-center tracking-[-0.02em] uppercase w-full whitespace-pre-wrap">TESTED ON HUMANS</h2>
       </FadeInView>
@@ -1347,7 +1372,7 @@ function ScrollingInstagramVideos() {
           {items.map((item, index) => (
             <div 
               key={index} 
-              className={`${item.width} ${item.height} ${item.rotation} shrink-0 mx-4 md:mx-[-5px] transition-transform hover:scale-105 hover:z-30 duration-300 relative transform-gpu will-change-transform`}
+              className={`${item.width} ${item.height} ${item.rotation} shrink-0 mx-0 md:mx-[-5px] transition-transform hover:scale-105 hover:z-30 duration-300 relative transform-gpu will-change-transform`}
             >
               <InstagramVideoWrap imageUrl={item.video.url} username={item.video.user} />
               {item.hasCat && (
@@ -1366,7 +1391,7 @@ function ScrollingInstagramVideos() {
           {items.map((item, index) => (
             <div 
               key={`dup-${index}`} 
-              className={`${item.width} ${item.height} ${item.rotation} shrink-0 mx-4 md:mx-[-5px] transition-transform hover:scale-105 hover:z-30 duration-300 relative transform-gpu will-change-transform`}
+              className={`${item.width} ${item.height} ${item.rotation} shrink-0 mx-0 md:mx-[-5px] transition-transform hover:scale-105 hover:z-30 duration-300 relative transform-gpu will-change-transform`}
             >
               <InstagramVideoWrap imageUrl={item.video.url} username={item.video.user} />
               {item.hasCat && (
