@@ -4,10 +4,7 @@ import imgDecorativeCatElement from "../assets/724dcae147ed28b987341d3b52d8dd6a7
 import imgCatSpriteSheet from "../assets/cat-sprite-sheet.png";
 import imgSodyStacked from "../assets/SODY_STACKED.svg";
 import imgSodyHead from "../assets/SODY_HEAD.svg";
-import iconNaturalCaffeine from "../assets/natural-caffeine.svg";
-import iconNoootropics from "../assets/nootropics.svg";
-import iconFortifiedNutrition from "../assets/fortified-nutrition.svg";
-import iconRealFruits from "../assets/real-fruits.svg";
+
 import { motion, useScroll, useTransform, useVelocity, useAnimationFrame, useSpring, useMotionValue } from "motion/react";
 import { useInView } from "react-intersection-observer";
 import { CatCursorAnimation } from "../app/components/CatCursorAnimation";
@@ -28,8 +25,8 @@ function FadeInView({ children, className = "" }: { children: React.ReactNode, c
       initial={{ opacity: 0, y: 30 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-10% 0px" }}
-      transition={{ 
-        duration: 0.8, 
+      transition={{
+        duration: 0.8,
         ease: PREMIUM_EASE // Custom cubic-bezier for premium feel
       }}
       className={className}
@@ -39,36 +36,76 @@ function FadeInView({ children, className = "" }: { children: React.ReactNode, c
   );
 }
 
+const SHARED_NUTRITION = [
+  { nutrient: "Energy", value: "78 kJ / 19 kcal" },
+  { nutrient: "Fat", value: "0 g" },
+  { nutrient: "of which saturates", value: "0 g", indent: true },
+  { nutrient: "Carbohydrate", value: "5.5 g" },
+  { nutrient: "of which sugars", value: "3.9 g", indent: true },
+  { nutrient: "Fibre", value: "1.6 g" },
+  { nutrient: "Protein", value: "0 g" },
+  { nutrient: "Salt", value: "0.1 g" },
+];
+
+const MANGO_NUTRITION = [
+  { nutrient: "Energy", value: "78 kJ / 19 kcal" },
+  { nutrient: "Fat", value: "0 g" },
+  { nutrient: "of which saturates", value: "0 g", indent: true },
+  { nutrient: "Carbohydrate", value: "5.6 g" },
+  { nutrient: "of which sugars", value: "3.9 g", indent: true },
+  { nutrient: "Fibre", value: "1.7 g" },
+  { nutrient: "Protein", value: "0 g" },
+  { nutrient: "Salt", value: "0.1 g" },
+];
+
 const MOCK_FLAVORS = [
   {
     name: "YUZU BURST",
     price: "$2.99",
-    description: "Refreshing dose of yuzu - our least sweet flavour - perfect as a refreshing drink.",
+    description: "Sophisticated and crisp. A refreshing dose of yuzu with a hint of juniper. Shakes you up and keeps you moving.",
     model_url: "/models/sody_can.glb",
     color: "#E4ED20",
     label_url: "/textures/yuzu_base.png",
     metallic_url: "/textures/yuzu_metallic.png",
-    roughness_url: "/textures/yuzu_roughness.png"
-  },
-  {
-    name: "MANGO DASH",
-    price: "$2.99",
-    description: "Tropical mango blast - perfectly balanced sweetness for an energetic lift.",
-    model_url: "/models/sody_can.glb", 
-    color: "#FFBB12",
-    label_url: "/textures/mango_base.png",
-    metallic_url: "/textures/mango_metallic.png",
-    roughness_url: "/textures/mango_roughness.png"
+    roughness_url: "/textures/yuzu_roughness.png",
+    sweetness: 1,
+    ingredients: {
+      list: "Water, pear juice, yuzu juice (2%), dietary fibre (polydextrose, fibre of plant origin: soluble maize fibre, chicory fibre), lemon juice, lime juice, apple cider vinegar, sea salt, Lion\u2019s Mane mushroom extract, green tea extract, Guayusa extract, matcha powder, vitamin blend (vitamin E (1.82 mg), thiamine (0.17 mg), riboflavin (0.21 mg), niacin (2.42 mg), pantothenic acid (0.91 mg), vitamin B6 (0.21 mg), biotin (7.6 \u00B5g), folic acid (30 \u00B5g), vitamin B12 (0.38 \u00B5g), vitamin C (12.1 mg)), carbon dioxide.",
+      storage: "Store at: +2\u00B0C..+25\u00B0C."
+    },
+    nutritionFacts: SHARED_NUTRITION
   },
   {
     name: "PASSION FLOW",
     price: "$2.99",
-    description: "Exotic passionfruit - tart and tangy for ultimate clarity and calm focus.",
+    description: "The crowd pleaser. An exotic burst of passion fruit that's perfectly tart and tangy for your daily shenanigans.",
     model_url: "/models/sody_can.glb",
-    color: "#C8A0D0",
+    color: "#CA80D9",
     label_url: "/textures/passion_base.png",
     metallic_url: "/textures/passion_metallic.png",
-    roughness_url: "/textures/passion_roughness.png"
+    roughness_url: "/textures/passion_roughness.png",
+    sweetness: 2,
+    ingredients: {
+      list: "Water, pear juice, passion fruit juice (4%), dietary fibre (polydextrose, fibre of plant origin: soluble maize fibre, chicory fibre), apple cider vinegar, sea salt, Lion\u2019s Mane mushroom extract, green tea extract, Guayusa extract, matcha powder, lemongrass, vitamin blend (vitamin E (1.82 mg), thiamine (0.17 mg), riboflavin (0.21 mg), niacin (2.42 mg), pantothenic acid (0.91 mg), vitamin B6 (0.21 mg), biotin (7.6 \u00B5g), folic acid (30 \u00B5g), vitamin B12 (0.38 \u00B5g), vitamin C (12.1 mg)), carbon dioxide.",
+      storage: "Store at: +2\u00B0C..+25\u00B0C."
+    },
+    nutritionFacts: SHARED_NUTRITION
+  },
+  {
+    name: "MANGO DASH",
+    price: "$2.99",
+    description: "A guilt-free treat. Tropical mango blast with perfectly balanced sweetness for a sustained, happy lift.",
+    model_url: "/models/sody_can.glb",
+    color: "#FFBB12",
+    label_url: "/textures/mango_base.png",
+    metallic_url: "/textures/mango_metallic.png",
+    roughness_url: "/textures/mango_roughness.png",
+    sweetness: 3,
+    ingredients: {
+      list: "Water, pear juice, mango puree (6%), dietary fibre (polydextrose, fibre of plant origin: soluble maize fibre, chicory fibre), apple cider vinegar, sea salt, Lion\u2019s Mane mushroom extract, green tea extract, Guayusa extract, matcha powder, vitamin blend (vitamin E (1.82 mg), thiamine (0.17 mg), riboflavin (0.21 mg), niacin (2.42 mg), pantothenic acid (0.91 mg), vitamin B6 (0.21 mg), biotin (7.6 \u00B5g), folic acid (30 \u00B5g), vitamin B12 (0.38 \u00B5g), vitamin C (12.1 mg)), carbon dioxide.",
+      storage: "Store at: +2\u00B0C..+25\u00B0C."
+    },
+    nutritionFacts: MANGO_NUTRITION
   }
 ];
 
@@ -80,28 +117,29 @@ function NavBarItemsWrap() {
 
   return (
     <div className="flex items-center" data-name="nav-bar-items-wrap">
-      <motion.img 
+      <motion.img
         style={{ rotate: smoothRotation }}
-        src={imgSodyHead} 
-        alt="Sody" 
-        className="w-[84px] h-auto md:w-[100px] object-contain" 
+        src={imgSodyHead}
+        alt="Sody"
+        className="w-[84px] h-auto md:w-[100px] object-contain"
       />
     </div>
   );
 }
 
 function MainButton() {
-  const handleWoltClick = () => {
-    window.open('https://wolt.com', '_blank', 'noopener,noreferrer');
-  };
-
   return (
-    <div 
-      onClick={handleWoltClick}
-      className="bg-black cursor-pointer hover:bg-neutral-800 transition-colors content-stretch flex items-center justify-center px-6 md:px-[32px] py-3 md:py-[16px] relative rounded-[100px] shrink-0" 
+    <div
+      className="bg-black cursor-pointer group content-stretch flex items-center justify-center px-6 md:px-[32px] py-3 md:py-[16px] relative rounded-[100px] shrink-0"
       data-name="main-button"
     >
-      <p className="font-primary leading-none not-italic relative shrink-0 text-[14px] md:text-[20px] text-center text-white tracking-[-0.2px] uppercase">VISIT STORE</p>
+      <p className="font-primary leading-none not-italic relative shrink-0 text-[14px] md:text-[16px] text-center text-white tracking-[-0.2px] uppercase transition-transform duration-150 group-hover:scale-95">SODY STORE</p>
+      <div className="absolute -bottom-12 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity duration-150 pointer-events-none">
+        <div className="relative bg-[#FFBB12] text-black text-[14px] md:text-[16px] font-primary px-3 py-1.5 rounded-lg whitespace-nowrap tracking-wide">
+          VERY SOON™
+          <div className="absolute -top-[6px] left-1/2 -translate-x-1/2 w-0 h-0 border-l-[6px] border-l-transparent border-r-[6px] border-r-transparent border-b-[6px] border-b-[#FFBB12]" />
+        </div>
+      </div>
     </div>
   );
 }
@@ -112,7 +150,7 @@ function HeroNewsletter() {
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setStatus('loading');
-    
+
     const form = e.currentTarget;
     const formData = new FormData(form);
     const url = form.action;
@@ -141,39 +179,39 @@ function HeroNewsletter() {
   }
 
   return (
-    <div className="flex flex-col items-center gap-4 w-full max-w-[600px] px-8 md:px-6 relative z-[200]">
+    <div className="flex flex-col items-center gap-8 w-full max-w-[600px] px-8 md:px-6 relative z-[200]">
       <div className="flex flex-col text-center">
-        <p className="font-secondary-regular leading-[1.4] text-[16px] md:text-[20px] text-black tracking-[-0.8px]">
-          The functional blend that fueled Sody Search Party is now yours (almost). <br className="hidden md:block" />
-          Drop your e-mail to get on our first batch - with a sweet offer, of course.
+        <p className="font-secondary-regular leading-[1.4] text-[16px] md:text-[16px] text-black tracking-normal">
+          The fuel behind the Sody Search Party is now yours (almost). <br className="hidden md:block" />
+          <span className="font-semibold">Drop your e-mail to get on the first batch.</span>
         </p>
       </div>
-      
-      <form 
+
+      <form
         onSubmit={handleSubmit}
-        action="https://script.google.com/macros/s/AKfycbwqVpVEtYb8X7-PxVWWKnnJot_XrBkevxwnuqp1rKvzDMPZ7029kvM2wz7XnE2pNoieoQ/exec" 
+        action="https://script.google.com/macros/s/AKfycbwqVpVEtYb8X7-PxVWWKnnJot_XrBkevxwnuqp1rKvzDMPZ7029kvM2wz7XnE2pNoieoQ/exec"
         method="POST"
         className="flex flex-col items-center gap-4 w-full justify-center"
       >
         <div className="relative w-full max-w-[400px]">
-          <input 
-            type="email" 
+          <input
+            type="email"
             name="email"
             required
             disabled={status === 'loading'}
             placeholder={status === 'loading' ? "Sending..." : "meow@sodysodas.com"}
-            className="w-full h-[56px] bg-white border-none rounded-full px-8 py-4 text-black placeholder-black/30 font-secondary-regular text-[16px] md:text-[20px] tracking-[-0.8px] text-left focus:outline-none focus:ring-2 focus:ring-black/10 transition-all disabled:opacity-50"
+            className="w-full h-[56px] bg-white border-none rounded-full px-8 py-4 text-black placeholder-black/30 font-secondary-regular text-[16px] md:text-[16px] tracking-normal text-left focus:outline-none focus:ring-2 focus:ring-black/10 transition-all disabled:opacity-50"
           />
-          <button 
+          <button
             type="submit"
             disabled={status === 'loading'}
-            className="absolute right-[6px] top-1/2 -translate-y-1/2 bg-black cursor-pointer hover:bg-neutral-700 transition-colors flex items-center justify-center w-[44px] h-[44px] rounded-full shrink-0 border-none disabled:bg-neutral-600 z-10"
+            className="absolute right-[6px] top-1/2 -translate-y-1/2 bg-black cursor-pointer group/arrow flex items-center justify-center w-[44px] h-[44px] rounded-full shrink-0 border-none disabled:bg-neutral-600 z-10"
           >
             {status === 'loading' ? (
               <span className="text-white text-[12px]">...</span>
             ) : (
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="white" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"/>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className="transition-transform duration-150 group-hover/arrow:translate-x-[2px]">
+                <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="white" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
             )}
           </button>
@@ -196,115 +234,20 @@ function NavBar() {
 }
 
 function Group4({ logoWidth, windowWidth, isHovered, setIsHovered }: { logoWidth?: any, windowWidth?: number, isHovered?: boolean, setIsHovered?: (v: boolean) => void }) {
-  // Calculate relative progress of shrinking (0 at start, 1 at docked)
-  // We use a simplified mapping for the internal cat animation
-  const initialLogoWidth = (windowWidth || 1200) * 0.9;
-
-  // Use a fallback to avoid crash if logoWidth is undefined (though it should be provided)
-  const motionLogoWidth = logoWidth || initialLogoWidth;
-
-  // Manual transform for scroll-based movement
-  const scrollCatX = useTransform(
-    motionLogoWidth, 
-    [initialLogoWidth, 150], 
-    [20, 200]
-  );
-  
-  const catOpacity = useTransform(
-    motionLogoWidth, 
-    [initialLogoWidth, 300], 
-    [1, 0]
-  );
-
-  // Using a MotionValue for the hover offset to avoid spring conflicts with the transform style
-  const hoverX = useMotionValue(20);
-  const springHoverX = useSpring(hoverX, { stiffness: 200, damping: 25, restDelta: 0.001 });
-
-  // Use a derived MotionValue that blends smoothly between scroll and hover states
-  const combinedX = useTransform(
-    [springHoverX, scrollCatX],
-    ([latestSpringX, latestScrollX]: any) => {
-      // If we are hovered, we want to gradually transition to the spring value
-      // But for a truly "seamless" handoff, we simply use the spring value
-      // since we sync its target in the useEffect below.
-      return latestSpringX;
-    }
-  );
-
-  React.useEffect(() => {
-    // When NOT hovered, we sync the hoverX target to the scroll-based position
-    // so that the spring literally "starts" from where the scroll-cat currently is.
-    if (!isHovered) {
-      hoverX.set(scrollCatX.get());
-    } else {
-      hoverX.set(-20); // The "peek out" target
-    }
-  }, [isHovered, hoverX, scrollCatX]);
-
   return (
     <div className="h-auto aspect-[1322.75/351] relative shrink-0 w-full max-w-none">
       <svg className="absolute block size-full" fill="none" viewBox="0 0 1322.75 351" preserveAspectRatio="xMidYMax meet">
         <g id="Group 57">
           <path d={svgPaths.p2b1c5a00} fill="var(--fill-0, black)" id="Vector" />
           <path d={svgPaths.p30671800} fill="var(--fill-0, black)" id="Vector_2" />
-          <motion.g 
-            clipPath="url(#clip0_1_585)" 
-            id="Vector_layer" 
-            style={{ 
-              x: combinedX, 
-              opacity: catOpacity,
-              scale: 0.8 
-            }}
-            animate={{ 
-              rotate: isHovered ? -5 : 0,
-              y: isHovered ? -2 : 0
-            }}
-            transition={{ type: "spring", stiffness: 200, damping: 25 }}
-          >
-            <path d={svgPaths.pfa26cb0} fill="var(--fill-0, white)" id="Vector_3" />
-            <path d={svgPaths.p327c9a80} fill="var(--fill-0, white)" id="Vector_4" />
-            <path d={svgPaths.p2cc3d700} fill="var(--fill-0, white)" id="Vector_5" />
-            <path d={svgPaths.p28193980} fill="var(--fill-0, white)" id="Vector_6" />
-            <path d={svgPaths.p218b4c80} fill="var(--fill-0, white)" id="Vector_7" />
-            <path d={svgPaths.p38897500} fill="var(--fill-0, white)" id="Vector_8" />
-            <path d={svgPaths.p37dab700} fill="var(--fill-0, white)" id="Vector_9" />
-            <path d={svgPaths.p2161dc00} fill="var(--fill-0, white)" id="Vector_10" />
-            <g id="Group">
-              <path d={svgPaths.p28bb5400} fill="var(--fill-0, black)" id="Vector_11" />
-              <path d={svgPaths.p29f56df0} fill="var(--fill-0, black)" id="Vector_12" />
-              <path d={svgPaths.p245c4e72} fill="var(--fill-0, black)" id="Vector_13" />
-              <path d={svgPaths.p3cd53200} fill="var(--fill-0, black)" id="Vector_14" />
-              <path d={svgPaths.p2de00f00} fill="var(--fill-0, black)" id="Vector_15" />
-              <path d={svgPaths.p364d6920} fill="var(--fill-0, black)" id="Vector_16" />
-              <path d={svgPaths.p34328700} fill="var(--fill-0, black)" id="Vector_17" />
-              <path d={svgPaths.pba18d80} fill="var(--fill-0, black)" id="Vector_18" />
-              <path d={svgPaths.p1ae89d00} fill="var(--fill-0, black)" id="Vector_19" />
-              <path d={svgPaths.pdac4a80} fill="var(--fill-0, black)" id="Vector_20" />
-              <path d={svgPaths.p3717eb00} fill="var(--fill-0, black)" id="Vector_21" />
-              <path d={svgPaths.p9e49e80} fill="var(--fill-0, black)" id="Vector_22" />
-              <path d={svgPaths.p3efe3400} fill="var(--fill-0, black)" id="Vector_23" />
-              <path d={svgPaths.p3a880c00} fill="var(--fill-0, black)" id="Vector_24" />
-              <path d={svgPaths.pc5b6c80} fill="var(--fill-0, black)" id="Vector_25" />
-              <path d={svgPaths.p3d391f00} fill="var(--fill-0, black)" id="Vector_26" />
-              <path d={svgPaths.p25af3080} fill="var(--fill-0, black)" id="Vector_27" />
-              <path d={svgPaths.p2333fb80} fill="var(--fill-0, black)" id="Vector_28" />
-            </g>
-          </motion.g>
-          <path 
-            d={svgPaths.p7febf80} 
-            fill="var(--fill-0, black)" 
-            id="Vector_29" 
+          <path
+            d={svgPaths.p7febf80}
+            fill="var(--fill-0, black)"
+            id="Vector_29"
             className="pointer-events-auto cursor-default"
-            onMouseEnter={() => setIsHovered?.(true)}
-            onMouseLeave={() => setIsHovered?.(false)}
           />
           <path d={svgPaths.p2468b000} fill="var(--fill-0, black)" id="Vector_30" />
         </g>
-        <defs>
-          <clipPath id="clip0_1_585">
-            <rect fill="white" height="151" transform="translate(602.488 139.138) rotate(-10.1323)" width="177" />
-          </clipPath>
-        </defs>
       </svg>
     </div>
   );
@@ -315,7 +258,7 @@ function AboveFoldSection() {
   const dummyMotionValue = useMotionValue(0);
   const [windowSize, setWindowSize] = React.useState({ h: 800, w: 1200 });
   const [isHovered, setIsHovered] = React.useState(false);
-  
+
   React.useEffect(() => {
     const handleResize = () => {
       setWindowSize({ h: window.innerHeight, w: window.innerWidth });
@@ -328,13 +271,13 @@ function AboveFoldSection() {
   const logoHeight = (351 / 1322) * (windowSize.w * 0.9);
   // The logo starts at the bottom of 100vh, minus the bottom padding (100px)
   const logoInitialTop = windowSize.h - logoHeight - 100;
-  
+
   // To eliminate the glitch, we keep the logo FIXED from the very beginning.
   // We just animate its 'top' property to match the scroll until it hits the target.
   const NAVBAR_TOP = 30;
   const AT_TOP_THRESHOLD = logoInitialTop - NAVBAR_TOP;
   // Increase SHRINK_DURATION to slow down the transition (from 400 to 600px of scroll)
-  const SHRINK_DURATION = 600; 
+  const SHRINK_DURATION = 600;
   const SHRINK_END = AT_TOP_THRESHOLD + SHRINK_DURATION;
 
   // 1. Position: ALWAYS fixed to avoid layout state switching
@@ -349,10 +292,10 @@ function AboveFoldSection() {
   // Increase SHRINK_DURATION to allow more space for the "delay" feel at the end.
   const FINAL_WIDTH = 150;
   const logoWidthTranslate = useTransform(
-    scrollY, 
-    [AT_TOP_THRESHOLD, SHRINK_END], 
-    [windowSize.w * 0.9, FINAL_WIDTH], 
-    { 
+    scrollY,
+    [AT_TOP_THRESHOLD, SHRINK_END],
+    [windowSize.w * 0.9, FINAL_WIDTH],
+    {
       clamp: true,
       ease: (v) => 1 - (1 - v) * (1 - v)
     }
@@ -374,8 +317,8 @@ function AboveFoldSection() {
       <HeroNewsletter />
 
       {/* The Animated Logo (Fixed from start to end) */}
-      <motion.div 
-        style={{ 
+      <motion.div
+        style={{
           position: isMobile ? "absolute" : ("fixed" as any),
           top: isMobile ? "auto" : logoTop,
           bottom: isMobile ? "58px" : "auto",
@@ -433,11 +376,11 @@ function ScrollingBar() {
   const xPercentage = useTransform(scrollYProgress, [0, 1], ["0%", "-50%"]);
   // Combining the frame-based x and the scroll-based factor
   const animatedX = useSpring(0);
-  
+
   // Alternative: Using a more standard Motion pattern for "infinite" scroll with velocity
   return (
     <div className="relative w-full h-[60px] md:h-[81px] z-[100] -mt-8 md:-mt-12" data-name="scrolling-bar">
-      <div className="overflow-hidden flex flex-nowrap h-[60px] md:h-[81px] bg-black shadow-heavy -rotate-[1.5deg]">
+      <div className="overflow-hidden flex flex-nowrap h-[60px] md:h-[81px] bg-black -rotate-[1.5deg]">
         <ParallaxText baseVelocity={-2}>
           <div className="flex items-center">
             <p className="font-primary text-[32px] md:text-[48px] text-white uppercase px-5 -mt-1 md:-mt-2 leading-none">FUNCTIONAL SODA FOR CLARITY & CALM ENERGY</p>
@@ -484,7 +427,7 @@ function ParallaxText({ children, baseVelocity = 100 }: ParallaxProps) {
      * Math.abs ensures we only add speed, never reverse direction.
      */
     const velocity = Math.abs(velocityFactor.get());
-    
+
     moveBy += moveBy * velocity;
 
     baseX.set(baseX.get() + moveBy);
@@ -519,12 +462,12 @@ function Button() {
   };
 
   return (
-    <div 
+    <div
       onClick={scrollToFlavors}
-      className="bg-black content-stretch flex items-center justify-center px-8 md:px-[32px] py-3 md:py-[16px] relative rounded-[100px] shrink-0 z-50 cursor-pointer hover:scale-105 transition-transform" 
+      className="bg-black content-stretch flex items-center justify-center px-8 md:px-[32px] py-3 md:py-[16px] relative rounded-[100px] shrink-0 z-50 cursor-pointer group"
       data-name="button-1"
     >
-      <p className="font-primary leading-none not-italic relative shrink-0 text-[14px] md:text-[20px] text-center text-white tracking-[-0.2px] uppercase">explore flavors</p>
+      <p className="font-primary leading-none not-italic relative shrink-0 text-[14px] md:text-[16px] text-center text-white tracking-[-0.2px] uppercase transition-transform duration-150 group-hover:scale-95">explore flavors</p>
     </div>
   );
 }
@@ -537,7 +480,7 @@ function H1Wrap() {
       </FadeInView>
       <FadeInView className="flex items-center justify-center relative shrink-0 w-full max-w-[600px]">
         <div className="rotate-[0.43deg] w-full">
-          <p className="font-secondary-regular leading-[1.4] not-italic relative text-[16px] md:text-[20px] text-black text-center tracking-[-0.8px] whitespace-pre-wrap px-4">Field-tested during the search for Sody, now officially released. Engineered for the focus required to locate the impossible. No sugar spikes. No jitters.</p>
+          <p className="font-secondary-regular leading-[1.4] not-italic relative text-[16px] md:text-[16px] text-black text-center tracking-normal whitespace-pre-wrap px-4">Field-tested during the search for Sody, now officially released. Engineered for the focus required to locate the impossible. No sugar spikes. No jitters.</p>
         </div>
       </FadeInView>
       <FadeInView>
@@ -825,75 +768,49 @@ function Section() {
   );
 }
 
-function Frame() {
-  return (
-    <div className="content-stretch flex flex-col h-auto items-center not-italic relative shrink-0 text-center text-white uppercase w-fit gap-1">
-      <p className="font-secondary-medium leading-[normal] relative shrink-0 text-[8px] md:text-[clamp(10px,1.1vw,13px)] tracking-[-0.3444px]">FIBRE</p>
-      <p className="font-primary leading-[0.84] relative shrink-0 text-[18px] md:text-[30px]">5.28G</p>
-    </div>
-  );
-}
 
-function Frame9() {
-  return (
-    <div className="content-stretch flex flex-col h-auto items-center not-italic relative shrink-0 text-center text-white uppercase w-fit gap-1">
-      <p className="font-secondary-medium leading-[normal] relative shrink-0 text-[8px] md:text-[clamp(10px,1.1vw,13px)] tracking-[-0.3444px]">LION’S MANE</p>
-      <p className="font-primary leading-[0.84] relative shrink-0 text-[18px] md:text-[30px]">500MG</p>
-    </div>
-  );
-}
 
-function Frame10() {
-  return (
-    <div className="content-stretch flex flex-col h-auto items-center not-italic relative shrink-0 text-center text-white uppercase w-fit gap-1">
-      <p className="font-secondary-medium leading-[normal] relative shrink-0 text-[8px] md:text-[clamp(10px,1.1vw,13px)] tracking-[-0.3444px]">L-THEANINE</p>
-      <p className="font-primary leading-[0.84] relative shrink-0 text-[18px] md:text-[30px]">100MG</p>
-    </div>
-  );
-}
+import iconNaturalCaffeine from "../assets/icons/icon-plant-caffeine.svg";
+import iconNoootropics from "../assets/icons/icon-lions-mane.svg";
+import iconLTheanine from "../assets/icons/icon-l-theanine.svg";
+import iconFortifiedNutrition from "../assets/icons/icon-vitamins.svg";
+import iconRealFruits from "../assets/icons/icon-fibre.svg";
 
-function Frame11() {
+function BenefitItem({ label, value, icon }: { label: string; value: string; icon: string }) {
   return (
-    <div className="content-stretch flex flex-col h-auto items-center not-italic relative shrink-0 text-center text-white uppercase w-fit gap-1">
-      <p className="font-secondary-medium leading-[normal] relative shrink-0 text-[8px] md:text-[clamp(10px,1.1vw,13px)] tracking-[-0.3444px]">CAFFEINE</p>
-      <p className="font-primary leading-[0.84] relative shrink-0 text-[18px] md:text-[30px]">100MG</p>
-    </div>
-  );
-}
-
-function Frame12() {
-  return (
-    <div className="content-stretch flex flex-col h-[29.522px] items-center not-italic relative shrink-0 text-center text-white uppercase w-[52.894px]">
-      <p className="font-secondary-medium leading-[normal] relative shrink-0 text-[8px] tracking-[-0.3444px]">FIBRE</p>
-      <p className="font-primary leading-[0.84] relative shrink-0 text-[18px]">5.28G</p>
+    <div className="content-stretch flex flex-col h-auto items-center not-italic relative shrink-0 text-center text-black uppercase w-fit gap-2">
+      <img src={icon} alt={label} className="w-[40px] h-[40px] md:w-[60px] md:h-[60px] object-contain" />
+      <div className="flex flex-col items-center gap-0">
+        <p className="font-secondary-medium leading-[normal] relative shrink-0 text-[8px] md:text-[clamp(10px,1.1vw,13px)] tracking-[-0.3444px]">{label}</p>
+        <p className="font-primary leading-[0.84] relative shrink-0 text-[18px] md:text-[30px]">{value}</p>
+      </div>
     </div>
   );
 }
 
 function BenefitsTable() {
   return (
-    <div className="bg-[#2B2B2B] border-[2px] border-white content-stretch flex gap-4 md:gap-[clamp(30px,4.5vw,60px)] items-center px-6 md:px-[clamp(30px,4vw,60px)] py-[10px] md:py-[clamp(8px,1vw,16px)] relative rounded-[80px] md:rounded-[100px] flex-nowrap justify-center w-full max-w-full md:w-auto md:max-w-none mx-auto" data-name="benefits-table">
-      <Frame />
-      <Frame9 />
-      <Frame10 />
-      <Frame11 />
+    <div className="bg-transparent content-stretch flex gap-4 md:gap-[clamp(30px,4.5vw,60px)] items-center px-6 md:px-[clamp(30px,4vw,60px)] py-[10px] md:py-[clamp(8px,1vw,16px)] relative flex-wrap md:flex-nowrap justify-center w-full max-w-full md:w-auto md:max-w-none mx-auto" data-name="benefits-table">
+      <BenefitItem label="PLANT CAFFEINE" value="100MG" icon={iconNaturalCaffeine} />
+      <BenefitItem label="LION'S MANE" value="500MG" icon={iconNoootropics} />
+      <BenefitItem label="L-THEANINE" value="100MG" icon={iconLTheanine} />
+      <BenefitItem label="C, E, B COMPLEX" value="VITAMINS" icon={iconFortifiedNutrition} />
+      <BenefitItem label="SOURCE OF" value="FIBRE" icon={iconRealFruits} />
     </div>
   );
 }
 
 function ContentWrap() {
   return (
-    <div className="content-stretch flex flex-col gap-[20px] md:gap-[30px] items-center px-6 md:px-0 pt-10 md:pt-0 relative shrink-0 w-full md:max-w-[65%] pb-0" data-name="content-wrap">
+    <div className="content-stretch flex flex-col gap-[20px] md:gap-[30px] items-center px-6 md:px-0 pt-0 relative shrink-0 w-full md:max-w-[65%] pb-0" data-name="content-wrap">
       <FadeInView>
-        <h2 className="font-primary leading-[0.9] min-w-full not-italic relative shrink-0 text-[48px] md:text-[80px] lg:text-[100px] text-center text-white tracking-[-0.02em] uppercase w-full whitespace-pre-wrap">
-          THE 2PM WALL.
-          <br />
-          IT’S TALLER THAN IT LOOKS
+        <h2 className="font-primary leading-[0.9] min-w-full not-italic relative shrink-0 text-[48px] md:text-[80px] lg:text-[100px] text-center text-black tracking-[-0.02em] uppercase w-full whitespace-pre-wrap">
+          LOVE COFFEE?
         </h2>
       </FadeInView>
       <FadeInView className="flex h-auto items-center justify-center relative shrink-0 w-full max-w-[600px]">
         <div className="rotate-[0.43deg] w-full">
-          <p className="font-secondary-regular leading-[1.4] not-italic relative text-[16px] md:text-[20px] text-white text-center tracking-[-0.8px] w-full whitespace-pre-wrap px-4">{`Most energy drinks want you to 'crush' your day. We’d rather you just finish your work so you can go home. Sody provides a grounded, calm energy—the kind that helps you actually solve a problem instead of just vibrating near it.`}</p>
+          <p className="font-secondary-regular leading-[1.4] not-italic relative text-[16px] md:text-[16px] text-black text-center tracking-normal w-full whitespace-pre-wrap px-4">We do too. The first cup is a ritual. The third one? More of a cry for help. That’s why we made Sody. A fizzy alternative to your daily fuel that delivers on flavor and function. <span className="font-semibold">Zero added sugar. No artificial sweeteners.</span></p>
         </div>
       </FadeInView>
       <FadeInView className="flex h-auto items-center justify-center relative shrink-0 w-full">
@@ -909,7 +826,7 @@ function CurveOverlay() {
   return (
     <div className="absolute -top-[12.95vw] left-0 w-full overflow-hidden leading-[0] z-20 pointer-events-none" data-name="curve-overlay">
       <svg className="relative block w-[202%] h-[13.1vw] left-[-51%]" viewBox="0 0 1200 120" preserveAspectRatio="none">
-        <path d="M0,121 L0,120 C250,0 950,0 1200,120 L1200,121 Z" fill="black" />
+        <path d="M0,121 L0,120 C250,0 950,0 1200,120 L1200,121 Z" fill="white" />
       </svg>
     </div>
   );
@@ -917,12 +834,11 @@ function CurveOverlay() {
 
 function Section1() {
   return (
-    <div className="bg-black content-stretch flex flex-col gap-0 h-auto items-center pb-0 pt-0 relative shrink-0 w-full" data-name="section-2">
-      <CurveOverlay />
+    <div className="bg-white content-stretch flex flex-col gap-0 h-auto items-center pb-0 pt-[80px] md:pt-[100px] relative shrink-0 w-full" data-name="section-2">
       <ContentWrap />
       <div className="mt-0 mb-0 w-full relative z-0">
-        <FlavorPickerSection 
-          flavors={MOCK_FLAVORS} 
+        <FlavorPickerSection
+          flavors={MOCK_FLAVORS}
           className="w-full bg-transparent"
         />
       </div>
@@ -970,7 +886,7 @@ function BenefitsCard({ icon, title, description, rotation = 0 }: BenefitsCardPr
         <h3 className="font-primary leading-none min-w-full not-italic relative shrink-0 text-[24px] md:text-[clamp(32px,4vw,40px)] text-black text-left md:text-center uppercase w-full whitespace-pre-wrap">
           {title}
         </h3>
-        <p className="font-secondary-regular leading-[normal] not-italic relative shrink-0 text-[14px] md:text-[clamp(14px,1.8vw,20px)] text-black text-left md:text-center tracking-[-0.8px] w-full max-w-[200px] md:max-w-[15.7vw] whitespace-pre-wrap">
+        <p className="font-secondary-regular leading-[normal] not-italic relative shrink-0 text-[14px] md:text-[clamp(14px,1.8vw,16px)] text-black text-left md:text-center tracking-normal w-full max-w-[200px] md:max-w-[15.7vw] whitespace-pre-wrap">
           {description}
         </p>
       </div>
@@ -1096,7 +1012,7 @@ function BenefitsWrap() {
   });
 
   const [isMobile, setIsMobile] = React.useState(false);
-  
+
   React.useEffect(() => {
     const checkMobile = () => setIsMobile(window.innerWidth < 768);
     checkMobile();
@@ -1120,9 +1036,9 @@ function BenefitsWrap() {
   const smoothX4 = useSpring(x4, { stiffness: 50, damping: 20 });
 
   return (
-    <div ref={containerRef} className="relative w-full overflow-visible z-50 flex justify-center -mt-[120px] md:-mt-[170px] mb-[100px] md:mb-[280px]" data-name="benefits-wrap">
+    <div ref={containerRef} className="relative w-full overflow-visible z-50 flex justify-center mt-[40px] md:mt-[60px] mb-[100px] md:mb-[280px]" data-name="benefits-wrap">
       <div className="grid grid-cols-1 md:flex md:flex-row md:flex-nowrap justify-items-center justify-center items-center gap-6 md:gap-4 lg:gap-8 w-full max-w-[500px] md:max-w-none md:w-fit px-10 md:px-10 lg:px-20">
-        <motion.div 
+        <motion.div
           style={{ x: isMobile ? 0 : smoothX1 }}
           initial={isMobile ? { opacity: 0, y: 30 } : undefined}
           whileInView={isMobile ? { opacity: 1, y: 0 } : undefined}
@@ -1131,7 +1047,7 @@ function BenefitsWrap() {
           className="flex md:aspect-[286/350] items-center justify-center relative shrink-0 w-full md:w-[clamp(260px,28vw,320px)]"
         >
           <div className="flex-none size-full md:rotate-[-4.68deg]">
-            <BenefitsCard 
+            <BenefitsCard
               icon={iconNaturalCaffeine}
               title="NATURAL CAFFEINE"
               description="Guayusa caffeine for a clean, sustained lift."
@@ -1139,7 +1055,7 @@ function BenefitsWrap() {
             />
           </div>
         </motion.div>
-        <motion.div 
+        <motion.div
           style={{ x: isMobile ? 0 : smoothX2 }}
           initial={isMobile ? { opacity: 0, y: 30 } : undefined}
           whileInView={isMobile ? { opacity: 1, y: 0 } : undefined}
@@ -1148,7 +1064,7 @@ function BenefitsWrap() {
           className="flex md:aspect-[286/350] items-center justify-center relative shrink-0 w-full md:w-[clamp(260px,28vw,320px)]"
         >
           <div className="flex-none size-full md:rotate-[6.6deg]">
-            <BenefitsCard 
+            <BenefitsCard
               icon={iconFortifiedNutrition}
               title="FORTIFIED NUTRITION"
               description="Vitamins B1, B2, B6, B12, C, E"
@@ -1156,7 +1072,7 @@ function BenefitsWrap() {
             />
           </div>
         </motion.div>
-        <motion.div 
+        <motion.div
           style={{ x: isMobile ? 0 : smoothX3 }}
           initial={isMobile ? { opacity: 0, y: 30 } : undefined}
           whileInView={isMobile ? { opacity: 1, y: 0 } : undefined}
@@ -1165,7 +1081,7 @@ function BenefitsWrap() {
           className="flex md:aspect-[286/350] items-center justify-center relative shrink-0 w-full md:w-[clamp(260px,28vw,320px)]"
         >
           <div className="flex-none size-full md:rotate-[-6.3deg]">
-            <BenefitsCard 
+            <BenefitsCard
               icon={iconRealFruits}
               title="REAL FRUITS"
               description="For authentic taste, texture, and a dose of fibre"
@@ -1173,7 +1089,7 @@ function BenefitsWrap() {
             />
           </div>
         </motion.div>
-        <motion.div 
+        <motion.div
           style={{ x: isMobile ? 0 : smoothX4 }}
           initial={isMobile ? { opacity: 0, y: 30 } : undefined}
           whileInView={isMobile ? { opacity: 1, y: 0 } : undefined}
@@ -1182,7 +1098,7 @@ function BenefitsWrap() {
           className="flex md:aspect-[286/350] items-center justify-center relative shrink-0 w-full md:w-[clamp(260px,28vw,320px)]"
         >
           <div className="flex-none size-full md:rotate-[5.12deg]">
-            <BenefitsCard 
+            <BenefitsCard
               icon={iconNoootropics}
               title="NOOTROPICS"
               description="Lion's Mane + L-Theanine for focus, clarity, and calm energy."
@@ -1199,7 +1115,7 @@ function PriceTag() {
   return (
     <div className="bg-white content-stretch flex items-center justify-center px-[12px] md:px-[18px] py-[6px] md:py-[8px] relative rounded-[5px] shrink-0 w-fit" data-name="price-tag">
       <div aria-hidden="true" className="absolute border-2 border-solid border-white inset-0 pointer-events-none rounded-[5px]" />
-      <p className="font-primary leading-none not-italic relative shrink-0 text-[16px] md:text-[20px] text-center text-black tracking-[-0.2px] uppercase whitespace-nowrap">FROM 2.95</p>
+      <p className="font-primary leading-none not-italic relative shrink-0 text-[16px] md:text-[16px] text-center text-black tracking-[-0.2px] uppercase whitespace-nowrap">FROM 2.95</p>
     </div>
   );
 }
@@ -1208,7 +1124,7 @@ function IndividualCanWrap() {
   return (
     <div className="h-[400px] md:h-[523px] relative rounded-card shrink-0 w-full bg-[#2D2D2D] overflow-hidden" data-name="individual-can-wrap" style={{ background: 'radial-gradient(33% 33% at 50% 50%, #3C3C3C 0%, #262626 100%)' }}>
       {/* Border removed per user request */}
-      <div className="absolute top-[54%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-[240px] h-[240px] md:w-[320px] md:h-[320px] rounded-full bg-[#C8A0D0] pointer-events-none" />
+      <div className="absolute top-[54%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-[240px] h-[240px] md:w-[320px] md:h-[320px] rounded-full bg-[#CA80D9] pointer-events-none" />
       <div className="flex flex-col items-center size-full relative z-10">
         <div className="content-stretch flex flex-col gap-[16px] items-center px-[74px] py-[21px] relative size-full">
           <PriceTag />
@@ -1221,7 +1137,7 @@ function IndividualCanWrap() {
 function Frame21() {
   return (
     <div className="bg-white content-stretch flex items-center justify-center px-8 md:px-[32px] py-3 md:py-[16px] relative rounded-[100px] shrink-0">
-      <p className="font-primary leading-none not-italic relative shrink-0 text-[20px] text-black text-center tracking-[-0.2px] uppercase">SHOP NOW</p>
+      <p className="font-primary leading-none not-italic relative shrink-0 text-[16px] text-black text-center tracking-[-0.2px] uppercase">SHOP NOW</p>
     </div>
   );
 }
@@ -1229,7 +1145,7 @@ function Frame21() {
 function CanInfoWrap() {
   return (
     <div className="content-stretch flex flex-col gap-[16px] items-center justify-center relative shrink-0 w-full max-w-[335px]" data-name="can-info-wrap">
-      <motion.h4 
+      <motion.h4
         whileHover={{ scale: 1.05, filter: "brightness(1.2)" }}
         className="font-primary leading-[0.93] min-w-full not-italic relative shrink-0 text-[32px] md:text-[38px] text-center text-white tracking-[-0.48px] uppercase w-full whitespace-pre-wrap cursor-pointer"
       >
@@ -1237,7 +1153,7 @@ function CanInfoWrap() {
       </motion.h4>
       <div className="flex items-center justify-center min-w-full relative shrink-0 w-full">
         <div className="rotate-[0.43deg] w-full">
-          <p className="font-secondary-regular leading-[normal] not-italic relative text-[16px] md:text-[20px] text-center text-white tracking-[-0.8px] w-full whitespace-pre-wrap">A delightful blend of mango and other delicious flavors that truly satisfies.</p>
+          <p className="font-secondary-regular leading-[normal] not-italic relative text-[16px] md:text-[16px] text-center text-white tracking-normal w-full whitespace-pre-wrap">A delightful blend of mango and other delicious flavors that truly satisfies.</p>
         </div>
       </div>
       <Frame21 />
@@ -1266,7 +1182,7 @@ function PriceTag1() {
   return (
     <div className="bg-white content-stretch flex items-center justify-center px-[12px] md:px-[18px] py-[6px] md:py-[8px] relative rounded-[5px] shrink-0 w-fit" data-name="price-tag">
       <div aria-hidden="true" className="absolute border-2 border-solid border-white inset-0 pointer-events-none rounded-[5px]" />
-      <p className="font-primary leading-none not-italic relative shrink-0 text-[16px] md:text-[20px] text-center text-black tracking-[-0.2px] uppercase whitespace-nowrap">FROM 2.95</p>
+      <p className="font-primary leading-none not-italic relative shrink-0 text-[16px] md:text-[16px] text-center text-black tracking-[-0.2px] uppercase whitespace-nowrap">FROM 2.95</p>
     </div>
   );
 }
@@ -1288,7 +1204,7 @@ function IndividualCanWrap1() {
 function Frame22() {
   return (
     <div className="bg-white content-stretch flex items-center justify-center px-8 md:px-[32px] py-3 md:py-[16px] relative rounded-[100px] shrink-0">
-      <p className="font-primary leading-none not-italic relative shrink-0 text-[20px] text-black text-center tracking-[-0.2px] uppercase">SHOP NOW</p>
+      <p className="font-primary leading-none not-italic relative shrink-0 text-[16px] text-black text-center tracking-[-0.2px] uppercase">SHOP NOW</p>
     </div>
   );
 }
@@ -1296,7 +1212,7 @@ function Frame22() {
 function CanInfoWrap1() {
   return (
     <div className="content-stretch flex flex-col gap-[16px] items-center justify-center relative shrink-0 w-full max-w-[335px]" data-name="can-info-wrap">
-      <motion.h4 
+      <motion.h4
         whileHover={{ scale: 1.05, filter: "brightness(1.2)" }}
         className="font-primary leading-[0.93] min-w-full not-italic relative shrink-0 text-[32px] md:text-[38px] text-center text-white tracking-[-0.48px] uppercase w-full whitespace-pre-wrap cursor-pointer"
       >
@@ -1304,7 +1220,7 @@ function CanInfoWrap1() {
       </motion.h4>
       <div className="flex items-center justify-center min-w-full relative shrink-0 w-full">
         <div className="rotate-[0.43deg] w-full">
-          <p className="font-secondary-regular leading-[normal] not-italic relative text-[16px] md:text-[20px] text-center text-white tracking-[-0.8px] w-full whitespace-pre-wrap">Crisp, citrusy, and just the right amount of tart to keep you moving.</p>
+          <p className="font-secondary-regular leading-[normal] not-italic relative text-[16px] md:text-[16px] text-center text-white tracking-normal w-full whitespace-pre-wrap">Crisp, citrusy, and just the right amount of tart to keep you moving.</p>
         </div>
       </div>
       <Frame22 />
@@ -1333,7 +1249,7 @@ function PriceTag2() {
   return (
     <div className="bg-white content-stretch flex items-center justify-center px-[12px] md:px-[18px] py-[6px] md:py-[8px] relative rounded-[5px] shrink-0 w-fit" data-name="price-tag">
       <div aria-hidden="true" className="absolute border-2 border-solid border-white inset-0 pointer-events-none rounded-[5px]" />
-      <p className="font-primary leading-none not-italic relative shrink-0 text-[16px] md:text-[20px] text-center text-black tracking-[-0.2px] uppercase whitespace-nowrap">FROM 2.95</p>
+      <p className="font-primary leading-none not-italic relative shrink-0 text-[16px] md:text-[16px] text-center text-black tracking-[-0.2px] uppercase whitespace-nowrap">FROM 2.95</p>
     </div>
   );
 }
@@ -1355,7 +1271,7 @@ function IndividualCanWrap2() {
 function Frame23() {
   return (
     <div className="bg-white content-stretch flex items-center justify-center px-8 md:px-[32px] py-3 md:py-[16px] relative rounded-[100px] shrink-0">
-      <p className="font-primary leading-none not-italic relative shrink-0 text-[20px] text-black text-center tracking-[-0.2px] uppercase">SHOP NOW</p>
+      <p className="font-primary leading-none not-italic relative shrink-0 text-[16px] text-black text-center tracking-[-0.2px] uppercase">SHOP NOW</p>
     </div>
   );
 }
@@ -1363,7 +1279,7 @@ function Frame23() {
 function CanInfoWrap2() {
   return (
     <div className="content-stretch flex flex-col gap-[16px] items-center justify-center relative shrink-0 w-full max-w-[335px]" data-name="can-info-wrap">
-      <motion.h4 
+      <motion.h4
         whileHover={{ scale: 1.05, filter: "brightness(1.2)" }}
         className="font-primary leading-[0.93] min-w-full not-italic relative shrink-0 text-[32px] md:text-[38px] text-center text-white tracking-[-0.48px] uppercase w-full whitespace-pre-wrap cursor-pointer"
       >
@@ -1371,7 +1287,7 @@ function CanInfoWrap2() {
       </motion.h4>
       <div className="flex items-center justify-center min-w-full relative shrink-0 w-full">
         <div className="rotate-[0.43deg] w-full">
-          <p className="font-secondary-regular leading-[normal] not-italic relative text-[16px] md:text-[20px] text-center text-white tracking-[-0.8px] w-full whitespace-pre-wrap">Golden sunshine in a can. Tropical mango for a sustained, happy lift.</p>
+          <p className="font-secondary-regular leading-[normal] not-italic relative text-[16px] md:text-[16px] text-center text-white tracking-normal w-full whitespace-pre-wrap">Golden sunshine in a can. Tropical mango for a sustained, happy lift.</p>
         </div>
       </div>
       <Frame23 />
@@ -1408,16 +1324,16 @@ function CanFlavoursWrap() {
 
 function Button2() {
   const handleClick = () => {
-    window.open('https://www.instagram.com/findsody', '_blank', 'noopener,noreferrer');
+    window.open('https://www.youtube.com/watch?v=dQw4w9WgXcQ', '_blank', 'noopener,noreferrer');
   };
 
   return (
-    <div 
+    <div
       onClick={handleClick}
-      className="bg-black cursor-pointer hover:bg-neutral-800 transition-colors content-stretch flex items-center justify-center px-8 md:px-[32px] py-3 md:py-[16px] relative rounded-[100px] shrink-0" 
-      data-name="button-1"
+      className="bg-white cursor-pointer group content-stretch flex items-center justify-center px-8 md:px-[32px] py-3 md:py-[16px] relative rounded-[100px] mt-6 z-[1] shrink-0"
+      data-name="button-2"
     >
-      <p className="font-primary leading-none not-italic relative shrink-0 text-[20px] text-center text-white tracking-[-0.2px] uppercase">JOIN THE COMMUNITY</p>
+      <p className="font-primary leading-none not-italic relative shrink-0 text-[14px] md:text-[16px] text-center text-black tracking-[-0.2px] uppercase transition-transform duration-150 group-hover:scale-95">WATCH THE STORY</p>
     </div>
   );
 }
@@ -1426,11 +1342,11 @@ function ContentWrap1() {
   return (
     <div className="content-stretch flex flex-col gap-[20px] md:gap-[30px] items-center px-6 md:px-0 pt-0 md:pt-0 relative shrink-0 w-full md:max-w-[65%]" data-name="content-wrap">
       <FadeInView>
-        <h2 className="font-primary leading-[0.9] min-w-full not-italic relative shrink-0 text-[48px] md:text-[80px] lg:text-[100px] text-black text-center tracking-[-0.02em] uppercase w-full whitespace-pre-wrap">TESTED ON HUMANS</h2>
+        <h2 className="font-primary leading-[0.9] min-w-full not-italic relative shrink-0 text-[48px] md:text-[80px] lg:text-[100px] text-white text-center tracking-[-0.02em] uppercase w-full whitespace-pre-wrap">HAVE YOU SEEN SODY?</h2>
       </FadeInView>
       <FadeInView className="flex h-auto items-center justify-center relative shrink-0 w-full max-w-[600px]">
         <div className="rotate-[0.43deg] w-full">
-          <p className="font-secondary-regular leading-[1.4] not-italic relative text-[16px] md:text-[20px] text-black text-center tracking-[-0.8px] w-full whitespace-pre-wrap px-4">Spotted in the wild. Documented across the internet.</p>
+          <p className="font-secondary-regular leading-[1.4] not-italic relative text-[16px] md:text-[16px] text-white text-center tracking-normal w-full whitespace-pre-wrap px-4">We lost him recently. Turns out he just took a stroll around the concrete jungle.</p>
         </div>
       </FadeInView>
       <FadeInView>
@@ -1460,21 +1376,21 @@ function InstagramVideoWrap({ url, username }: { url: string, username: string }
   }, [inView]);
 
   return (
-    <div ref={ref} className="content-stretch flex flex-col h-full items-start justify-end px-4 md:px-[22px] py-4 md:py-[28px] relative rounded-card w-full bg-white will-change-transform transform-gpu" data-name="instagram-video-wrap">
+    <div ref={ref} className="content-stretch flex flex-col h-full items-start justify-end px-4 md:px-[22px] py-4 md:py-[28px] relative rounded-card w-full bg-black will-change-transform transform-gpu" data-name="instagram-video-wrap">
       <div aria-hidden="true" className="absolute inset-0 pointer-events-none rounded-card overflow-hidden bg-black">
         {isVideo ? (
-          <video 
+          <video
             ref={videoRef}
             src={inView ? url : undefined}
             preload="none"
-            loop 
-            muted 
+            loop
+            muted
             playsInline
             className="absolute inset-[4px] md:inset-[6px] w-[calc(100%-8px)] md:w-[calc(100%-12px)] h-[calc(100%-8px)] md:h-[calc(100%-12px)] object-cover rounded-[10px]"
           />
         ) : (
-          <img 
-            alt={username} 
+          <img
+            alt={username}
             className="absolute inset-[4px] md:inset-[6px] w-[calc(100%-8px)] md:w-[calc(100%-12px)] h-[calc(100%-8px)] md:h-[calc(100%-12px)] object-cover rounded-[10px]"
             src={inView ? url : undefined}
             loading="lazy"
@@ -1483,7 +1399,7 @@ function InstagramVideoWrap({ url, username }: { url: string, username: string }
         )}
         <div className="absolute bg-gradient-to-t from-[rgba(0,0,0,0.6)] via-transparent to-transparent inset-[4px] md:inset-[6px] rounded-[10px]" />
       </div>
-      <div aria-hidden="true" className="absolute border-[4px] md:border-[6px] border-solid border-white inset-0 pointer-events-none rounded-card z-10" />
+      <div aria-hidden="true" className="absolute border-[4px] md:border-[6px] border-solid border-black inset-0 pointer-events-none rounded-card z-10" />
       <p className="font-primary leading-[0.93] not-italic relative shrink-0 text-[18px] md:text-[32px] text-center text-white tracking-[-0.64px] uppercase z-20 mb-1 md:mb-2 ml-1 md:ml-2">{username}</p>
     </div>
   );
@@ -1515,8 +1431,8 @@ function ScrollingInstagramVideos() {
       >
         <div className="flex items-center">
           {items.map((item, index) => (
-            <div 
-              key={index} 
+            <div
+              key={index}
               className={`${item.width} ${item.height} ${item.rotation} shrink-0 mx-0 md:mx-[-5px] transition-transform hover:scale-105 hover:z-30 duration-300 relative transform-gpu will-change-transform`}
             >
               <InstagramVideoWrap url={item.video.url} username={item.video.user} />
@@ -1534,8 +1450,8 @@ function ScrollingInstagramVideos() {
         </div>
         <div className="flex items-center">
           {items.map((item, index) => (
-            <div 
-              key={`dup-${index}`} 
+            <div
+              key={`dup-${index}`}
               className={`${item.width} ${item.height} ${item.rotation} shrink-0 mx-0 md:mx-[-5px] transition-transform hover:scale-105 hover:z-30 duration-300 relative transform-gpu will-change-transform`}
             >
               <InstagramVideoWrap url={item.video.url} username={item.video.user} />
@@ -1556,9 +1472,20 @@ function ScrollingInstagramVideos() {
   );
 }
 
+function CurveOverlayBlack() {
+  return (
+    <div className="absolute -top-[7.5vw] left-0 w-full overflow-hidden leading-[0] z-20 pointer-events-none" data-name="curve-overlay-black">
+      <svg className="relative block w-[202%] h-[8vw] left-[-51%]" viewBox="0 0 1200 120" preserveAspectRatio="none">
+        <path d="M0,121 L0,120 C250,0 950,0 1200,120 L1200,121 Z" fill="black" />
+      </svg>
+    </div>
+  );
+}
+
 function Section2() {
   return (
-    <div className="bg-white content-stretch flex flex-col gap-8 md:gap-[10px] items-center pt-[80px] md:pt-[100px] pb-[100px] md:pb-[120px] relative shrink-0 w-full" data-name="section-3">
+    <div className="bg-black content-stretch flex flex-col gap-8 md:gap-[10px] items-center pt-[50px] md:pt-[60px] pb-[80px] md:pb-[100px] mt-[40px] md:mt-[60px] relative shrink-0 w-full" data-name="section-3">
+      <CurveOverlayBlack />
       <ContentWrap1 />
       <ScrollingInstagramVideos />
     </div>
@@ -1589,7 +1516,7 @@ interface ReviewCardProps {
 function ReviewCard({ name, text }: ReviewCardProps) {
   return (
     <div className="bg-black flex flex-col gap-[15px] md:gap-[20px] items-center justify-center px-6 py-6 md:px-[30px] md:py-[30px] relative rounded-card shrink-0 w-[280px] md:w-[350px] min-h-fit shadow-lg transition-transform hover:scale-105 duration-300 transform-gpu will-change-transform">
-      <div aria-hidden="true" className="absolute border border-solid border-white inset-0 pointer-events-none rounded-card" />
+      <div aria-hidden="true" className="absolute border border-solid border-black inset-0 pointer-events-none rounded-card" />
       <p className="font-secondary-medium leading-[0.94] not-italic relative text-[14px] md:text-[16px] text-center text-white uppercase w-full max-w-[289px] whitespace-pre-wrap">{name}</p>
       <p className="font-primary leading-[1.1] not-italic relative text-[24px] md:text-[36px] lg:text-[43px] text-center text-white uppercase w-full max-w-[289px] whitespace-pre-wrap">{text}</p>
       <StarRating />
@@ -1621,7 +1548,7 @@ function Frame5() {
         <h2 className="font-primary leading-[0.9] relative shrink-0 text-[clamp(48px,12vw,128px)] tracking-[-0.02em] uppercase w-full">THE SEARCH IS OVER. THE DROP IS NEXT.</h2>
       </FadeInView>
       <FadeInView>
-        <p className="font-secondary-regular leading-[1.4] relative shrink-0 text-[16px] md:text-[20px] tracking-[-0.8px] w-full max-w-[469px] px-4 md:px-0">Now that Sody has been located, we’re preparing the full distribution portal. Sign up now for launch notifications and special early-access offers. Stay ahead of the flow.</p>
+        <p className="font-secondary-regular leading-[1.4] relative shrink-0 text-[16px] md:text-[16px] tracking-normal w-full max-w-[469px] px-4 md:px-0">Now that Sody has been located, we’re preparing the full distribution portal. Sign up now for launch notifications and special early-access offers. Stay ahead of the flow.</p>
       </FadeInView>
     </div>
   );
@@ -1633,7 +1560,7 @@ function NewsletterSignupContent() {
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setStatus('loading');
-    
+
     const form = e.currentTarget;
     const formData = new FormData(form);
     const url = form.action;
@@ -1659,31 +1586,31 @@ function NewsletterSignupContent() {
           {/* <p className="font-primary text-[24px] text-brand-green-text uppercase tracking-tight">YOU'RE IN THE CREW!</p> */}
         </div>
       ) : (
-        <form 
+        <form
           onSubmit={handleSubmit}
-          action="https://script.google.com/macros/s/AKfycbwqVpVEtYb8X7-PxVWWKnnJot_XrBkevxwnuqp1rKvzDMPZ7029kvM2wz7XnE2pNoieoQ/exec" 
+          action="https://script.google.com/macros/s/AKfycbwqVpVEtYb8X7-PxVWWKnnJot_XrBkevxwnuqp1rKvzDMPZ7029kvM2wz7XnE2pNoieoQ/exec"
           method="POST"
           className="flex flex-col items-center gap-4 w-full justify-center max-w-[600px]"
         >
           <div className="relative w-full max-w-[400px]">
-            <input 
-              type="email" 
+            <input
+              type="email"
               name="email"
               required
               disabled={status === 'loading'}
               placeholder={status === 'loading' ? "Sending..." : "meow@sodysodas.com"}
-              className="w-full h-[56px] bg-white border-none rounded-full px-8 py-4 text-black placeholder-black/30 font-secondary-regular text-[16px] md:text-[20px] tracking-[-0.8px] text-left focus:outline-none focus:ring-2 focus:ring-black/10 transition-all disabled:opacity-50"
+              className="w-full h-[56px] bg-white border-none rounded-full px-8 py-4 text-black placeholder-black/30 font-secondary-regular text-[16px] md:text-[16px] tracking-normal text-left focus:outline-none focus:ring-2 focus:ring-black/10 transition-all disabled:opacity-50"
             />
-            <button 
+            <button
               type="submit"
               disabled={status === 'loading'}
-              className="absolute right-[6px] top-1/2 -translate-y-1/2 bg-black cursor-pointer hover:bg-neutral-700 transition-colors flex items-center justify-center w-[44px] h-[44px] rounded-full shrink-0 border-none disabled:bg-neutral-600 z-10"
+              className="absolute right-[6px] top-1/2 -translate-y-1/2 bg-black cursor-pointer group/arrow flex items-center justify-center w-[44px] h-[44px] rounded-full shrink-0 border-none disabled:bg-neutral-600 z-10"
             >
               {status === 'loading' ? (
                 <span className="text-white text-[12px]">...</span>
               ) : (
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="white" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"/>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className="transition-transform duration-150 group-hover/arrow:translate-x-[2px]">
+                  <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="white" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
               )}
             </button>
@@ -1701,9 +1628,9 @@ function NewsletterSignupWrap() {
   const containerRef = useRef<HTMLDivElement>(null);
 
   return (
-    <div 
+    <div
       ref={containerRef}
-      className="bg-[#e5ef19] content-stretch flex flex-col h-auto items-center md:items-center px-6 md:px-10 pt-[120px] md:pt-[160px] pb-[80px] md:pb-[100px] relative rounded-card shrink-0 w-full max-w-[1266px]" 
+      className="bg-[#e5ef19] content-stretch flex flex-col h-auto items-center md:items-center px-6 md:px-10 pt-[120px] md:pt-[160px] pb-[80px] md:pb-[100px] relative rounded-card shrink-0 w-full max-w-[1266px]"
       data-name="newsletter-signup-wrap"
     >
       {/* <CatCursorFollower 
@@ -1721,7 +1648,7 @@ function NewsletterSignupWrap() {
 function ScrollingBar1() {
   return (
     <div className="relative w-full h-[60px] md:h-[81px] z-20 mt-[35px] md:mt-1" data-name="scrolling-bar-2">
-      <div className="overflow-hidden flex flex-nowrap h-[60px] md:h-[81px] bg-white shadow-heavy rotate-[1.5deg]">
+      <div className="overflow-hidden flex flex-nowrap h-[60px] md:h-[81px] bg-white rotate-[1.5deg]">
         <ParallaxText baseVelocity={2}>
           <div className="flex items-center">
             <p className="font-primary text-[32px] md:text-[48px] text-black uppercase px-5 -mt-1 md:-mt-2 leading-none">BUILT FOR THE FLOW STATE. WITHOUT THE NOISE</p>
@@ -1737,7 +1664,7 @@ function ScrollingBar1() {
 
 function Frame26() {
   return (
-    <div className="absolute content-stretch flex flex-col font-primary gap-[17px] items-start leading-[0.93] left-[835px] not-italic text-[20px] text-white top-[100px] tracking-[-0.2px] uppercase w-[108px] whitespace-pre-wrap">
+    <div className="absolute content-stretch flex flex-col font-primary gap-[17px] items-start leading-[0.93] left-[835px] not-italic text-[16px] text-white top-[100px] tracking-[-0.2px] uppercase w-[108px] whitespace-pre-wrap">
       <p className="relative shrink-0 w-full">HOME</p>
       <p className="relative shrink-0 w-full">ABOUT</p>
       <p className="relative shrink-0 w-full">SHOP</p>
@@ -1748,7 +1675,7 @@ function Frame26() {
 
 function Frame27() {
   return (
-    <div className="absolute content-stretch flex flex-col font-primary gap-[17px] items-start leading-[0.93] left-[1013px] not-italic text-[20px] text-white top-[100px] tracking-[-0.2px] uppercase w-[172px] whitespace-pre-wrap">
+    <div className="absolute content-stretch flex flex-col font-primary gap-[17px] items-start leading-[0.93] left-[1013px] not-italic text-[16px] text-white top-[100px] tracking-[-0.2px] uppercase w-[172px] whitespace-pre-wrap">
       <p className="relative shrink-0 w-full">Instagram</p>
       <p className="relative shrink-0 w-full">Facebook</p>
       <p className="relative shrink-0 w-full">Tiktok</p>
@@ -1759,7 +1686,7 @@ function Frame27() {
 
 function Frame28() {
   return (
-    <div className="absolute content-stretch flex flex-col font-primary gap-[17px] items-start leading-[0.93] left-[1208px] not-italic text-[20px] text-white top-[100px] tracking-[-0.2px] uppercase w-[172px] whitespace-pre-wrap">
+    <div className="absolute content-stretch flex flex-col font-primary gap-[17px] items-start leading-[0.93] left-[1208px] not-italic text-[16px] text-white top-[100px] tracking-[-0.2px] uppercase w-[172px] whitespace-pre-wrap">
       <p className="relative shrink-0 w-full">e-mail</p>
       <p className="relative shrink-0 w-full">phone</p>
     </div>
@@ -1804,61 +1731,81 @@ function Frame24() {
   );
 }
 
-function FooterDarkDescriptionOneColumn() {
+function FooterWhiteFullWidth() {
   return (
-    <div className="bg-[#131313] py-[80px] md:py-[100px] px-6 md:px-10 lg:px-[80px] relative shrink-0 w-full" data-name="Footer/Dark/Description/One Column">
-      <div className="max-w-[1440px] mx-auto flex flex-col md:flex-row justify-between items-center md:items-start gap-12 text-center md:text-left">
-        <div className="flex flex-col gap-6 items-center md:items-start">
-          <div className="w-[180px]">
-            <svg className="w-full h-auto" fill="none" viewBox="0 0 293.097 73.2383">
-              <g id="Group 57">
-                <path d={svgPaths.p1fa97000} fill="var(--fill-0, white)" id="Vector" />
-                <path d={svgPaths.p9227280} fill="var(--fill-0, white)" id="Vector_2" />
-                <path d={svgPaths.p3b552b80} fill="var(--fill-0, white)" id="Vector_3" />
-                <path d={svgPaths.p202cea80} fill="var(--fill-0, white)" id="Vector_4" />
-              </g>
-            </svg>
-          </div>
-          <p className="font-secondary-regular leading-[normal] not-italic relative text-[14px] text-white tracking-[-0.56px] w-full max-w-[252px]">Sign up for our newsletter & special discounts down below.</p>
-          <div className="flex flex-col md:flex-row gap-4 items-center md:items-end w-full">
-            <div className="flex flex-col gap-2 w-full max-w-[244px]">
-              <p className="font-secondary-regular text-[14px] text-[rgba(255,255,255,0.3)]">meow@sodysodas.com</p>
-              <div className="h-[1px] bg-white w-full opacity-30" />
-            </div>
-            <div className="bg-white px-8 py-3 rounded-[100px] cursor-pointer hover:opacity-80 transition-opacity">
-              <p className="font-primary text-[15px] text-black text-center tracking-[-0.3px] uppercase">JOIN</p>
-            </div>
-          </div>
-        </div>
-        
-        <div className="flex flex-col md:flex-row gap-12 md:gap-20">
-          <div className="flex flex-col gap-4 items-center md:items-end">
-            <p className="font-secondary-medium text-[#c9c9c9] text-[13px] tracking-[-0.26px] uppercase">Socials</p>
-            <div className="flex gap-4 text-white">
-              <a href="#" className="hover:text-[#DAFC45] transition-colors"><InstagramIcon /></a>
-              <a href="#" className="hover:text-[#DAFC45] transition-colors"><FacebookIcon /></a>
-              <a href="#" className="hover:text-[#DAFC45] transition-colors"><LinkedInIcon /></a>
-            </div>
-          </div>
+    <footer className="bg-white pt-16 md:pt-24 pb-8 px-6 md:px-10 lg:px-[80px] w-full flex flex-col items-center border-t border-black/5">
+      {/* Top Links & Info */}
+      <div className="w-full max-w-[1440px] flex flex-col md:flex-row justify-between items-center md:items-start gap-12 mb-12 md:mb-16">
 
-          <div className="flex flex-col gap-4 items-center md:items-end">
-            <p className="font-secondary-medium text-[#c9c9c9] text-[13px] tracking-[-0.26px] uppercase">Contact</p>
-            <div className="flex gap-4 text-white">
-              <a href="mailto:hello@sody.com" className="hover:text-[#DAFC45] transition-colors"><EmailIcon /></a>
-              <a href="tel:+123456789" className="hover:text-[#DAFC45] transition-colors"><PhoneIcon /></a>
-            </div>
+        {/* Email */}
+        <div className="flex flex-col items-center md:items-start gap-2">
+          <p className="font-secondary-medium text-black/40 text-[13px] tracking-widest uppercase">Say Hello</p>
+          <a href="mailto:meow@sodysodas.com" className="font-primary text-[28px] md:text-[40px] text-black hover:opacity-70 transition-opacity uppercase tracking-[-1px] leading-none">
+            meow@sodysodas.com
+          </a>
+        </div>
+
+        {/* Socials */}
+        <div className="flex flex-col items-center md:items-end gap-3">
+          <p className="font-secondary-medium text-black/40 text-[13px] tracking-widest uppercase">Follow Us</p>
+          <div className="flex gap-4">
+            <a href="#" className="w-12 h-12 rounded-full border border-black/10 flex items-center justify-center text-black hover:bg-[#FFBB12] hover:border-[#FFBB12] transition-colors"><InstagramIcon /></a>
+            <a href="#" className="w-12 h-12 rounded-full border border-black/10 flex items-center justify-center text-black hover:bg-[#FFBB12] hover:border-[#FFBB12] transition-colors">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-5.2 1.74 2.89 2.89 0 012.31-4.64 2.93 2.93 0 01.88.13V9.4a6.84 6.84 0 00-1-.05A6.33 6.33 0 005 20.1a6.34 6.34 0 0010.86-4.43v-7a8.16 8.16 0 004.77 1.52v-3.4a4.85 4.85 0 01-1.04-.1z" />
+              </svg>
+            </a>
           </div>
         </div>
       </div>
 
-      <div className="max-w-[1440px] mx-auto mt-[60px] pt-[30px] border-t border-white/10 flex flex-col md:flex-row justify-between gap-4">
-        <p className="font-secondary-medium text-[#c9c9c9] text-[13px]">2026 Sody</p>
+      {/* Big Logo */}
+      <div className="w-full max-w-[1440px] mb-8 md:mb-12">
+        <svg className="w-full h-auto" fill="none" viewBox="0 0 1322.75 351" preserveAspectRatio="xMidYMax meet">
+          <g id="Group 57">
+            <path d={svgPaths.p2b1c5a00} fill="var(--fill-0, black)" />
+            <path d={svgPaths.p30671800} fill="var(--fill-0, black)" />
+            <path d={svgPaths.pfa26cb0} fill="var(--fill-0, white)" />
+            <path d={svgPaths.p327c9a80} fill="var(--fill-0, white)" />
+            <path d={svgPaths.p2cc3d700} fill="var(--fill-0, white)" />
+            <path d={svgPaths.p28193980} fill="var(--fill-0, white)" />
+            <path d={svgPaths.p218b4c80} fill="var(--fill-0, white)" />
+            <path d={svgPaths.p38897500} fill="var(--fill-0, white)" />
+            <path d={svgPaths.p37dab700} fill="var(--fill-0, white)" />
+            <path d={svgPaths.p2161dc00} fill="var(--fill-0, white)" />
+            <path d={svgPaths.p28bb5400} fill="var(--fill-0, black)" />
+            <path d={svgPaths.p29f56df0} fill="var(--fill-0, black)" />
+            <path d={svgPaths.p245c4e72} fill="var(--fill-0, black)" />
+            <path d={svgPaths.p3cd53200} fill="var(--fill-0, black)" />
+            <path d={svgPaths.p2de00f00} fill="var(--fill-0, black)" />
+            <path d={svgPaths.p364d6920} fill="var(--fill-0, black)" />
+            <path d={svgPaths.p34328700} fill="var(--fill-0, black)" />
+            <path d={svgPaths.pba18d80} fill="var(--fill-0, black)" />
+            <path d={svgPaths.p1ae89d00} fill="var(--fill-0, black)" />
+            <path d={svgPaths.pdac4a80} fill="var(--fill-0, black)" />
+            <path d={svgPaths.p3717eb00} fill="var(--fill-0, black)" />
+            <path d={svgPaths.p9e49e80} fill="var(--fill-0, black)" />
+            <path d={svgPaths.p3efe3400} fill="var(--fill-0, black)" />
+            <path d={svgPaths.p3a880c00} fill="var(--fill-0, black)" />
+            <path d={svgPaths.pc5b6c80} fill="var(--fill-0, black)" />
+            <path d={svgPaths.p3d391f00} fill="var(--fill-0, black)" />
+            <path d={svgPaths.p25af3080} fill="var(--fill-0, black)" />
+            <path d={svgPaths.p2333fb80} fill="var(--fill-0, black)" />
+            <path d={svgPaths.p7febf80} fill="var(--fill-0, black)" />
+            <path d={svgPaths.p2468b000} fill="var(--fill-0, black)" />
+          </g>
+        </svg>
+      </div>
+
+      {/* Bottom Bar */}
+      <div className="w-full max-w-[1440px] pt-6 md:pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+        <p className="font-secondary-medium text-black/50 text-[13px]">© 2026 Sody. All rights reserved.</p>
         <div className="flex gap-6">
-          <p className="font-secondary-medium text-[#c9c9c9] text-[13px] cursor-pointer hover:underline">Privacy Policy</p>
-          <p className="font-secondary-medium text-[#c9c9c9] text-[13px] cursor-pointer hover:underline">Terms of Service</p>
+          <a href="#" className="font-secondary-medium text-black/50 hover:text-black hover:underline transition-colors text-[13px]">Privacy Policy</a>
+          <a href="#" className="font-secondary-medium text-black/50 hover:text-black hover:underline transition-colors text-[13px]">Terms of Service</a>
         </div>
       </div>
-    </div>
+    </footer>
   );
 }
 
@@ -1869,17 +1816,17 @@ function MainPageWrap() {
       <div className="-mt-[10px] relative z-30 w-full">
         <ScrollingBar />
       </div>
-      <Section />
-      <BenefitsWrap />
       <Section1 />
-      <div className="mt-[-40px] md:mt-[-60px] relative z-20 w-full">
+      {/* <BenefitsWrap /> */}
+      {/* <Section /> */}
+      {/* <div className="mt-[-40px] md:mt-[-60px] relative z-20 w-full">
         <ScrollingBar1 />
-      </div>
+      </div> */}
       <Section2 />
-      <div className="mb-[60px] md:mb-[120px] mt-[-20px] md:mt-0 w-full flex justify-center px-4 md:px-10">
+      {/* <div className="mb-[60px] md:mb-[120px] mt-[-20px] md:mt-0 w-full flex justify-center px-4 md:px-10">
         <NewsletterSignupWrap />
-      </div>
-      <FooterDarkDescriptionOneColumn />
+      </div> */}
+      <FooterWhiteFullWidth />
     </div>
   );
 }
@@ -1887,7 +1834,7 @@ function MainPageWrap() {
 export default function Desktop() {
   return (
     <div className="bg-white relative w-full overflow-x-hidden min-h-screen" data-name="Desktop - 14">
-      <p className="-translate-x-1/2 absolute font-secondary-regular leading-none left-[27px] not-italic text-[20px] text-center text-white top-[-618px] uppercase w-[56px] whitespace-pre-wrap">SHOP</p>
+      <p className="-translate-x-1/2 absolute font-secondary-regular leading-none left-[27px] not-italic text-[16px] text-center text-white top-[-618px] uppercase w-[56px] whitespace-pre-wrap">SHOP</p>
       <div className="absolute h-0 left-[1.5px] top-[-594px] w-[51px]">
         <div className="absolute inset-[-1px_0_0_0]">
           <svg className="block size-full" fill="none" preserveAspectRatio="none" viewBox="0 0 51 1">
