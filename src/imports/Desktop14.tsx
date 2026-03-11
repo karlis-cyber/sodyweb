@@ -1120,7 +1120,7 @@ function BenefitsWrap() {
   const smoothX4 = useSpring(x4, { stiffness: 50, damping: 20 });
 
   return (
-    <div ref={containerRef} className="relative w-full overflow-visible z-50 flex justify-center -mt-[80px] md:-mt-[170px] mb-[100px] md:mb-[280px]" data-name="benefits-wrap">
+    <div ref={containerRef} className="relative w-full overflow-visible z-50 flex justify-center -mt-[40px] md:-mt-[170px] mb-[100px] md:mb-[280px]" data-name="benefits-wrap">
       <div className="grid grid-cols-1 md:flex md:flex-row md:flex-nowrap justify-items-center justify-center items-center gap-6 md:gap-4 lg:gap-8 w-full max-w-[500px] md:max-w-none md:w-fit px-10 md:px-10 lg:px-20">
         <motion.div 
           style={{ x: isMobile ? 0 : smoothX1 }}
@@ -1720,7 +1720,7 @@ function NewsletterSignupWrap() {
 
 function ScrollingBar1() {
   return (
-    <div className="relative w-full h-[60px] md:h-[81px] z-20 mt-[21px] md:mt-1" data-name="scrolling-bar-2">
+    <div className="relative w-full h-[60px] md:h-[81px] z-20 mt-[41px] md:mt-1" data-name="scrolling-bar-2">
       <div className="overflow-hidden flex flex-nowrap h-[60px] md:h-[81px] bg-white shadow-[0_10px_30px_rgba(0,0,0,0.5)] rotate-[1.5deg]">
         <ParallaxText baseVelocity={2}>
           <div className="flex items-center">
