@@ -39,6 +39,33 @@
   --sidebar-accent-foreground: oklch(0.205 0 0);
   --sidebar-border: oklch(0.922 0 0);
   --sidebar-ring: oklch(0.708 0 0);
+
+  /* Centralized Brand Colors */
+  --brand-yellow: #e5ef19;
+  --brand-yellow-light: #f2f87a;
+  --brand-yellow-hover: #DAFC45;
+  --brand-green-text: #8E9D4B;
+
+  /* Centralized Flavor Colors */
+  --flavor-purple: #C8A0D0;
+  --flavor-orange: #FFBB12;
+
+  /* Centralized Dark Scales (Contextual Grays) */
+  --dark-100: #101010;
+  --dark-200: #131313;
+  --dark-300: #262626;
+  --dark-400: #2B2B2B;
+  --dark-500: #2D2D2D;
+  --dark-600: #3C3C3C;
+  --dark-700: #414141;
+
+  /* Centralized Text Colors */
+  --text-muted: #c9c9c9;
+
+  /* Radii */
+  --radius-btn: 100px;
+  --radius-card: 15px;
+  --radius-tag: 5px;
 }
 
 .dark {
@@ -117,6 +144,41 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
+
+  /* Injected Brand Colors */
+  --color-brand-yellow: var(--brand-yellow);
+  --color-brand-yellow-light: var(--brand-yellow-light);
+  --color-brand-yellow-hover: var(--brand-yellow-hover);
+  --color-brand-green-text: var(--brand-green-text);
+
+  /* Injected Flavor Colors */
+  --color-flavor-purple: var(--flavor-purple);
+  --color-flavor-orange: var(--flavor-orange);
+
+  /* Injected Dark Scales */
+  --color-dark-100: var(--dark-100);
+  --color-dark-200: var(--dark-200);
+  --color-dark-300: var(--dark-300);
+  --color-dark-400: var(--dark-400);
+  --color-dark-500: var(--dark-500);
+  --color-dark-600: var(--dark-600);
+  --color-dark-700: var(--dark-700);
+
+  /* Injected Text Colors */
+  --color-text-muted: var(--text-muted);
+
+  /* Injected Radii */
+  --radius-btn: var(--radius-btn);
+  --radius-card: var(--radius-card);
+  --radius-tag: var(--radius-tag);
+
+  /* Injected Shadows */
+  --shadow-heavy: 0 10px 30px rgba(0, 0, 0, 0.5);
+
+  /* Injected Fonts */
+  --font-primary: 'Decalotype:Bold', sans-serif;
+  --font-secondary-regular: 'Neutral_Sans:Regular', sans-serif;
+  --font-secondary-medium: 'Neutral_Sans:Medium', sans-serif;
 }
 
 @layer base {
@@ -181,7 +243,8 @@
 }
 
 
-html.lenis, html.lenis body {
+html.lenis,
+html.lenis body {
   height: auto;
 }
 

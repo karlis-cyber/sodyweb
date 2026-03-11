@@ -34,16 +34,16 @@ export function FlavorDetails({
       className="w-full flex flex-col items-center md:items-start gap-5 md:gap-7 py-0 bg-transparent relative z-10 max-w-[480px] mx-auto md:mx-0"
     >
       <div 
-        className="px-[25px] py-[10px] md:px-[30px] md:py-[12px] rounded-[15px] inline-block shadow-lg transform -rotate-1"
+        className="px-[25px] py-[10px] md:px-[30px] md:py-[12px] rounded-card inline-block shadow-lg transform -rotate-1"
         style={{ backgroundColor: flavor.color }}
       >
-        <h3 className="font-['Decalotype:Bold',sans-serif] leading-none not-italic relative shrink-0 text-[32px] md:text-[46px] text-black text-center uppercase tracking-[-1px]">
+        <h3 className="font-primary leading-none not-italic relative shrink-0 text-[32px] md:text-[46px] text-black text-center uppercase tracking-[-1px]">
           {flavor.name}
         </h3>
       </div>
 
       {flavor.description && (
-        <p className="font-['Neutral_Sans:Regular',sans-serif] leading-[normal] not-italic relative text-[20px] text-white text-center md:text-left tracking-[-0.8px] md:max-w-[440px] whitespace-pre-wrap">
+        <p className="font-secondary-regular leading-[normal] not-italic relative text-[20px] text-white text-center md:text-left tracking-[-0.8px] md:max-w-[440px] whitespace-pre-wrap">
           {flavor.description}
         </p>
       )}
@@ -53,9 +53,9 @@ export function FlavorDetails({
         {pills.map((pill) => (
           <div 
             key={pill}
-            className="bg-[#414141] px-4 py-2 md:px-5 md:py-2.5 rounded-full shadow-sm border-none outline-none"
+            className="bg-dark-700 px-4 py-2 md:px-5 md:py-2.5 rounded-full shadow-sm border-none outline-none"
           >
-            <span className="font-['Decalotype:Bold',sans-serif] text-white/90 text-[13px] md:text-[16px] uppercase tracking-[-0.01em] leading-none block pt-[1px]">
+            <span className="font-primary text-white/90 text-[13px] md:text-[16px] uppercase tracking-[-0.01em] leading-none block pt-[1px]">
               {pill}
             </span>
           </div>

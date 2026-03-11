@@ -63,18 +63,18 @@
    - Smooth scale up on hover, scale down on click.
    - No color changes.
 */
-[class*="rounded-[100px]"]:not([data-name="benefits-table"]) {
+.rounded-btn:not([data-name="benefits-table"]) {
 	transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.4s cubic-bezier(0.25, 1, 0.5, 1);
 	will-change: transform;
 }
 
-[class*="rounded-[100px]"]:not([data-name="benefits-table"]):hover {
+.rounded-btn:not([data-name="benefits-table"]):hover {
 	transform: scale(1.06);
 	box-shadow: 0 10px 30px -4px rgba(0,0,0,0.15); /* Soft shadow on lift */
 	z-index: 10;
 }
 
-[class*="rounded-[100px]"]:not([data-name="benefits-table"]):active {
+.rounded-btn:not([data-name="benefits-table"]):active {
 	transform: scale(0.96);
 	transition-duration: 0.1s;
 }

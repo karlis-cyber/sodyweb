@@ -7,7 +7,7 @@ import { FlavorScene } from "./FlavorScene";
 
 // ... (FlavorData and FlavorPickerProps remain same)
 
-export function FlavorPickerSection({ flavors, className = "bg-[#101010]", style }: FlavorPickerProps) {
+export function FlavorPickerSection({ flavors, className = "bg-dark-100", style }: FlavorPickerProps) {
   const [currentFlavor, setCurrentFlavor] = useState(0);
   const [isChanging, setIsChanging] = useState(false);
   const flavorCount = flavors.length > 0 ? flavors.length : 1;

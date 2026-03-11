@@ -165,7 +165,7 @@ export function CatCursorAnimation() {
       <div 
         ref={containerRef}
         aria-hidden="true" 
-        className="absolute border-2 border-black border-solid inset-0 pointer-events-none rounded-[15px] z-10" 
+        className="absolute border-2 border-black border-solid inset-0 pointer-events-none rounded-card z-10" 
       />
 
       {/* Cat Animation Layer */}

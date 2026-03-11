@@ -101,7 +101,7 @@ function MainButton() {
       className="bg-black cursor-pointer hover:bg-neutral-800 transition-colors content-stretch flex items-center justify-center px-6 md:px-[32px] py-3 md:py-[16px] relative rounded-[100px] shrink-0" 
       data-name="main-button"
     >
-      <p className="font-['Decalotype:Bold',sans-serif] leading-none not-italic relative shrink-0 text-[14px] md:text-[20px] text-center text-white tracking-[-0.2px] uppercase">BUY ON WOLT</p>
+      <p className="font-primary leading-none not-italic relative shrink-0 text-[14px] md:text-[20px] text-center text-white tracking-[-0.2px] uppercase">VISIT STORE</p>
     </div>
   );
 }
@@ -133,8 +133,8 @@ function HeroNewsletter() {
   if (status === 'success') {
     return (
       <div className="flex flex-col items-center gap-4 w-full max-w-[600px] px-8 md:px-6 relative z-[200] animate-in fade-in zoom-in duration-500">
-        <div className="bg-[#f2f87a] rounded-full px-12 py-6">
-          <p className="font-['Decalotype:Bold',sans-serif] text-[24px] text-[#8E9D4B] uppercase tracking-tight">YOU'RE IN THE CREW!</p>
+        <div className="bg-brand-yellow-light rounded-full px-12 py-6">
+          {/* <p className="font-primary text-[24px] text-brand-green-text uppercase tracking-tight">YOU'RE IN THE CREW!</p> */}
         </div>
       </div>
     );
@@ -143,9 +143,9 @@ function HeroNewsletter() {
   return (
     <div className="flex flex-col items-center gap-4 w-full max-w-[600px] px-8 md:px-6 relative z-[200]">
       <div className="flex flex-col text-center">
-        <p className="font-['Neutral_Sans:Regular',sans-serif] leading-[1.4] text-[16px] md:text-[20px] text-black tracking-[-0.8px]">
-          The search tool that found Sody is now yours. <br className="hidden md:block" />
-          Get it on Wolt now & sign up for priority access to our official portal launch.
+        <p className="font-secondary-regular leading-[1.4] text-[16px] md:text-[20px] text-black tracking-[-0.8px]">
+          The functional blend that fueled Sody Search Party is now yours (almost). <br className="hidden md:block" />
+          Drop your e-mail to get on our first batch - with a sweet offer, of course.
         </p>
       </div>
       
@@ -161,8 +161,8 @@ function HeroNewsletter() {
             name="email"
             required
             disabled={status === 'loading'}
-            placeholder={status === 'loading' ? "Sending..." : "Enter e-mail here"}
-            className="w-full h-[56px] bg-white border-none rounded-full px-8 py-4 text-black placeholder-black/30 font-['Neutral_Sans:Regular',sans-serif] text-[16px] md:text-[20px] tracking-[-0.8px] text-left focus:outline-none focus:ring-2 focus:ring-black/10 transition-all disabled:opacity-50"
+            placeholder={status === 'loading' ? "Sending..." : "meow@sodysodas.com"}
+            className="w-full h-[56px] bg-white border-none rounded-full px-8 py-4 text-black placeholder-black/30 font-secondary-regular text-[16px] md:text-[20px] tracking-[-0.8px] text-left focus:outline-none focus:ring-2 focus:ring-black/10 transition-all disabled:opacity-50"
           />
           <button 
             type="submit"
@@ -178,8 +178,8 @@ function HeroNewsletter() {
             )}
           </button>
         </div>
-        <p className="font-['Neutral_Sans:Regular',sans-serif] text-[12px] text-black/40 text-center max-w-[400px]">
-          By submitting this form, you agree to receive future updates about Sody. You can unsubscribe at any time.
+        <p className="font-secondary-regular text-[12px] text-black/40 text-center max-w-[400px]">
+          {/* By submitting this form, you agree to receive future updates about Sody. You can unsubscribe at any time. */}
         </p>
       </form>
     </div>
@@ -437,10 +437,10 @@ function ScrollingBar() {
   // Alternative: Using a more standard Motion pattern for "infinite" scroll with velocity
   return (
     <div className="relative w-full h-[60px] md:h-[81px] z-[100] -mt-8 md:-mt-12" data-name="scrolling-bar">
-      <div className="overflow-hidden flex flex-nowrap h-[60px] md:h-[81px] bg-black shadow-[0_10px_30px_rgba(0,0,0,0.5)] -rotate-[1.5deg]">
+      <div className="overflow-hidden flex flex-nowrap h-[60px] md:h-[81px] bg-black shadow-heavy -rotate-[1.5deg]">
         <ParallaxText baseVelocity={-2}>
           <div className="flex items-center">
-            <p className="font-['Decalotype:Bold',sans-serif] text-[32px] md:text-[48px] text-white uppercase px-5 -mt-1 md:-mt-2 leading-none">FUNCTIONAL SODA FOR CLARITY & CALM ENERGY</p>
+            <p className="font-primary text-[32px] md:text-[48px] text-white uppercase px-5 -mt-1 md:-mt-2 leading-none">FUNCTIONAL SODA FOR CLARITY & CALM ENERGY</p>
             <div className="flex items-center justify-center">
               <img src={imgImage200} alt="" className="w-[60px] md:w-[90px] flex-shrink-0" />
             </div>
@@ -524,7 +524,7 @@ function Button() {
       className="bg-black content-stretch flex items-center justify-center px-8 md:px-[32px] py-3 md:py-[16px] relative rounded-[100px] shrink-0 z-50 cursor-pointer hover:scale-105 transition-transform" 
       data-name="button-1"
     >
-      <p className="font-['Decalotype:Bold',sans-serif] leading-none not-italic relative shrink-0 text-[14px] md:text-[20px] text-center text-white tracking-[-0.2px] uppercase">explore flavors</p>
+      <p className="font-primary leading-none not-italic relative shrink-0 text-[14px] md:text-[20px] text-center text-white tracking-[-0.2px] uppercase">explore flavors</p>
     </div>
   );
 }
@@ -533,11 +533,11 @@ function H1Wrap() {
   return (
     <div className="content-stretch flex flex-col gap-[20px] md:gap-[30px] items-center mb-[-100px] md:mb-[-170px] relative shrink-0 w-full md:max-w-[65%]" data-name="h1-wrap">
       <FadeInView>
-        <h1 className="font-['Decalotype:Bold',sans-serif] leading-[0.9] not-italic relative shrink-0 text-[48px] md:text-[80px] lg:text-[100px] text-black text-center tracking-[-0.02em] uppercase w-full whitespace-pre-wrap">{`BUILT FOR THE FLOW STATE. WITHOUT THE NOISE`}</h1>
+        <h1 className="font-primary leading-[0.9] not-italic relative shrink-0 text-[48px] md:text-[80px] lg:text-[100px] text-black text-center tracking-[-0.02em] uppercase w-full whitespace-pre-wrap">{`BUILT FOR THE FLOW STATE. WITHOUT THE NOISE`}</h1>
       </FadeInView>
       <FadeInView className="flex items-center justify-center relative shrink-0 w-full max-w-[600px]">
         <div className="rotate-[0.43deg] w-full">
-          <p className="font-['Neutral_Sans:Regular',sans-serif] leading-[1.4] not-italic relative text-[16px] md:text-[20px] text-black text-center tracking-[-0.8px] whitespace-pre-wrap px-4">Field-tested during the search for Sody, now officially released. Engineered for the focus required to locate the impossible. No sugar spikes. No jitters.</p>
+          <p className="font-secondary-regular leading-[1.4] not-italic relative text-[16px] md:text-[20px] text-black text-center tracking-[-0.8px] whitespace-pre-wrap px-4">Field-tested during the search for Sody, now officially released. Engineered for the focus required to locate the impossible. No sugar spikes. No jitters.</p>
         </div>
       </FadeInView>
       <FadeInView>
@@ -828,8 +828,8 @@ function Section() {
 function Frame() {
   return (
     <div className="content-stretch flex flex-col h-auto items-center not-italic relative shrink-0 text-center text-white uppercase w-fit gap-1">
-      <p className="font-['Neutral_Sans:Medium',sans-serif] leading-[normal] relative shrink-0 text-[8px] md:text-[clamp(10px,1.1vw,13px)] tracking-[-0.3444px]">FIBRE</p>
-      <p className="font-['Decalotype:Bold',sans-serif] leading-[0.84] relative shrink-0 text-[18px] md:text-[30px]">5.28G</p>
+      <p className="font-secondary-medium leading-[normal] relative shrink-0 text-[8px] md:text-[clamp(10px,1.1vw,13px)] tracking-[-0.3444px]">FIBRE</p>
+      <p className="font-primary leading-[0.84] relative shrink-0 text-[18px] md:text-[30px]">5.28G</p>
     </div>
   );
 }
@@ -837,8 +837,8 @@ function Frame() {
 function Frame9() {
   return (
     <div className="content-stretch flex flex-col h-auto items-center not-italic relative shrink-0 text-center text-white uppercase w-fit gap-1">
-      <p className="font-['Neutral_Sans:Medium',sans-serif] leading-[normal] relative shrink-0 text-[8px] md:text-[clamp(10px,1.1vw,13px)] tracking-[-0.3444px]">LION’S MANE</p>
-      <p className="font-['Decalotype:Bold',sans-serif] leading-[0.84] relative shrink-0 text-[18px] md:text-[30px]">500MG</p>
+      <p className="font-secondary-medium leading-[normal] relative shrink-0 text-[8px] md:text-[clamp(10px,1.1vw,13px)] tracking-[-0.3444px]">LION’S MANE</p>
+      <p className="font-primary leading-[0.84] relative shrink-0 text-[18px] md:text-[30px]">500MG</p>
     </div>
   );
 }
@@ -846,8 +846,8 @@ function Frame9() {
 function Frame10() {
   return (
     <div className="content-stretch flex flex-col h-auto items-center not-italic relative shrink-0 text-center text-white uppercase w-fit gap-1">
-      <p className="font-['Neutral_Sans:Medium',sans-serif] leading-[normal] relative shrink-0 text-[8px] md:text-[clamp(10px,1.1vw,13px)] tracking-[-0.3444px]">L-THEANINE</p>
-      <p className="font-['Decalotype:Bold',sans-serif] leading-[0.84] relative shrink-0 text-[18px] md:text-[30px]">100MG</p>
+      <p className="font-secondary-medium leading-[normal] relative shrink-0 text-[8px] md:text-[clamp(10px,1.1vw,13px)] tracking-[-0.3444px]">L-THEANINE</p>
+      <p className="font-primary leading-[0.84] relative shrink-0 text-[18px] md:text-[30px]">100MG</p>
     </div>
   );
 }
@@ -855,8 +855,8 @@ function Frame10() {
 function Frame11() {
   return (
     <div className="content-stretch flex flex-col h-auto items-center not-italic relative shrink-0 text-center text-white uppercase w-fit gap-1">
-      <p className="font-['Neutral_Sans:Medium',sans-serif] leading-[normal] relative shrink-0 text-[8px] md:text-[clamp(10px,1.1vw,13px)] tracking-[-0.3444px]">CAFFEINE</p>
-      <p className="font-['Decalotype:Bold',sans-serif] leading-[0.84] relative shrink-0 text-[18px] md:text-[30px]">100MG</p>
+      <p className="font-secondary-medium leading-[normal] relative shrink-0 text-[8px] md:text-[clamp(10px,1.1vw,13px)] tracking-[-0.3444px]">CAFFEINE</p>
+      <p className="font-primary leading-[0.84] relative shrink-0 text-[18px] md:text-[30px]">100MG</p>
     </div>
   );
 }
@@ -864,8 +864,8 @@ function Frame11() {
 function Frame12() {
   return (
     <div className="content-stretch flex flex-col h-[29.522px] items-center not-italic relative shrink-0 text-center text-white uppercase w-[52.894px]">
-      <p className="font-['Neutral_Sans:Medium',sans-serif] leading-[normal] relative shrink-0 text-[8px] tracking-[-0.3444px]">FIBRE</p>
-      <p className="font-['Decalotype:Bold',sans-serif] leading-[0.84] relative shrink-0 text-[18px]">5.28G</p>
+      <p className="font-secondary-medium leading-[normal] relative shrink-0 text-[8px] tracking-[-0.3444px]">FIBRE</p>
+      <p className="font-primary leading-[0.84] relative shrink-0 text-[18px]">5.28G</p>
     </div>
   );
 }
@@ -885,7 +885,7 @@ function ContentWrap() {
   return (
     <div className="content-stretch flex flex-col gap-[20px] md:gap-[30px] items-center px-6 md:px-0 pt-10 md:pt-0 relative shrink-0 w-full md:max-w-[65%] pb-0" data-name="content-wrap">
       <FadeInView>
-        <h2 className="font-['Decalotype:Bold',sans-serif] leading-[0.9] min-w-full not-italic relative shrink-0 text-[48px] md:text-[80px] lg:text-[100px] text-center text-white tracking-[-0.02em] uppercase w-full whitespace-pre-wrap">
+        <h2 className="font-primary leading-[0.9] min-w-full not-italic relative shrink-0 text-[48px] md:text-[80px] lg:text-[100px] text-center text-white tracking-[-0.02em] uppercase w-full whitespace-pre-wrap">
           THE 2PM WALL.
           <br />
           IT’S TALLER THAN IT LOOKS
@@ -893,7 +893,7 @@ function ContentWrap() {
       </FadeInView>
       <FadeInView className="flex h-auto items-center justify-center relative shrink-0 w-full max-w-[600px]">
         <div className="rotate-[0.43deg] w-full">
-          <p className="font-['Neutral_Sans:Regular',sans-serif] leading-[1.4] not-italic relative text-[16px] md:text-[20px] text-white text-center tracking-[-0.8px] w-full whitespace-pre-wrap px-4">{`Most energy drinks want you to 'crush' your day. We’d rather you just finish your work so you can go home. Sody provides a grounded, calm energy—the kind that helps you actually solve a problem instead of just vibrating near it.`}</p>
+          <p className="font-secondary-regular leading-[1.4] not-italic relative text-[16px] md:text-[20px] text-white text-center tracking-[-0.8px] w-full whitespace-pre-wrap px-4">{`Most energy drinks want you to 'crush' your day. We’d rather you just finish your work so you can go home. Sody provides a grounded, calm energy—the kind that helps you actually solve a problem instead of just vibrating near it.`}</p>
         </div>
       </FadeInView>
       <FadeInView className="flex h-auto items-center justify-center relative shrink-0 w-full">
@@ -961,16 +961,16 @@ interface BenefitsCardProps {
 
 function BenefitsCard({ icon, title, description, rotation = 0 }: BenefitsCardProps) {
   return (
-    <div className="bg-white content-stretch flex flex-row md:flex-col gap-3 md:gap-[clamp(4px,0.5vw,10px)] items-center justify-start md:justify-center md:px-[clamp(8px,1.65vw,25px)] px-4 py-4 md:px-6 md:py-[clamp(20px,4vw,60px)] relative rounded-[15px] md:rounded-[0.6vw] size-full overflow-hidden" data-name="benefits-card-content-wrap">
-      <div aria-hidden="true" className="absolute border-2 border-black border-solid inset-0 pointer-events-none rounded-[15px] md:rounded-[0.6vw]" />
+    <div className="bg-white content-stretch flex flex-row md:flex-col gap-3 md:gap-[clamp(4px,0.5vw,10px)] items-center justify-start md:justify-center md:px-[clamp(8px,1.65vw,25px)] px-4 py-4 md:px-6 md:py-[clamp(20px,4vw,60px)] relative rounded-card md:rounded-[0.6vw] size-full overflow-hidden" data-name="benefits-card-content-wrap">
+      <div aria-hidden="true" className="absolute border-2 border-black border-solid inset-0 pointer-events-none rounded-card md:rounded-[0.6vw]" />
       <div className="shrink-0" style={{ transform: `rotate(${rotation}deg)` }}>
         <BenefitsImageWrap icon={icon} />
       </div>
       <div className="flex flex-col md:items-center items-start pr-6 md:pr-0 gap-1 md:gap-2">
-        <h3 className="font-['Decalotype:Bold',sans-serif] leading-none min-w-full not-italic relative shrink-0 text-[24px] md:text-[clamp(32px,4vw,40px)] text-black text-left md:text-center uppercase w-full whitespace-pre-wrap">
+        <h3 className="font-primary leading-none min-w-full not-italic relative shrink-0 text-[24px] md:text-[clamp(32px,4vw,40px)] text-black text-left md:text-center uppercase w-full whitespace-pre-wrap">
           {title}
         </h3>
-        <p className="font-['Neutral_Sans:Regular',sans-serif] leading-[normal] not-italic relative shrink-0 text-[14px] md:text-[clamp(14px,1.8vw,20px)] text-black text-left md:text-center tracking-[-0.8px] w-full max-w-[200px] md:max-w-[15.7vw] whitespace-pre-wrap">
+        <p className="font-secondary-regular leading-[normal] not-italic relative shrink-0 text-[14px] md:text-[clamp(14px,1.8vw,20px)] text-black text-left md:text-center tracking-[-0.8px] w-full max-w-[200px] md:max-w-[15.7vw] whitespace-pre-wrap">
           {description}
         </p>
       </div>
@@ -1199,14 +1199,14 @@ function PriceTag() {
   return (
     <div className="bg-white content-stretch flex items-center justify-center px-[12px] md:px-[18px] py-[6px] md:py-[8px] relative rounded-[5px] shrink-0 w-fit" data-name="price-tag">
       <div aria-hidden="true" className="absolute border-2 border-solid border-white inset-0 pointer-events-none rounded-[5px]" />
-      <p className="font-['Decalotype:Bold',sans-serif] leading-none not-italic relative shrink-0 text-[16px] md:text-[20px] text-center text-black tracking-[-0.2px] uppercase whitespace-nowrap">FROM 2.95</p>
+      <p className="font-primary leading-none not-italic relative shrink-0 text-[16px] md:text-[20px] text-center text-black tracking-[-0.2px] uppercase whitespace-nowrap">FROM 2.95</p>
     </div>
   );
 }
 
 function IndividualCanWrap() {
   return (
-    <div className="h-[400px] md:h-[523px] relative rounded-[15px] shrink-0 w-full bg-[#2D2D2D] overflow-hidden" data-name="individual-can-wrap" style={{ background: 'radial-gradient(33% 33% at 50% 50%, #3C3C3C 0%, #262626 100%)' }}>
+    <div className="h-[400px] md:h-[523px] relative rounded-card shrink-0 w-full bg-[#2D2D2D] overflow-hidden" data-name="individual-can-wrap" style={{ background: 'radial-gradient(33% 33% at 50% 50%, #3C3C3C 0%, #262626 100%)' }}>
       {/* Border removed per user request */}
       <div className="absolute top-[54%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-[240px] h-[240px] md:w-[320px] md:h-[320px] rounded-full bg-[#C8A0D0] pointer-events-none" />
       <div className="flex flex-col items-center size-full relative z-10">
@@ -1221,7 +1221,7 @@ function IndividualCanWrap() {
 function Frame21() {
   return (
     <div className="bg-white content-stretch flex items-center justify-center px-8 md:px-[32px] py-3 md:py-[16px] relative rounded-[100px] shrink-0">
-      <p className="font-['Decalotype:Bold',sans-serif] leading-none not-italic relative shrink-0 text-[20px] text-black text-center tracking-[-0.2px] uppercase">SHOP NOW</p>
+      <p className="font-primary leading-none not-italic relative shrink-0 text-[20px] text-black text-center tracking-[-0.2px] uppercase">SHOP NOW</p>
     </div>
   );
 }
@@ -1231,13 +1231,13 @@ function CanInfoWrap() {
     <div className="content-stretch flex flex-col gap-[16px] items-center justify-center relative shrink-0 w-full max-w-[335px]" data-name="can-info-wrap">
       <motion.h4 
         whileHover={{ scale: 1.05, filter: "brightness(1.2)" }}
-        className="font-['Decalotype:Bold',sans-serif] leading-[0.93] min-w-full not-italic relative shrink-0 text-[32px] md:text-[38px] text-center text-white tracking-[-0.48px] uppercase w-full whitespace-pre-wrap cursor-pointer"
+        className="font-primary leading-[0.93] min-w-full not-italic relative shrink-0 text-[32px] md:text-[38px] text-center text-white tracking-[-0.48px] uppercase w-full whitespace-pre-wrap cursor-pointer"
       >
         passion flow
       </motion.h4>
       <div className="flex items-center justify-center min-w-full relative shrink-0 w-full">
         <div className="rotate-[0.43deg] w-full">
-          <p className="font-['Neutral_Sans:Regular',sans-serif] leading-[normal] not-italic relative text-[16px] md:text-[20px] text-center text-white tracking-[-0.8px] w-full whitespace-pre-wrap">A delightful blend of mango and other delicious flavors that truly satisfies.</p>
+          <p className="font-secondary-regular leading-[normal] not-italic relative text-[16px] md:text-[20px] text-center text-white tracking-[-0.8px] w-full whitespace-pre-wrap">A delightful blend of mango and other delicious flavors that truly satisfies.</p>
         </div>
       </div>
       <Frame21 />
@@ -1266,14 +1266,14 @@ function PriceTag1() {
   return (
     <div className="bg-white content-stretch flex items-center justify-center px-[12px] md:px-[18px] py-[6px] md:py-[8px] relative rounded-[5px] shrink-0 w-fit" data-name="price-tag">
       <div aria-hidden="true" className="absolute border-2 border-solid border-white inset-0 pointer-events-none rounded-[5px]" />
-      <p className="font-['Decalotype:Bold',sans-serif] leading-none not-italic relative shrink-0 text-[16px] md:text-[20px] text-center text-black tracking-[-0.2px] uppercase whitespace-nowrap">FROM 2.95</p>
+      <p className="font-primary leading-none not-italic relative shrink-0 text-[16px] md:text-[20px] text-center text-black tracking-[-0.2px] uppercase whitespace-nowrap">FROM 2.95</p>
     </div>
   );
 }
 
 function IndividualCanWrap1() {
   return (
-    <div className="h-[400px] md:h-[523px] relative rounded-[15px] shrink-0 w-full bg-[#2D2D2D] overflow-hidden" data-name="individual-can-wrap" style={{ background: 'radial-gradient(33% 33% at 50% 50%, #3C3C3C 0%, #262626 100%)' }}>
+    <div className="h-[400px] md:h-[523px] relative rounded-card shrink-0 w-full bg-[#2D2D2D] overflow-hidden" data-name="individual-can-wrap" style={{ background: 'radial-gradient(33% 33% at 50% 50%, #3C3C3C 0%, #262626 100%)' }}>
       {/* Border removed per user request */}
       <div className="absolute top-[54%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-[240px] h-[240px] md:w-[320px] md:h-[320px] rounded-full bg-[#E5EF19] pointer-events-none" />
       <div className="flex flex-col items-center size-full relative z-10">
@@ -1288,7 +1288,7 @@ function IndividualCanWrap1() {
 function Frame22() {
   return (
     <div className="bg-white content-stretch flex items-center justify-center px-8 md:px-[32px] py-3 md:py-[16px] relative rounded-[100px] shrink-0">
-      <p className="font-['Decalotype:Bold',sans-serif] leading-none not-italic relative shrink-0 text-[20px] text-black text-center tracking-[-0.2px] uppercase">SHOP NOW</p>
+      <p className="font-primary leading-none not-italic relative shrink-0 text-[20px] text-black text-center tracking-[-0.2px] uppercase">SHOP NOW</p>
     </div>
   );
 }
@@ -1298,13 +1298,13 @@ function CanInfoWrap1() {
     <div className="content-stretch flex flex-col gap-[16px] items-center justify-center relative shrink-0 w-full max-w-[335px]" data-name="can-info-wrap">
       <motion.h4 
         whileHover={{ scale: 1.05, filter: "brightness(1.2)" }}
-        className="font-['Decalotype:Bold',sans-serif] leading-[0.93] min-w-full not-italic relative shrink-0 text-[32px] md:text-[38px] text-center text-white tracking-[-0.48px] uppercase w-full whitespace-pre-wrap cursor-pointer"
+        className="font-primary leading-[0.93] min-w-full not-italic relative shrink-0 text-[32px] md:text-[38px] text-center text-white tracking-[-0.48px] uppercase w-full whitespace-pre-wrap cursor-pointer"
       >
         YUZU BURST
       </motion.h4>
       <div className="flex items-center justify-center min-w-full relative shrink-0 w-full">
         <div className="rotate-[0.43deg] w-full">
-          <p className="font-['Neutral_Sans:Regular',sans-serif] leading-[normal] not-italic relative text-[16px] md:text-[20px] text-center text-white tracking-[-0.8px] w-full whitespace-pre-wrap">Crisp, citrusy, and just the right amount of tart to keep you moving.</p>
+          <p className="font-secondary-regular leading-[normal] not-italic relative text-[16px] md:text-[20px] text-center text-white tracking-[-0.8px] w-full whitespace-pre-wrap">Crisp, citrusy, and just the right amount of tart to keep you moving.</p>
         </div>
       </div>
       <Frame22 />
@@ -1333,14 +1333,14 @@ function PriceTag2() {
   return (
     <div className="bg-white content-stretch flex items-center justify-center px-[12px] md:px-[18px] py-[6px] md:py-[8px] relative rounded-[5px] shrink-0 w-fit" data-name="price-tag">
       <div aria-hidden="true" className="absolute border-2 border-solid border-white inset-0 pointer-events-none rounded-[5px]" />
-      <p className="font-['Decalotype:Bold',sans-serif] leading-none not-italic relative shrink-0 text-[16px] md:text-[20px] text-center text-black tracking-[-0.2px] uppercase whitespace-nowrap">FROM 2.95</p>
+      <p className="font-primary leading-none not-italic relative shrink-0 text-[16px] md:text-[20px] text-center text-black tracking-[-0.2px] uppercase whitespace-nowrap">FROM 2.95</p>
     </div>
   );
 }
 
 function IndividualCanWrap2() {
   return (
-    <div className="h-[400px] md:h-[523px] relative rounded-[15px] shrink-0 w-full bg-[#2D2D2D] overflow-hidden" data-name="individual-can-wrap" style={{ background: 'radial-gradient(33% 33% at 50% 50%, #3C3C3C 0%, #262626 100%)' }}>
+    <div className="h-[400px] md:h-[523px] relative rounded-card shrink-0 w-full bg-[#2D2D2D] overflow-hidden" data-name="individual-can-wrap" style={{ background: 'radial-gradient(33% 33% at 50% 50%, #3C3C3C 0%, #262626 100%)' }}>
       {/* Border removed per user request */}
       <div className="absolute top-[54%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-[240px] h-[240px] md:w-[320px] md:h-[320px] rounded-full bg-[#FFBB12] pointer-events-none" />
       <div className="flex flex-col items-center size-full relative z-10">
@@ -1355,7 +1355,7 @@ function IndividualCanWrap2() {
 function Frame23() {
   return (
     <div className="bg-white content-stretch flex items-center justify-center px-8 md:px-[32px] py-3 md:py-[16px] relative rounded-[100px] shrink-0">
-      <p className="font-['Decalotype:Bold',sans-serif] leading-none not-italic relative shrink-0 text-[20px] text-black text-center tracking-[-0.2px] uppercase">SHOP NOW</p>
+      <p className="font-primary leading-none not-italic relative shrink-0 text-[20px] text-black text-center tracking-[-0.2px] uppercase">SHOP NOW</p>
     </div>
   );
 }
@@ -1365,13 +1365,13 @@ function CanInfoWrap2() {
     <div className="content-stretch flex flex-col gap-[16px] items-center justify-center relative shrink-0 w-full max-w-[335px]" data-name="can-info-wrap">
       <motion.h4 
         whileHover={{ scale: 1.05, filter: "brightness(1.2)" }}
-        className="font-['Decalotype:Bold',sans-serif] leading-[0.93] min-w-full not-italic relative shrink-0 text-[32px] md:text-[38px] text-center text-white tracking-[-0.48px] uppercase w-full whitespace-pre-wrap cursor-pointer"
+        className="font-primary leading-[0.93] min-w-full not-italic relative shrink-0 text-[32px] md:text-[38px] text-center text-white tracking-[-0.48px] uppercase w-full whitespace-pre-wrap cursor-pointer"
       >
         MANGO DASH
       </motion.h4>
       <div className="flex items-center justify-center min-w-full relative shrink-0 w-full">
         <div className="rotate-[0.43deg] w-full">
-          <p className="font-['Neutral_Sans:Regular',sans-serif] leading-[normal] not-italic relative text-[16px] md:text-[20px] text-center text-white tracking-[-0.8px] w-full whitespace-pre-wrap">Golden sunshine in a can. Tropical mango for a sustained, happy lift.</p>
+          <p className="font-secondary-regular leading-[normal] not-italic relative text-[16px] md:text-[20px] text-center text-white tracking-[-0.8px] w-full whitespace-pre-wrap">Golden sunshine in a can. Tropical mango for a sustained, happy lift.</p>
         </div>
       </div>
       <Frame23 />
@@ -1417,7 +1417,7 @@ function Button2() {
       className="bg-black cursor-pointer hover:bg-neutral-800 transition-colors content-stretch flex items-center justify-center px-8 md:px-[32px] py-3 md:py-[16px] relative rounded-[100px] shrink-0" 
       data-name="button-1"
     >
-      <p className="font-['Decalotype:Bold',sans-serif] leading-none not-italic relative shrink-0 text-[20px] text-center text-white tracking-[-0.2px] uppercase">JOIN THE COMMUNITY</p>
+      <p className="font-primary leading-none not-italic relative shrink-0 text-[20px] text-center text-white tracking-[-0.2px] uppercase">JOIN THE COMMUNITY</p>
     </div>
   );
 }
@@ -1426,11 +1426,11 @@ function ContentWrap1() {
   return (
     <div className="content-stretch flex flex-col gap-[20px] md:gap-[30px] items-center px-6 md:px-0 pt-0 md:pt-0 relative shrink-0 w-full md:max-w-[65%]" data-name="content-wrap">
       <FadeInView>
-        <h2 className="font-['Decalotype:Bold',sans-serif] leading-[0.9] min-w-full not-italic relative shrink-0 text-[48px] md:text-[80px] lg:text-[100px] text-black text-center tracking-[-0.02em] uppercase w-full whitespace-pre-wrap">TESTED ON HUMANS</h2>
+        <h2 className="font-primary leading-[0.9] min-w-full not-italic relative shrink-0 text-[48px] md:text-[80px] lg:text-[100px] text-black text-center tracking-[-0.02em] uppercase w-full whitespace-pre-wrap">TESTED ON HUMANS</h2>
       </FadeInView>
       <FadeInView className="flex h-auto items-center justify-center relative shrink-0 w-full max-w-[600px]">
         <div className="rotate-[0.43deg] w-full">
-          <p className="font-['Neutral_Sans:Regular',sans-serif] leading-[1.4] not-italic relative text-[16px] md:text-[20px] text-black text-center tracking-[-0.8px] w-full whitespace-pre-wrap px-4">Spotted in the wild. Documented across the internet.</p>
+          <p className="font-secondary-regular leading-[1.4] not-italic relative text-[16px] md:text-[20px] text-black text-center tracking-[-0.8px] w-full whitespace-pre-wrap px-4">Spotted in the wild. Documented across the internet.</p>
         </div>
       </FadeInView>
       <FadeInView>
@@ -1460,8 +1460,8 @@ function InstagramVideoWrap({ url, username }: { url: string, username: string }
   }, [inView]);
 
   return (
-    <div ref={ref} className="content-stretch flex flex-col h-full items-start justify-end px-4 md:px-[22px] py-4 md:py-[28px] relative rounded-[15px] w-full bg-white will-change-transform transform-gpu" data-name="instagram-video-wrap">
-      <div aria-hidden="true" className="absolute inset-0 pointer-events-none rounded-[15px] overflow-hidden bg-black">
+    <div ref={ref} className="content-stretch flex flex-col h-full items-start justify-end px-4 md:px-[22px] py-4 md:py-[28px] relative rounded-card w-full bg-white will-change-transform transform-gpu" data-name="instagram-video-wrap">
+      <div aria-hidden="true" className="absolute inset-0 pointer-events-none rounded-card overflow-hidden bg-black">
         {isVideo ? (
           <video 
             ref={videoRef}
@@ -1483,8 +1483,8 @@ function InstagramVideoWrap({ url, username }: { url: string, username: string }
         )}
         <div className="absolute bg-gradient-to-t from-[rgba(0,0,0,0.6)] via-transparent to-transparent inset-[4px] md:inset-[6px] rounded-[10px]" />
       </div>
-      <div aria-hidden="true" className="absolute border-[4px] md:border-[6px] border-solid border-white inset-0 pointer-events-none rounded-[15px] z-10" />
-      <p className="font-['Decalotype:Bold',sans-serif] leading-[0.93] not-italic relative shrink-0 text-[18px] md:text-[32px] text-center text-white tracking-[-0.64px] uppercase z-20 mb-1 md:mb-2 ml-1 md:ml-2">{username}</p>
+      <div aria-hidden="true" className="absolute border-[4px] md:border-[6px] border-solid border-white inset-0 pointer-events-none rounded-card z-10" />
+      <p className="font-primary leading-[0.93] not-italic relative shrink-0 text-[18px] md:text-[32px] text-center text-white tracking-[-0.64px] uppercase z-20 mb-1 md:mb-2 ml-1 md:ml-2">{username}</p>
     </div>
   );
 }
@@ -1588,10 +1588,10 @@ interface ReviewCardProps {
 
 function ReviewCard({ name, text }: ReviewCardProps) {
   return (
-    <div className="bg-black flex flex-col gap-[15px] md:gap-[20px] items-center justify-center px-6 py-6 md:px-[30px] md:py-[30px] relative rounded-[15px] shrink-0 w-[280px] md:w-[350px] min-h-fit shadow-lg transition-transform hover:scale-105 duration-300 transform-gpu will-change-transform">
-      <div aria-hidden="true" className="absolute border border-solid border-white inset-0 pointer-events-none rounded-[15px]" />
-      <p className="font-['Neutral_Sans:Medium',sans-serif] leading-[0.94] not-italic relative text-[14px] md:text-[16px] text-center text-white uppercase w-full max-w-[289px] whitespace-pre-wrap">{name}</p>
-      <p className="font-['Decalotype:Bold',sans-serif] leading-[1.1] not-italic relative text-[24px] md:text-[36px] lg:text-[43px] text-center text-white uppercase w-full max-w-[289px] whitespace-pre-wrap">{text}</p>
+    <div className="bg-black flex flex-col gap-[15px] md:gap-[20px] items-center justify-center px-6 py-6 md:px-[30px] md:py-[30px] relative rounded-card shrink-0 w-[280px] md:w-[350px] min-h-fit shadow-lg transition-transform hover:scale-105 duration-300 transform-gpu will-change-transform">
+      <div aria-hidden="true" className="absolute border border-solid border-white inset-0 pointer-events-none rounded-card" />
+      <p className="font-secondary-medium leading-[0.94] not-italic relative text-[14px] md:text-[16px] text-center text-white uppercase w-full max-w-[289px] whitespace-pre-wrap">{name}</p>
+      <p className="font-primary leading-[1.1] not-italic relative text-[24px] md:text-[36px] lg:text-[43px] text-center text-white uppercase w-full max-w-[289px] whitespace-pre-wrap">{text}</p>
       <StarRating />
     </div>
   );
@@ -1618,10 +1618,10 @@ function Frame5() {
   return (
     <div className="content-stretch flex flex-col gap-[16px] md:gap-[24px] items-center justify-center not-italic relative shrink-0 text-black text-center w-full whitespace-pre-wrap">
       <FadeInView>
-        <h2 className="font-['Decalotype:Bold',sans-serif] leading-[0.9] relative shrink-0 text-[clamp(48px,12vw,128px)] tracking-[-0.02em] uppercase w-full">THE SEARCH IS OVER. THE DROP IS NEXT.</h2>
+        <h2 className="font-primary leading-[0.9] relative shrink-0 text-[clamp(48px,12vw,128px)] tracking-[-0.02em] uppercase w-full">THE SEARCH IS OVER. THE DROP IS NEXT.</h2>
       </FadeInView>
       <FadeInView>
-        <p className="font-['Neutral_Sans:Regular',sans-serif] leading-[1.4] relative shrink-0 text-[16px] md:text-[20px] tracking-[-0.8px] w-full max-w-[469px] px-4 md:px-0">Now that Sody has been located, we’re preparing the full distribution portal. Sign up now for launch notifications and special early-access offers. Stay ahead of the flow.</p>
+        <p className="font-secondary-regular leading-[1.4] relative shrink-0 text-[16px] md:text-[20px] tracking-[-0.8px] w-full max-w-[469px] px-4 md:px-0">Now that Sody has been located, we’re preparing the full distribution portal. Sign up now for launch notifications and special early-access offers. Stay ahead of the flow.</p>
       </FadeInView>
     </div>
   );
@@ -1655,8 +1655,8 @@ function NewsletterSignupContent() {
     <div className="content-stretch flex flex-col gap-4 items-center justify-center relative shrink-0 w-full max-w-[1000px]" data-name="newsletter-signup-content">
       <Frame5 />
       {status === 'success' ? (
-        <div className="bg-[#f2f87a] rounded-full px-12 py-6 animate-in fade-in zoom-in duration-500">
-          <p className="font-['Decalotype:Bold',sans-serif] text-[24px] text-[#8E9D4B] uppercase tracking-tight">YOU'RE IN THE CREW!</p>
+        <div className="bg-brand-yellow-light rounded-full px-12 py-6 animate-in fade-in zoom-in duration-500">
+          {/* <p className="font-primary text-[24px] text-brand-green-text uppercase tracking-tight">YOU'RE IN THE CREW!</p> */}
         </div>
       ) : (
         <form 
@@ -1671,8 +1671,8 @@ function NewsletterSignupContent() {
               name="email"
               required
               disabled={status === 'loading'}
-              placeholder={status === 'loading' ? "Sending..." : "Enter e-mail here"}
-              className="w-full h-[56px] bg-white border-none rounded-full px-8 py-4 text-black placeholder-black/30 font-['Neutral_Sans:Regular',sans-serif] text-[16px] md:text-[20px] tracking-[-0.8px] text-left focus:outline-none focus:ring-2 focus:ring-black/10 transition-all disabled:opacity-50"
+              placeholder={status === 'loading' ? "Sending..." : "meow@sodysodas.com"}
+              className="w-full h-[56px] bg-white border-none rounded-full px-8 py-4 text-black placeholder-black/30 font-secondary-regular text-[16px] md:text-[20px] tracking-[-0.8px] text-left focus:outline-none focus:ring-2 focus:ring-black/10 transition-all disabled:opacity-50"
             />
             <button 
               type="submit"
@@ -1688,8 +1688,8 @@ function NewsletterSignupContent() {
               )}
             </button>
           </div>
-          <p className="font-['Neutral_Sans:Regular',sans-serif] text-[12px] text-black/40 text-center max-w-[400px]">
-            By submitting this form, you agree to receive future updates about Sody. You can unsubscribe at any time.
+          <p className="font-secondary-regular text-[12px] text-black/40 text-center max-w-[400px]">
+            {/* By submitting this form, you agree to receive future updates about Sody. You can unsubscribe at any time. */}
           </p>
         </form>
       )}
@@ -1703,7 +1703,7 @@ function NewsletterSignupWrap() {
   return (
     <div 
       ref={containerRef}
-      className="bg-[#e5ef19] content-stretch flex flex-col h-auto items-center md:items-center px-6 md:px-10 pt-[120px] md:pt-[160px] pb-[80px] md:pb-[100px] relative rounded-[15px] shrink-0 w-full max-w-[1266px]" 
+      className="bg-[#e5ef19] content-stretch flex flex-col h-auto items-center md:items-center px-6 md:px-10 pt-[120px] md:pt-[160px] pb-[80px] md:pb-[100px] relative rounded-card shrink-0 w-full max-w-[1266px]" 
       data-name="newsletter-signup-wrap"
     >
       {/* <CatCursorFollower 
@@ -1721,10 +1721,10 @@ function NewsletterSignupWrap() {
 function ScrollingBar1() {
   return (
     <div className="relative w-full h-[60px] md:h-[81px] z-20 mt-[35px] md:mt-1" data-name="scrolling-bar-2">
-      <div className="overflow-hidden flex flex-nowrap h-[60px] md:h-[81px] bg-white shadow-[0_10px_30px_rgba(0,0,0,0.5)] rotate-[1.5deg]">
+      <div className="overflow-hidden flex flex-nowrap h-[60px] md:h-[81px] bg-white shadow-heavy rotate-[1.5deg]">
         <ParallaxText baseVelocity={2}>
           <div className="flex items-center">
-            <p className="font-['Decalotype:Bold',sans-serif] text-[32px] md:text-[48px] text-black uppercase px-5 -mt-1 md:-mt-2 leading-none">BUILT FOR THE FLOW STATE. WITHOUT THE NOISE</p>
+            <p className="font-primary text-[32px] md:text-[48px] text-black uppercase px-5 -mt-1 md:-mt-2 leading-none">BUILT FOR THE FLOW STATE. WITHOUT THE NOISE</p>
             <div className="flex items-center justify-center">
               <img src={imgImage200} alt="" className="w-[60px] md:w-[90px] flex-shrink-0" />
             </div>
@@ -1737,7 +1737,7 @@ function ScrollingBar1() {
 
 function Frame26() {
   return (
-    <div className="absolute content-stretch flex flex-col font-['Decalotype:Bold',sans-serif] gap-[17px] items-start leading-[0.93] left-[835px] not-italic text-[20px] text-white top-[100px] tracking-[-0.2px] uppercase w-[108px] whitespace-pre-wrap">
+    <div className="absolute content-stretch flex flex-col font-primary gap-[17px] items-start leading-[0.93] left-[835px] not-italic text-[20px] text-white top-[100px] tracking-[-0.2px] uppercase w-[108px] whitespace-pre-wrap">
       <p className="relative shrink-0 w-full">HOME</p>
       <p className="relative shrink-0 w-full">ABOUT</p>
       <p className="relative shrink-0 w-full">SHOP</p>
@@ -1748,7 +1748,7 @@ function Frame26() {
 
 function Frame27() {
   return (
-    <div className="absolute content-stretch flex flex-col font-['Decalotype:Bold',sans-serif] gap-[17px] items-start leading-[0.93] left-[1013px] not-italic text-[20px] text-white top-[100px] tracking-[-0.2px] uppercase w-[172px] whitespace-pre-wrap">
+    <div className="absolute content-stretch flex flex-col font-primary gap-[17px] items-start leading-[0.93] left-[1013px] not-italic text-[20px] text-white top-[100px] tracking-[-0.2px] uppercase w-[172px] whitespace-pre-wrap">
       <p className="relative shrink-0 w-full">Instagram</p>
       <p className="relative shrink-0 w-full">Facebook</p>
       <p className="relative shrink-0 w-full">Tiktok</p>
@@ -1759,7 +1759,7 @@ function Frame27() {
 
 function Frame28() {
   return (
-    <div className="absolute content-stretch flex flex-col font-['Decalotype:Bold',sans-serif] gap-[17px] items-start leading-[0.93] left-[1208px] not-italic text-[20px] text-white top-[100px] tracking-[-0.2px] uppercase w-[172px] whitespace-pre-wrap">
+    <div className="absolute content-stretch flex flex-col font-primary gap-[17px] items-start leading-[0.93] left-[1208px] not-italic text-[20px] text-white top-[100px] tracking-[-0.2px] uppercase w-[172px] whitespace-pre-wrap">
       <p className="relative shrink-0 w-full">e-mail</p>
       <p className="relative shrink-0 w-full">phone</p>
     </div>
@@ -1784,7 +1784,7 @@ function Group5() {
 function Frame7() {
   return (
     <div className="absolute content-stretch flex flex-col gap-[9px] items-start justify-center left-[79px] top-[239px] w-[244px]">
-      <p className="font-['Neutral_Sans:Regular',sans-serif] leading-[normal] not-italic relative shrink-0 text-[14px] text-[rgba(255,255,255,0.3)] tracking-[-0.56px] w-full whitespace-pre-wrap">Enter e-mail here</p>
+      <p className="font-secondary-regular leading-[normal] not-italic relative shrink-0 text-[14px] text-[rgba(255,255,255,0.3)] tracking-[-0.56px] w-full whitespace-pre-wrap">meow@sodysodas.com</p>
       <div className="h-0 relative shrink-0 w-full">
         <div className="absolute inset-[-1px_0_0_0]">
           <svg className="block size-full" fill="none" preserveAspectRatio="none" viewBox="0 0 244 1">
@@ -1799,7 +1799,7 @@ function Frame7() {
 function Frame24() {
   return (
     <div className="absolute bg-white content-stretch flex items-center justify-center left-[343px] px-8 py-3 rounded-[100px] top-[230px]">
-      <p className="font-['Decalotype:Bold',sans-serif] h-[17px] leading-none not-italic relative shrink-0 text-[15px] text-black text-center tracking-[-0.3px] uppercase w-[84px] whitespace-pre-wrap">JOIN THE CREW</p>
+      <p className="font-primary h-[17px] leading-none not-italic relative shrink-0 text-[15px] text-black text-center tracking-[-0.3px] uppercase w-[84px] whitespace-pre-wrap">JOIN THE CREW</p>
     </div>
   );
 }
@@ -1819,21 +1819,21 @@ function FooterDarkDescriptionOneColumn() {
               </g>
             </svg>
           </div>
-          <p className="font-['Neutral_Sans:Regular',sans-serif] leading-[normal] not-italic relative text-[14px] text-white tracking-[-0.56px] w-full max-w-[252px]">Sign up for our newsletter & special discounts down below.</p>
+          <p className="font-secondary-regular leading-[normal] not-italic relative text-[14px] text-white tracking-[-0.56px] w-full max-w-[252px]">Sign up for our newsletter & special discounts down below.</p>
           <div className="flex flex-col md:flex-row gap-4 items-center md:items-end w-full">
             <div className="flex flex-col gap-2 w-full max-w-[244px]">
-              <p className="font-['Neutral_Sans:Regular',sans-serif] text-[14px] text-[rgba(255,255,255,0.3)]">Enter e-mail here</p>
+              <p className="font-secondary-regular text-[14px] text-[rgba(255,255,255,0.3)]">meow@sodysodas.com</p>
               <div className="h-[1px] bg-white w-full opacity-30" />
             </div>
             <div className="bg-white px-8 py-3 rounded-[100px] cursor-pointer hover:opacity-80 transition-opacity">
-              <p className="font-['Decalotype:Bold',sans-serif] text-[15px] text-black text-center tracking-[-0.3px] uppercase">JOIN</p>
+              <p className="font-primary text-[15px] text-black text-center tracking-[-0.3px] uppercase">JOIN</p>
             </div>
           </div>
         </div>
         
         <div className="flex flex-col md:flex-row gap-12 md:gap-20">
           <div className="flex flex-col gap-4 items-center md:items-end">
-            <p className="font-['Neutral_Sans:Medium',sans-serif] text-[#c9c9c9] text-[13px] tracking-[-0.26px] uppercase">Socials</p>
+            <p className="font-secondary-medium text-[#c9c9c9] text-[13px] tracking-[-0.26px] uppercase">Socials</p>
             <div className="flex gap-4 text-white">
               <a href="#" className="hover:text-[#DAFC45] transition-colors"><InstagramIcon /></a>
               <a href="#" className="hover:text-[#DAFC45] transition-colors"><FacebookIcon /></a>
@@ -1842,7 +1842,7 @@ function FooterDarkDescriptionOneColumn() {
           </div>
 
           <div className="flex flex-col gap-4 items-center md:items-end">
-            <p className="font-['Neutral_Sans:Medium',sans-serif] text-[#c9c9c9] text-[13px] tracking-[-0.26px] uppercase">Contact</p>
+            <p className="font-secondary-medium text-[#c9c9c9] text-[13px] tracking-[-0.26px] uppercase">Contact</p>
             <div className="flex gap-4 text-white">
               <a href="mailto:hello@sody.com" className="hover:text-[#DAFC45] transition-colors"><EmailIcon /></a>
               <a href="tel:+123456789" className="hover:text-[#DAFC45] transition-colors"><PhoneIcon /></a>
@@ -1852,10 +1852,10 @@ function FooterDarkDescriptionOneColumn() {
       </div>
 
       <div className="max-w-[1440px] mx-auto mt-[60px] pt-[30px] border-t border-white/10 flex flex-col md:flex-row justify-between gap-4">
-        <p className="font-['Neutral_Sans:Medium',sans-serif] text-[#c9c9c9] text-[13px]">2026 Sody</p>
+        <p className="font-secondary-medium text-[#c9c9c9] text-[13px]">2026 Sody</p>
         <div className="flex gap-6">
-          <p className="font-['Neutral_Sans:Medium',sans-serif] text-[#c9c9c9] text-[13px] cursor-pointer hover:underline">Privacy Policy</p>
-          <p className="font-['Neutral_Sans:Medium',sans-serif] text-[#c9c9c9] text-[13px] cursor-pointer hover:underline">Terms of Service</p>
+          <p className="font-secondary-medium text-[#c9c9c9] text-[13px] cursor-pointer hover:underline">Privacy Policy</p>
+          <p className="font-secondary-medium text-[#c9c9c9] text-[13px] cursor-pointer hover:underline">Terms of Service</p>
         </div>
       </div>
     </div>
@@ -1887,7 +1887,7 @@ function MainPageWrap() {
 export default function Desktop() {
   return (
     <div className="bg-white relative w-full overflow-x-hidden min-h-screen" data-name="Desktop - 14">
-      <p className="-translate-x-1/2 absolute font-['Neutral_Sans:Regular',sans-serif] leading-none left-[27px] not-italic text-[20px] text-center text-white top-[-618px] uppercase w-[56px] whitespace-pre-wrap">SHOP</p>
+      <p className="-translate-x-1/2 absolute font-secondary-regular leading-none left-[27px] not-italic text-[20px] text-center text-white top-[-618px] uppercase w-[56px] whitespace-pre-wrap">SHOP</p>
       <div className="absolute h-0 left-[1.5px] top-[-594px] w-[51px]">
         <div className="absolute inset-[-1px_0_0_0]">
           <svg className="block size-full" fill="none" preserveAspectRatio="none" viewBox="0 0 51 1">
