@@ -378,7 +378,7 @@ function AboveFoldSection() {
         style={{ 
           position: isMobile ? "absolute" : ("fixed" as any),
           top: isMobile ? "auto" : logoTop,
-          bottom: isMobile ? "60px" : "auto",
+          bottom: isMobile ? "100px" : "auto",
           left: "50%",
           x: "-50%",
           y: 0,
@@ -1720,7 +1720,7 @@ function NewsletterSignupWrap() {
 
 function ScrollingBar1() {
   return (
-    <div className="relative w-full h-[60px] md:h-[81px] z-20 mt-[41px] md:mt-1" data-name="scrolling-bar-2">
+    <div className="relative w-full h-[60px] md:h-[81px] z-20 mt-[33px] md:mt-1" data-name="scrolling-bar-2">
       <div className="overflow-hidden flex flex-nowrap h-[60px] md:h-[81px] bg-white shadow-[0_10px_30px_rgba(0,0,0,0.5)] rotate-[1.5deg]">
         <ParallaxText baseVelocity={2}>
           <div className="flex items-center">
