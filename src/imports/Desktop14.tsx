@@ -132,7 +132,7 @@ function HeroNewsletter() {
 
   if (status === 'success') {
     return (
-      <div className="flex flex-col items-center gap-4 w-full max-w-[600px] px-6 relative z-[200] animate-in fade-in zoom-in duration-500">
+      <div className="flex flex-col items-center gap-4 w-full max-w-[600px] px-8 md:px-6 relative z-[200] animate-in fade-in zoom-in duration-500">
         <div className="bg-[#f2f87a] rounded-full px-12 py-6">
           <p className="font-['Decalotype:Bold',sans-serif] text-[24px] text-[#8E9D4B] uppercase tracking-tight">YOU'RE IN THE CREW!</p>
         </div>
@@ -141,7 +141,7 @@ function HeroNewsletter() {
   }
 
   return (
-    <div className="flex flex-col items-center gap-4 w-full max-w-[600px] px-6 relative z-[200]">
+    <div className="flex flex-col items-center gap-4 w-full max-w-[600px] px-8 md:px-6 relative z-[200]">
       <div className="flex flex-col text-center">
         <p className="font-['Neutral_Sans:Regular',sans-serif] leading-[1.4] text-[16px] md:text-[20px] text-black tracking-[-0.8px]">
           The search tool that found Sody is now yours. <br className="hidden md:block" />
@@ -961,7 +961,7 @@ interface BenefitsCardProps {
 
 function BenefitsCard({ icon, title, description, rotation = 0 }: BenefitsCardProps) {
   return (
-    <div className="bg-white content-stretch flex flex-row md:flex-col gap-0 md:gap-[clamp(4px,0.5vw,10px)] items-center justify-start md:justify-center md:px-[clamp(8px,1.65vw,25px)] px-4 py-4 md:px-6 md:py-[clamp(20px,4vw,60px)] relative rounded-[15px] md:rounded-[0.6vw] size-full overflow-hidden" data-name="benefits-card-content-wrap">
+    <div className="bg-white content-stretch flex flex-row md:flex-col gap-4 md:gap-[clamp(4px,0.5vw,10px)] items-center justify-start md:justify-center md:px-[clamp(8px,1.65vw,25px)] px-4 py-4 md:px-6 md:py-[clamp(20px,4vw,60px)] relative rounded-[15px] md:rounded-[0.6vw] size-full overflow-hidden" data-name="benefits-card-content-wrap">
       <div aria-hidden="true" className="absolute border-2 border-black border-solid inset-0 pointer-events-none rounded-[15px] md:rounded-[0.6vw]" />
       <div className="shrink-0" style={{ transform: `rotate(${rotation}deg)` }}>
         <BenefitsImageWrap icon={icon} />
