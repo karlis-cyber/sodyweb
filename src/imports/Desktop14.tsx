@@ -1437,7 +1437,7 @@ function ScrollingInstagramVideos() {
             >
               <InstagramVideoWrap url={item.video.url} username={item.video.user} />
               {item.hasCat && (
-                <div className="absolute flex h-[46px] md:h-[100.309px] items-center justify-center left-[13px] md:left-[29.1px] top-[-40px] md:top-[-78.48px] w-[160px] md:w-[349.273px] z-40 pointer-events-none" style={{ "--transform-inner-width": "1185", "--transform-inner-height": "21" } as React.CSSProperties}>
+                <div className="absolute flex h-[46px] md:h-[100.309px] items-center justify-center left-[13px] md:left-[29.1px] top-[-40px] md:top-[-78.48px] w-[160px] md:w-[349.273px] z-40 pointer-events-none scale-[0.7] origin-bottom-left" style={{ "--transform-inner-width": "1185", "--transform-inner-height": "21" } as React.CSSProperties}>
                   <div className="flex-none rotate-[1.76deg]">
                     <div className="h-[41px] md:h-[89.686px] relative w-[158px] md:w-[346.678px]" data-name="decorative-cat-element">
                       <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgDecorativeCatElement} />
@@ -1456,7 +1456,7 @@ function ScrollingInstagramVideos() {
             >
               <InstagramVideoWrap url={item.video.url} username={item.video.user} />
               {item.hasCat && (
-                <div className="absolute flex h-[46px] md:h-[100.309px] items-center justify-center left-[13px] md:left-[29.1px] top-[-40px] md:top-[-78.48px] w-[160px] md:w-[349.273px] z-40 pointer-events-none" style={{ "--transform-inner-width": "1185", "--transform-inner-height": "21" } as React.CSSProperties}>
+                <div className="absolute flex h-[46px] md:h-[100.309px] items-center justify-center left-[13px] md:left-[29.1px] top-[-40px] md:top-[-78.48px] w-[160px] md:w-[349.273px] z-40 pointer-events-none scale-[0.7] origin-bottom-left" style={{ "--transform-inner-width": "1185", "--transform-inner-height": "21" } as React.CSSProperties}>
                   <div className="flex-none rotate-[1.76deg]">
                     <div className="h-[41px] md:h-[89.686px] relative w-[158px] md:w-[346.678px]" data-name="decorative-cat-element">
                       <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgDecorativeCatElement} />
@@ -1765,32 +1765,36 @@ function FooterWhiteFullWidth() {
           <g id="Group 57">
             <path d={svgPaths.p2b1c5a00} fill="var(--fill-0, black)" />
             <path d={svgPaths.p30671800} fill="var(--fill-0, black)" />
-            <path d={svgPaths.pfa26cb0} fill="var(--fill-0, white)" />
-            <path d={svgPaths.p327c9a80} fill="var(--fill-0, white)" />
-            <path d={svgPaths.p2cc3d700} fill="var(--fill-0, white)" />
-            <path d={svgPaths.p28193980} fill="var(--fill-0, white)" />
-            <path d={svgPaths.p218b4c80} fill="var(--fill-0, white)" />
-            <path d={svgPaths.p38897500} fill="var(--fill-0, white)" />
-            <path d={svgPaths.p37dab700} fill="var(--fill-0, white)" />
-            <path d={svgPaths.p2161dc00} fill="var(--fill-0, white)" />
-            <path d={svgPaths.p28bb5400} fill="var(--fill-0, black)" />
-            <path d={svgPaths.p29f56df0} fill="var(--fill-0, black)" />
-            <path d={svgPaths.p245c4e72} fill="var(--fill-0, black)" />
-            <path d={svgPaths.p3cd53200} fill="var(--fill-0, black)" />
-            <path d={svgPaths.p2de00f00} fill="var(--fill-0, black)" />
-            <path d={svgPaths.p364d6920} fill="var(--fill-0, black)" />
-            <path d={svgPaths.p34328700} fill="var(--fill-0, black)" />
-            <path d={svgPaths.pba18d80} fill="var(--fill-0, black)" />
-            <path d={svgPaths.p1ae89d00} fill="var(--fill-0, black)" />
-            <path d={svgPaths.pdac4a80} fill="var(--fill-0, black)" />
-            <path d={svgPaths.p3717eb00} fill="var(--fill-0, black)" />
-            <path d={svgPaths.p9e49e80} fill="var(--fill-0, black)" />
-            <path d={svgPaths.p3efe3400} fill="var(--fill-0, black)" />
-            <path d={svgPaths.p3a880c00} fill="var(--fill-0, black)" />
-            <path d={svgPaths.pc5b6c80} fill="var(--fill-0, black)" />
-            <path d={svgPaths.p3d391f00} fill="var(--fill-0, black)" />
-            <path d={svgPaths.p25af3080} fill="var(--fill-0, black)" />
-            <path d={svgPaths.p2333fb80} fill="var(--fill-0, black)" />
+
+            <g transform="translate(300, -110)">
+              <path d={svgPaths.pfa26cb0} fill="var(--fill-0, white)" />
+              <path d={svgPaths.p327c9a80} fill="var(--fill-0, white)" />
+              <path d={svgPaths.p2cc3d700} fill="var(--fill-0, white)" />
+              <path d={svgPaths.p28193980} fill="var(--fill-0, white)" />
+              <path d={svgPaths.p218b4c80} fill="var(--fill-0, white)" />
+              <path d={svgPaths.p38897500} fill="var(--fill-0, white)" />
+              <path d={svgPaths.p37dab700} fill="var(--fill-0, white)" />
+              <path d={svgPaths.p2161dc00} fill="var(--fill-0, white)" />
+              <path d={svgPaths.p28bb5400} fill="var(--fill-0, black)" />
+              <path d={svgPaths.p29f56df0} fill="var(--fill-0, black)" />
+              <path d={svgPaths.p245c4e72} fill="var(--fill-0, black)" />
+              <path d={svgPaths.p3cd53200} fill="var(--fill-0, black)" />
+              <path d={svgPaths.p2de00f00} fill="var(--fill-0, black)" />
+              <path d={svgPaths.p364d6920} fill="var(--fill-0, black)" />
+              <path d={svgPaths.p34328700} fill="var(--fill-0, black)" />
+              <path d={svgPaths.pba18d80} fill="var(--fill-0, black)" />
+              <path d={svgPaths.p1ae89d00} fill="var(--fill-0, black)" />
+              <path d={svgPaths.pdac4a80} fill="var(--fill-0, black)" />
+              <path d={svgPaths.p3717eb00} fill="var(--fill-0, black)" />
+              <path d={svgPaths.p9e49e80} fill="var(--fill-0, black)" />
+              <path d={svgPaths.p3efe3400} fill="var(--fill-0, black)" />
+              <path d={svgPaths.p3a880c00} fill="var(--fill-0, black)" />
+              <path d={svgPaths.pc5b6c80} fill="var(--fill-0, black)" />
+              <path d={svgPaths.p3d391f00} fill="var(--fill-0, black)" />
+              <path d={svgPaths.p25af3080} fill="var(--fill-0, black)" />
+              <path d={svgPaths.p2333fb80} fill="var(--fill-0, black)" />
+            </g>
+
             <path d={svgPaths.p7febf80} fill="var(--fill-0, black)" />
             <path d={svgPaths.p2468b000} fill="var(--fill-0, black)" />
           </g>
@@ -1799,7 +1803,7 @@ function FooterWhiteFullWidth() {
 
       {/* Bottom Bar */}
       <div className="w-full max-w-[1440px] pt-6 md:pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
-        <p className="font-secondary-medium text-black/50 text-[13px]">© 2026 Sody. All rights reserved.</p>
+        <p className="font-secondary-medium text-black/50 text-[13px]">© 2026 Sody. All rights reserved. (what does this even mean?)</p>
         <div className="flex gap-6">
           <a href="#" className="font-secondary-medium text-black/50 hover:text-black hover:underline transition-colors text-[13px]">Privacy Policy</a>
           <a href="#" className="font-secondary-medium text-black/50 hover:text-black hover:underline transition-colors text-[13px]">Terms of Service</a>
@@ -1834,13 +1838,14 @@ function PostFooterTeaser() {
   };
 
   return (
-    <div className="w-full bg-[#1A1A1A] py-24 md:py-32 flex flex-col items-center justify-center px-6 relative z-10 border-t border-white/10" data-name="post-footer-teaser">
+    <div className="w-full bg-white py-24 md:py-32 flex flex-col items-center justify-center px-6 relative z-10 border-t border-black/10" data-name="post-footer-teaser">
       <div className="w-full max-w-[800px] flex flex-col items-center gap-6 text-center">
-        <h2 className="font-primary text-[32px] md:text-[40px] uppercase tracking-[-0.02em] leading-[0.9] text-white">
+        <h2 className="font-primary text-[32px] md:text-[40px] uppercase tracking-[-0.02em] leading-[0.9] text-black">
           Is this really it?
         </h2>
-        <p className="font-secondary-regular text-[16px] md:text-[18px] text-white/70 max-w-[460px] leading-relaxed">
-          Of course not. We'll update the website soon. But it's just enough to get you curious, right?
+        <p className="font-secondary-regular leading-[1.4] text-[16px] md:text-[16px] text-black tracking-normal max-w-[460px]">
+          Of course not. We'll expand the website soon.<br />
+          But it's just enough to get you curious, right?
         </p>
 
         {status === 'success' ? (
@@ -1861,7 +1866,7 @@ function PostFooterTeaser() {
                 required
                 disabled={status === 'loading'}
                 placeholder={status === 'loading' ? "Sending..." : "meow@sodysodas.com"}
-                className="w-full h-[56px] bg-[#e5ef19] border-none rounded-full px-8 py-4 text-black placeholder-black/60 font-secondary-regular text-[16px] md:text-[16px] tracking-normal text-left focus:outline-none focus:ring-2 focus:ring-[#e5ef19]/50 transition-all disabled:opacity-50"
+                className="w-full h-[56px] bg-[#e5ef19] border-none rounded-full px-8 py-4 text-black placeholder-[#b7c006] font-secondary-regular text-[16px] md:text-[16px] tracking-normal text-left focus:outline-none focus:ring-2 focus:ring-black/10 transition-all disabled:opacity-50"
               />
               <button
                 type="submit"
