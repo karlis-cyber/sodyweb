@@ -378,7 +378,7 @@ function AboveFoldSection() {
         style={{ 
           position: isMobile ? "absolute" : ("fixed" as any),
           top: isMobile ? "auto" : logoTop,
-          bottom: isMobile ? "50px" : "auto",
+          bottom: isMobile ? "58px" : "auto",
           left: "50%",
           x: "-50%",
           y: 0,
@@ -961,7 +961,7 @@ interface BenefitsCardProps {
 
 function BenefitsCard({ icon, title, description, rotation = 0 }: BenefitsCardProps) {
   return (
-    <div className="bg-white content-stretch flex flex-row md:flex-col gap-4 md:gap-[clamp(4px,0.5vw,10px)] items-center justify-start md:justify-center md:px-[clamp(8px,1.65vw,25px)] px-4 py-4 md:px-6 md:py-[clamp(20px,4vw,60px)] relative rounded-[15px] md:rounded-[0.6vw] size-full overflow-hidden" data-name="benefits-card-content-wrap">
+    <div className="bg-white content-stretch flex flex-row md:flex-col gap-3 md:gap-[clamp(4px,0.5vw,10px)] items-center justify-start md:justify-center md:px-[clamp(8px,1.65vw,25px)] px-4 py-4 md:px-6 md:py-[clamp(20px,4vw,60px)] relative rounded-[15px] md:rounded-[0.6vw] size-full overflow-hidden" data-name="benefits-card-content-wrap">
       <div aria-hidden="true" className="absolute border-2 border-black border-solid inset-0 pointer-events-none rounded-[15px] md:rounded-[0.6vw]" />
       <div className="shrink-0" style={{ transform: `rotate(${rotation}deg)` }}>
         <BenefitsImageWrap icon={icon} />
@@ -1720,7 +1720,7 @@ function NewsletterSignupWrap() {
 
 function ScrollingBar1() {
   return (
-    <div className="relative w-full h-[60px] md:h-[81px] z-20 mt-[30px] md:mt-1" data-name="scrolling-bar-2">
+    <div className="relative w-full h-[60px] md:h-[81px] z-20 mt-[35px] md:mt-1" data-name="scrolling-bar-2">
       <div className="overflow-hidden flex flex-nowrap h-[60px] md:h-[81px] bg-white shadow-[0_10px_30px_rgba(0,0,0,0.5)] rotate-[1.5deg]">
         <ParallaxText baseVelocity={2}>
           <div className="flex items-center">
