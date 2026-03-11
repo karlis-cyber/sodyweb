@@ -1,7 +1,6 @@
 import svgPaths from "./svg-uyofz9rk2p";
 import imgImage200 from "figma:asset/a8b5177e6963d95a2a6a08336b3f9335c96f5e08.png";
 import imgCanImage from "figma:asset/d25828766dd2eeab40a22974334bb326075fb977.png";
-import imgInstagramVideoWrap from "figma:asset/dde3764ec732c28165614c40653a267706ef7cdb.png";
 import imgDecorativeCatElement from "figma:asset/724dcae147ed28b987341d3b52d8dd6a7eeecf25.png";
 import imgCatSpriteSheet from "../assets/cat-sprite-sheet.png";
 import imgSodyStacked from "../assets/SODY_STACKED.svg";
@@ -21,6 +20,8 @@ import EmailIcon from "@mui/icons-material/Email";
 import PhoneIcon from "@mui/icons-material/Phone";
 import React, { useRef, useMemo } from "react";
 
+const PREMIUM_EASE = [0.21, 0.47, 0.32, 0.98] as const;
+
 function FadeInView({ children, className = "" }: { children: React.ReactNode, className?: string }) {
   return (
     <motion.div
@@ -29,7 +30,7 @@ function FadeInView({ children, className = "" }: { children: React.ReactNode, c
       viewport={{ once: true, margin: "-10% 0px" }}
       transition={{ 
         duration: 0.8, 
-        ease: [0.21, 0.47, 0.32, 0.98] // Custom cubic-bezier for premium feel
+        ease: PREMIUM_EASE // Custom cubic-bezier for premium feel
       }}
       className={className}
     >
@@ -951,18 +952,27 @@ function BenefitsImageWrap({ icon }: { icon: string }) {
   );
 }
 
-function BenefitsCardContentWrap() {
+interface BenefitsCardProps {
+  icon: string;
+  title: string;
+  description: string;
+  rotation?: number;
+}
+
+function BenefitsCard({ icon, title, description, rotation = 0 }: BenefitsCardProps) {
   return (
     <div className="bg-white content-stretch flex flex-row md:flex-col gap-0 md:gap-[clamp(4px,0.5vw,10px)] items-center justify-start md:justify-center md:px-[clamp(8px,1.65vw,25px)] px-4 py-4 md:px-6 md:py-[clamp(20px,4vw,60px)] relative rounded-[15px] md:rounded-[0.6vw] size-full overflow-hidden" data-name="benefits-card-content-wrap">
       <div aria-hidden="true" className="absolute border-2 border-black border-solid inset-0 pointer-events-none rounded-[15px] md:rounded-[0.6vw]" />
-      <div className="rotate-[-4.68deg] shrink-0">
-        <BenefitsImageWrap icon={iconNaturalCaffeine} />
+      <div className="shrink-0" style={{ transform: `rotate(${rotation}deg)` }}>
+        <BenefitsImageWrap icon={icon} />
       </div>
       <div className="flex flex-col md:items-center items-start pr-6 md:pr-0 gap-1 md:gap-2">
         <h3 className="font-['Decalotype:Bold',sans-serif] leading-none min-w-full not-italic relative shrink-0 text-[24px] md:text-[clamp(32px,4vw,40px)] text-black text-left md:text-center uppercase w-full whitespace-pre-wrap">
-          NATURAL CAFFEINE
+          {title}
         </h3>
-        <p className="font-['Neutral_Sans:Regular',sans-serif] leading-[normal] not-italic relative shrink-0 text-[14px] md:text-[clamp(14px,1.8vw,20px)] text-black text-left md:text-center tracking-[-0.8px] w-full max-w-[200px] md:max-w-[15.7vw] whitespace-pre-wrap">Guayusa caffeine for a clean, sustained lift.</p>
+        <p className="font-['Neutral_Sans:Regular',sans-serif] leading-[normal] not-italic relative shrink-0 text-[14px] md:text-[clamp(14px,1.8vw,20px)] text-black text-left md:text-center tracking-[-0.8px] w-full max-w-[200px] md:max-w-[15.7vw] whitespace-pre-wrap">
+          {description}
+        </p>
       </div>
     </div>
   );
@@ -989,23 +999,6 @@ function Frame2() {
   return (
     <div className="flex flex-col items-center justify-center relative w-full">
       <Group2 />
-    </div>
-  );
-}
-
-function BenefitsCardContentWrap1() {
-  return (
-    <div className="bg-white content-stretch flex flex-row md:flex-col gap-0 md:gap-[clamp(4px,0.5vw,10px)] items-center justify-start md:justify-center md:px-[clamp(8px,1.65vw,25px)] px-4 py-4 md:px-6 md:py-[clamp(20px,4vw,60px)] relative rounded-[15px] md:rounded-[0.6vw] size-full overflow-hidden" data-name="benefits-card-content-wrap">
-      <div aria-hidden="true" className="absolute border-2 border-black border-solid inset-0 pointer-events-none rounded-[15px] md:rounded-[0.6vw]" />
-      <div className="rotate-[6.6deg] shrink-0">
-        <BenefitsImageWrap icon={iconFortifiedNutrition} />
-      </div>
-      <div className="flex flex-col md:items-center items-start pr-6 md:pr-0 gap-1 md:gap-2">
-        <h3 className="font-['Decalotype:Bold',sans-serif] leading-none min-w-full not-italic relative shrink-0 text-[24px] md:text-[clamp(32px,4vw,40px)] text-black text-left md:text-center uppercase">
-          FORTIFIED NUTRITION
-        </h3>
-        <p className="font-['Neutral_Sans:Regular',sans-serif] leading-[normal] not-italic relative shrink-0 text-[14px] md:text-[clamp(14px,1.8vw,20px)] text-black text-left md:text-center tracking-[-0.8px] w-full max-w-[200px] md:max-w-[15.7vw] whitespace-pre-wrap">Vitamins B1, B2, B6, B12, C, E</p>
-      </div>
     </div>
   );
 }
@@ -1074,23 +1067,6 @@ function Frame3() {
   );
 }
 
-function BenefitsCardContentWrap2() {
-  return (
-    <div className="bg-white content-stretch flex flex-row md:flex-col gap-0 md:gap-[clamp(4px,0.5vw,10px)] items-center justify-start md:justify-center md:px-[clamp(8px,1.65vw,25px)] px-4 py-4 md:px-6 md:py-[clamp(20px,4vw,60px)] relative rounded-[15px] md:rounded-[0.6vw] size-full overflow-hidden" data-name="benefits-card-content-wrap">
-      <div aria-hidden="true" className="absolute border-2 border-black border-solid inset-0 pointer-events-none rounded-[15px] md:rounded-[0.6vw]" />
-      <div className="rotate-[-6.3deg] shrink-0">
-        <BenefitsImageWrap icon={iconRealFruits} />
-      </div>
-      <div className="flex flex-col md:items-center items-start pr-6 md:pr-0 gap-1 md:gap-2">
-        <h3 className="font-['Decalotype:Bold',sans-serif] leading-none min-w-full not-italic relative shrink-0 text-[24px] md:text-[clamp(32px,4vw,40px)] text-black text-left md:text-center uppercase w-full whitespace-pre-wrap">
-          REAL FRUITS
-        </h3>
-        <p className="font-['Neutral_Sans:Regular',sans-serif] leading-[normal] not-italic relative shrink-0 text-[14px] md:text-[clamp(14px,1.8vw,20px)] text-black text-left md:text-center tracking-[-0.8px] w-full max-w-[200px] md:max-w-[15.7vw] whitespace-pre-wrap">For authentic taste, texture, and a dose of fibre</p>
-      </div>
-    </div>
-  );
-}
-
 function Group3() {
   return (
     <div className="relative w-full aspect-[119/121]">
@@ -1108,23 +1084,6 @@ function Frame1() {
   return (
     <div className="flex flex-col items-center justify-center relative w-full">
       <Group3 />
-    </div>
-  );
-}
-
-function BenefitsCardContentWrap3() {
-  return (
-    <div className="bg-white content-stretch flex flex-row md:flex-col gap-0 md:gap-[clamp(4px,0.5vw,10px)] items-center justify-start md:justify-center md:px-[clamp(8px,1.65vw,25px)] px-4 py-4 md:px-6 md:py-[clamp(20px,4vw,60px)] relative rounded-[15px] md:rounded-[0.6vw] size-full overflow-hidden" data-name="benefits-card-content-wrap">
-      <div aria-hidden="true" className="absolute border-2 border-black border-solid inset-0 pointer-events-none rounded-[15px] md:rounded-[0.6vw]" />
-      <div className="rotate-[5.12deg] shrink-0">
-        <BenefitsImageWrap icon={iconNoootropics} />
-      </div>
-      <div className="flex flex-col md:items-center items-start pr-6 md:pr-0 gap-1 md:gap-2">
-        <h3 className="font-['Decalotype:Bold',sans-serif] leading-none min-w-full not-italic relative shrink-0 text-[24px] md:text-[clamp(32px,4vw,40px)] text-black text-left md:text-center uppercase w-full whitespace-pre-wrap">
-          NOOTROPICS
-        </h3>
-        <p className="font-['Neutral_Sans:Regular',sans-serif] leading-[normal] not-italic relative shrink-0 text-[14px] md:text-[clamp(14px,1.8vw,20px)] text-black text-left md:text-center tracking-[-0.8px] w-full max-w-[200px] md:max-w-[15.7vw] whitespace-pre-wrap">{`Lion's Mane + L-Theanine for focus, clarity, and calm energy.`}</p>
-      </div>
     </div>
   );
 }
@@ -1165,50 +1124,70 @@ function BenefitsWrap() {
       <div className="grid grid-cols-1 md:flex md:flex-row md:flex-nowrap justify-items-center justify-center items-center gap-6 md:gap-4 lg:gap-8 w-full max-w-[500px] md:max-w-none md:w-fit px-10 md:px-10 lg:px-20">
         <motion.div 
           style={{ x: isMobile ? 0 : smoothX1 }}
-          initial={isMobile ? { opacity: 0, y: 30 } : false}
-          whileInView={isMobile ? { opacity: 1, y: 0 } : false}
+          initial={isMobile ? { opacity: 0, y: 30 } : undefined}
+          whileInView={isMobile ? { opacity: 1, y: 0 } : undefined}
           viewport={{ once: true, margin: "-10% 0px" }}
-          transition={isMobile ? { duration: 0.8, delay: 0, ease: [0.21, 0.47, 0.32, 0.98] } : undefined}
+          transition={isMobile ? { duration: 0.8, delay: 0, ease: PREMIUM_EASE } : undefined}
           className="flex md:aspect-[286/350] items-center justify-center relative shrink-0 w-full md:w-[clamp(260px,28vw,320px)]"
         >
           <div className="flex-none size-full md:rotate-[-4.68deg]">
-            <BenefitsCardContentWrap />
+            <BenefitsCard 
+              icon={iconNaturalCaffeine}
+              title="NATURAL CAFFEINE"
+              description="Guayusa caffeine for a clean, sustained lift."
+              rotation={-4.68}
+            />
           </div>
         </motion.div>
         <motion.div 
           style={{ x: isMobile ? 0 : smoothX2 }}
-          initial={isMobile ? { opacity: 0, y: 30 } : false}
-          whileInView={isMobile ? { opacity: 1, y: 0 } : false}
+          initial={isMobile ? { opacity: 0, y: 30 } : undefined}
+          whileInView={isMobile ? { opacity: 1, y: 0 } : undefined}
           viewport={{ once: true, margin: "-10% 0px" }}
-          transition={isMobile ? { duration: 0.8, delay: 0.1, ease: [0.21, 0.47, 0.32, 0.98] } : undefined}
+          transition={isMobile ? { duration: 0.8, delay: 0.1, ease: PREMIUM_EASE } : undefined}
           className="flex md:aspect-[286/350] items-center justify-center relative shrink-0 w-full md:w-[clamp(260px,28vw,320px)]"
         >
           <div className="flex-none size-full md:rotate-[6.6deg]">
-            <BenefitsCardContentWrap1 />
+            <BenefitsCard 
+              icon={iconFortifiedNutrition}
+              title="FORTIFIED NUTRITION"
+              description="Vitamins B1, B2, B6, B12, C, E"
+              rotation={6.6}
+            />
           </div>
         </motion.div>
         <motion.div 
           style={{ x: isMobile ? 0 : smoothX3 }}
-          initial={isMobile ? { opacity: 0, y: 30 } : false}
-          whileInView={isMobile ? { opacity: 1, y: 0 } : false}
+          initial={isMobile ? { opacity: 0, y: 30 } : undefined}
+          whileInView={isMobile ? { opacity: 1, y: 0 } : undefined}
           viewport={{ once: true, margin: "-10% 0px" }}
-          transition={isMobile ? { duration: 0.8, delay: 0.2, ease: [0.21, 0.47, 0.32, 0.98] } : undefined}
+          transition={isMobile ? { duration: 0.8, delay: 0.2, ease: PREMIUM_EASE } : undefined}
           className="flex md:aspect-[286/350] items-center justify-center relative shrink-0 w-full md:w-[clamp(260px,28vw,320px)]"
         >
           <div className="flex-none size-full md:rotate-[-6.3deg]">
-            <BenefitsCardContentWrap2 />
+            <BenefitsCard 
+              icon={iconRealFruits}
+              title="REAL FRUITS"
+              description="For authentic taste, texture, and a dose of fibre"
+              rotation={-6.3}
+            />
           </div>
         </motion.div>
         <motion.div 
           style={{ x: isMobile ? 0 : smoothX4 }}
-          initial={isMobile ? { opacity: 0, y: 30 } : false}
-          whileInView={isMobile ? { opacity: 1, y: 0 } : false}
+          initial={isMobile ? { opacity: 0, y: 30 } : undefined}
+          whileInView={isMobile ? { opacity: 1, y: 0 } : undefined}
           viewport={{ once: true, margin: "-10% 0px" }}
-          transition={isMobile ? { duration: 0.8, delay: 0.3, ease: [0.21, 0.47, 0.32, 0.98] } : undefined}
+          transition={isMobile ? { duration: 0.8, delay: 0.3, ease: PREMIUM_EASE } : undefined}
           className="flex md:aspect-[286/350] items-center justify-center relative shrink-0 w-full md:w-[clamp(260px,28vw,320px)]"
         >
           <div className="flex-none size-full md:rotate-[5.12deg]">
-            <BenefitsCardContentWrap3 />
+            <BenefitsCard 
+              icon={iconNoootropics}
+              title="NOOTROPICS"
+              description="Lion's Mane + L-Theanine for focus, clarity, and calm energy."
+              rotation={5.12}
+            />
           </div>
         </motion.div>
       </div>
@@ -1578,7 +1557,7 @@ function Section2() {
   );
 }
 
-function Frame14() {
+function StarRating() {
   return (
     <div className="h-[16px] relative shrink-0 w-[120px]">
       <svg className="absolute block size-full" fill="none" preserveAspectRatio="none" viewBox="0 0 120 16">
@@ -1594,105 +1573,35 @@ function Frame14() {
   );
 }
 
-function Frame13() {
+interface ReviewCardProps {
+  name: string;
+  text: string;
+}
+
+function ReviewCard({ name, text }: ReviewCardProps) {
   return (
     <div className="bg-black flex flex-col gap-[15px] md:gap-[20px] items-center justify-center px-6 py-6 md:px-[30px] md:py-[30px] relative rounded-[15px] shrink-0 w-[280px] md:w-[350px] min-h-fit shadow-lg transition-transform hover:scale-105 duration-300 transform-gpu will-change-transform">
       <div aria-hidden="true" className="absolute border border-solid border-white inset-0 pointer-events-none rounded-[15px]" />
-      <p className="font-['Neutral_Sans:Medium',sans-serif] leading-[0.94] not-italic relative text-[14px] md:text-[16px] text-center text-white uppercase w-full max-w-[289px] whitespace-pre-wrap">JOHN JOHNSON</p>
-      <p className="font-['Decalotype:Bold',sans-serif] leading-[1.1] not-italic relative text-[24px] md:text-[36px] lg:text-[43px] text-center text-white uppercase w-full max-w-[289px] whitespace-pre-wrap">HELLO SDASDASDASDASASD</p>
-      <Frame14 />
+      <p className="font-['Neutral_Sans:Medium',sans-serif] leading-[0.94] not-italic relative text-[14px] md:text-[16px] text-center text-white uppercase w-full max-w-[289px] whitespace-pre-wrap">{name}</p>
+      <p className="font-['Decalotype:Bold',sans-serif] leading-[1.1] not-italic relative text-[24px] md:text-[36px] lg:text-[43px] text-center text-white uppercase w-full max-w-[289px] whitespace-pre-wrap">{text}</p>
+      <StarRating />
     </div>
   );
 }
 
-function Frame16() {
-  return (
-    <div className="h-[16px] relative shrink-0 w-[120px]">
-      <svg className="absolute block size-full" fill="none" preserveAspectRatio="none" viewBox="0 0 120 16">
-        <g id="Frame 203">
-          <path d={svgPaths.p3e298780} fill="var(--fill-0, #DAFC45)" id="Star 1" />
-          <path d={svgPaths.p2436db00} fill="var(--fill-0, #DAFC45)" id="Star 2" />
-          <path d={svgPaths.p1f970a00} fill="var(--fill-0, #DAFC45)" id="Star 3" />
-          <path d={svgPaths.p3d673f00} fill="var(--fill-0, #DAFC45)" id="Star 4" />
-          <path d={svgPaths.p12463400} fill="var(--fill-0, #DAFC45)" id="Star 5" />
-        </g>
-      </svg>
-    </div>
-  );
-}
-
-function Frame15() {
-  return (
-    <div className="bg-black flex flex-col gap-[15px] md:gap-[20px] items-center justify-center px-6 py-6 md:px-[30px] md:py-[30px] relative rounded-[15px] shrink-0 w-[280px] md:w-[350px] min-h-fit shadow-lg transition-transform hover:scale-105 duration-300 transform-gpu will-change-transform">
-      <div aria-hidden="true" className="absolute border border-solid border-white inset-0 pointer-events-none rounded-[15px]" />
-      <p className="font-['Neutral_Sans:Medium',sans-serif] leading-[0.94] not-italic relative text-[14px] md:text-[16px] text-center text-white uppercase w-full max-w-[289px] whitespace-pre-wrap">JOHN JOHNSON</p>
-      <p className="font-['Decalotype:Bold',sans-serif] leading-[1.1] not-italic relative text-[24px] md:text-[36px] lg:text-[43px] text-center text-white uppercase w-full max-w-[289px] whitespace-pre-wrap">I LOVE SODY ITS GREAT I CAN NOW DO SPLITS</p>
-      <Frame16 />
-    </div>
-  );
-}
-
-function Frame18() {
-  return (
-    <div className="h-[16px] relative shrink-0 w-[120px]">
-      <svg className="absolute block size-full" fill="none" preserveAspectRatio="none" viewBox="0 0 120 16">
-        <g id="Frame 203">
-          <path d={svgPaths.p3e298780} fill="var(--fill-0, #DAFC45)" id="Star 1" />
-          <path d={svgPaths.p2436db00} fill="var(--fill-0, #DAFC45)" id="Star 2" />
-          <path d={svgPaths.p1f970a00} fill="var(--fill-0, #DAFC45)" id="Star 3" />
-          <path d={svgPaths.p3d673f00} fill="var(--fill-0, #DAFC45)" id="Star 4" />
-          <path d={svgPaths.p12463400} fill="var(--fill-0, #DAFC45)" id="Star 5" />
-        </g>
-      </svg>
-    </div>
-  );
-}
-
-function Frame17() {
-  return (
-    <div className="bg-black flex flex-col gap-[15px] md:gap-[20px] items-center justify-center px-6 py-6 md:px-[30px] md:py-[30px] relative rounded-[15px] shrink-0 w-[280px] md:w-[350px] min-h-fit shadow-lg transition-transform hover:scale-105 duration-300 transform-gpu will-change-transform">
-      <div aria-hidden="true" className="absolute border border-solid border-white inset-0 pointer-events-none rounded-[15px]" />
-      <p className="font-['Neutral_Sans:Medium',sans-serif] leading-[0.94] not-italic relative text-[14px] md:text-[16px] text-center text-white uppercase w-full max-w-[289px] whitespace-pre-wrap">JOHN JOHNSON</p>
-      <p className="font-['Decalotype:Bold',sans-serif] leading-[1.1] not-italic relative text-[24px] md:text-[36px] lg:text-[43px] text-center text-white uppercase w-full max-w-[289px] whitespace-pre-wrap">I LOVE SODY ITS GREAT I CAN NOW DO FLIPS</p>
-      <Frame18 />
-    </div>
-  );
-}
-
-function Frame20() {
-  return (
-    <div className="h-[16px] relative shrink-0 w-[120px]">
-      <svg className="absolute block size-full" fill="none" preserveAspectRatio="none" viewBox="0 0 120 16">
-        <g id="Frame 203">
-          <path d={svgPaths.p3e298780} fill="var(--fill-0, #DAFC45)" id="Star 1" />
-          <path d={svgPaths.p2436db00} fill="var(--fill-0, #DAFC45)" id="Star 2" />
-          <path d={svgPaths.p1f970a00} fill="var(--fill-0, #DAFC45)" id="Star 3" />
-          <path d={svgPaths.p3d673f00} fill="var(--fill-0, #DAFC45)" id="Star 4" />
-          <path d={svgPaths.p12463400} fill="var(--fill-0, #DAFC45)" id="Star 5" />
-        </g>
-      </svg>
-    </div>
-  );
-}
-
-function Frame19() {
-  return (
-    <div className="bg-black flex flex-col gap-[15px] md:gap-[20px] items-center justify-center px-6 py-6 md:px-[30px] md:py-[30px] relative rounded-[15px] shrink-0 w-[280px] md:w-[350px] min-h-fit shadow-lg transition-transform hover:scale-105 duration-300 transform-gpu will-change-transform">
-      <div aria-hidden="true" className="absolute border border-solid border-white inset-0 pointer-events-none rounded-[15px]" />
-      <p className="font-['Neutral_Sans:Medium',sans-serif] leading-[0.94] not-italic relative text-[14px] md:text-[16px] text-center text-white uppercase w-full max-w-[289px] whitespace-pre-wrap">JOHN JOHNSON</p>
-      <p className="font-['Decalotype:Bold',sans-serif] leading-[1.1] not-italic relative text-[24px] md:text-[36px] lg:text-[43px] text-center text-white uppercase w-full max-w-[289px] whitespace-pre-wrap">I LOVE SODY ITS GREAT I CAN NOW DO SPLITS</p>
-      <Frame20 />
-    </div>
-  );
-}
+const REVIEWS = [
+  { name: "ALEX M.", text: "THE BEST ENERGY DRINK I'VE EVER HAD. CLEAN FOCUS." },
+  { name: "SARAH L.", text: "NO JITTERS, JUST PURE PRODUCTIVITY. LOVE THE YUZU!" },
+  { name: "JORDAN K.", text: "SODY IS MY NEW DAILY DRIVER. THE FLAVOR IS UNBEATABLE." },
+  { name: "CHRIS P.", text: "PERFECT FOR LATE NIGHT CODING SESSIONS. NO CRASH." }
+];
 
 function ScrollingReviews() {
   return (
     <div className="content-stretch flex gap-[32px] items-center pb-[120px] pt-[30px] relative" data-name="scrolling-reviews">
-      <Frame13 />
-      <Frame15 />
-      <Frame17 />
-      <Frame19 />
+      {REVIEWS.map((review, index) => (
+        <ReviewCard key={index} name={review.name} text={review.text} />
+      ))}
     </div>
   );
 }
@@ -1708,14 +1617,6 @@ function Frame5() {
       </FadeInView>
     </div>
   );
-}
-
-function Frame6() {
-  return null;
-}
-
-function Frame4() {
-  return null;
 }
 
 function NewsletterSignupContent() {
