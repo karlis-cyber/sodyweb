@@ -1809,6 +1809,81 @@ function FooterWhiteFullWidth() {
   );
 }
 
+function PostFooterTeaser() {
+  const [status, setStatus] = React.useState<'idle' | 'loading' | 'success' | 'error'>('idle');
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    setStatus('loading');
+
+    const form = e.currentTarget;
+    const formData = new FormData(form);
+    const url = form.action;
+
+    try {
+      await fetch(url, {
+        method: 'POST',
+        mode: 'no-cors',
+        body: formData
+      });
+      setStatus('success');
+    } catch (error) {
+      console.error('Error!', error);
+      setStatus('error');
+    }
+  };
+
+  return (
+    <div className="w-full bg-[#1A1A1A] py-24 md:py-32 flex flex-col items-center justify-center px-6 relative z-10 border-t border-white/10" data-name="post-footer-teaser">
+      <div className="w-full max-w-[800px] flex flex-col items-center gap-6 text-center">
+        <h2 className="font-primary text-[32px] md:text-[40px] uppercase tracking-[-0.02em] leading-[0.9] text-white">
+          Is this really it?
+        </h2>
+        <p className="font-secondary-regular text-[16px] md:text-[18px] text-white/70 max-w-[460px] leading-relaxed">
+          Of course not. We'll update the website soon. But it's just enough to get you curious, right?
+        </p>
+
+        {status === 'success' ? (
+          <div className="bg-[#e5ef19] rounded-full px-8 py-4 mt-2 animate-in fade-in zoom-in duration-500">
+            <p className="font-primary text-[18px] text-black uppercase tracking-tight m-0">You're in the crew!</p>
+          </div>
+        ) : (
+          <form
+            onSubmit={handleSubmit}
+            action="https://script.google.com/macros/s/AKfycbwqVpVEtYb8X7-PxVWWKnnJot_XrBkevxwnuqp1rKvzDMPZ7029kvM2wz7XnE2pNoieoQ/exec"
+            method="POST"
+            className="flex flex-col items-center gap-4 w-full justify-center max-w-[400px] mt-2"
+          >
+            <div className="relative w-full">
+              <input
+                type="email"
+                name="email"
+                required
+                disabled={status === 'loading'}
+                placeholder={status === 'loading' ? "Sending..." : "meow@sodysodas.com"}
+                className="w-full h-[56px] bg-[#e5ef19] border-none rounded-full px-8 py-4 text-black placeholder-black/60 font-secondary-regular text-[16px] md:text-[16px] tracking-normal text-left focus:outline-none focus:ring-2 focus:ring-[#e5ef19]/50 transition-all disabled:opacity-50"
+              />
+              <button
+                type="submit"
+                disabled={status === 'loading'}
+                className="absolute right-[6px] top-1/2 -translate-y-1/2 bg-black cursor-pointer group/arrow flex items-center justify-center w-[44px] h-[44px] rounded-full shrink-0 border-none disabled:bg-neutral-600 z-10"
+              >
+                {status === 'loading' ? (
+                  <span className="text-white text-[12px]">...</span>
+                ) : (
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className="transition-transform duration-150 group-hover/arrow:translate-x-[2px]">
+                    <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="white" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                )}
+              </button>
+            </div>
+          </form>
+        )}
+      </div>
+    </div>
+  );
+}
+
 function MainPageWrap() {
   return (
     <div className="relative content-stretch flex flex-col items-center w-full" data-name="main-page-wrap">
@@ -1827,6 +1902,7 @@ function MainPageWrap() {
         <NewsletterSignupWrap />
       </div> */}
       <FooterWhiteFullWidth />
+      <PostFooterTeaser />
     </div>
   );
 }
