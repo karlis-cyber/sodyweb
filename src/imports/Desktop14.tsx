@@ -10,6 +10,7 @@ import iconNoootropics from "../assets/nootropics.svg";
 import iconFortifiedNutrition from "../assets/fortified-nutrition.svg";
 import iconRealFruits from "../assets/real-fruits.svg";
 import { motion, useScroll, useTransform, useVelocity, useAnimationFrame, useSpring, useMotionValue } from "motion/react";
+import { useInView } from "react-intersection-observer";
 import { CatCursorAnimation } from "../app/components/CatCursorAnimation";
 import { CatCursorFollower } from "../app/components/CatPixelSprite";
 import { FlavorPickerSection } from "../app/components/FlavorPicker";
@@ -1451,14 +1452,31 @@ function ContentWrap1() {
 
 function InstagramVideoWrap({ url, username }: { url: string, username: string }) {
   const isVideo = url.toLowerCase().endsWith('.mp4') || url.toLowerCase().endsWith('.webm');
+  const { ref, inView } = useInView({
+    threshold: 0.1,
+    triggerOnce: true,
+  });
+
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  React.useEffect(() => {
+    if (inView && videoRef.current) {
+      videoRef.current.play().catch(() => {
+        // Handle potential autoplay block
+      });
+    } else if (!inView && videoRef.current) {
+      videoRef.current.pause();
+    }
+  }, [inView]);
 
   return (
-    <div className="content-stretch flex flex-col h-full items-start justify-end px-4 md:px-[22px] py-4 md:py-[28px] relative rounded-[15px] w-full bg-white will-change-transform transform-gpu" data-name="instagram-video-wrap">
+    <div ref={ref} className="content-stretch flex flex-col h-full items-start justify-end px-4 md:px-[22px] py-4 md:py-[28px] relative rounded-[15px] w-full bg-white will-change-transform transform-gpu" data-name="instagram-video-wrap">
       <div aria-hidden="true" className="absolute inset-0 pointer-events-none rounded-[15px] overflow-hidden bg-black">
         {isVideo ? (
           <video 
-            src={url}
-            autoPlay 
+            ref={videoRef}
+            src={inView ? url : undefined}
+            preload="none"
             loop 
             muted 
             playsInline
@@ -1468,7 +1486,7 @@ function InstagramVideoWrap({ url, username }: { url: string, username: string }
           <img 
             alt={username} 
             className="absolute inset-[4px] md:inset-[6px] w-[calc(100%-8px)] md:w-[calc(100%-12px)] h-[calc(100%-8px)] md:h-[calc(100%-12px)] object-cover rounded-[10px]"
-            src={url}
+            src={inView ? url : undefined}
             loading="lazy"
             decoding="async"
           />
