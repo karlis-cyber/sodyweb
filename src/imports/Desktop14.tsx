@@ -257,7 +257,7 @@ function Group4({ logoWidth, windowWidth, isHovered, setIsHovered }: { logoWidth
             }}
             animate={{ 
               rotate: isHovered ? -5 : 0,
-              y: isHovered ? (windowWidth && windowWidth < 768 ? -40 : -2) : 0
+              y: isHovered ? -2 : 0
             }}
             transition={{ type: "spring", stiffness: 200, damping: 25 }}
           >
@@ -294,7 +294,7 @@ function Group4({ logoWidth, windowWidth, isHovered, setIsHovered }: { logoWidth
             d={svgPaths.p7febf80} 
             fill="var(--fill-0, black)" 
             id="Vector_29" 
-            className="pointer-events-auto cursor-help"
+            className="pointer-events-auto cursor-default"
             onMouseEnter={() => setIsHovered?.(true)}
             onMouseLeave={() => setIsHovered?.(false)}
           />
@@ -378,10 +378,10 @@ function AboveFoldSection() {
         style={{ 
           position: isMobile ? "absolute" : ("fixed" as any),
           top: isMobile ? "auto" : logoTop,
-          bottom: isMobile ? (isHovered ? "110px" : "100px") : "auto",
+          bottom: isMobile ? "50px" : "auto",
           left: "50%",
-          translateY: 0,
           x: "-50%",
+          y: 0,
           width: isMobile ? "90%" : logoWidth,
           transformOrigin: isMobile ? "center" : "top center",
           zIndex: 100,
@@ -734,7 +734,7 @@ function Layer2() {
 
 function DecorativeElementCat() {
   return (
-    <div className="grid-cols-[max-content] grid-rows-[max-content] inline-grid leading-[0] pt-24 md:pt-0 mb-0 md:mb-[-170px] place-items-start relative shrink-0 scale-[0.6] md:scale-100 origin-top max-h-[500px] md:max-h-none" data-name="decorative-element-cat">
+    <div className="grid-cols-[max-content] grid-rows-[max-content] inline-grid leading-[0] pt-10 md:pt-0 mb-10 md:mb-[-170px] place-items-start relative shrink-0 scale-[0.6] md:scale-100 origin-top max-h-[500px] md:max-h-none" data-name="decorative-element-cat">
       <motion.div
         animate={{ scale: [1, 1.15, 1] }}
         transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
@@ -816,7 +816,7 @@ function Section() {
   return (
     <div className="relative shrink-0 w-full" data-name="section-1">
       <div className="flex flex-col items-center size-full">
-        <div className="content-stretch flex flex-col items-center py-[80px] md:py-[100px] px-6 md:px-[60px] relative w-full">
+        <div className="content-stretch flex flex-col items-center pt-[80px] md:pt-[100px] pb-[160px] md:pb-[100px] px-6 md:px-[60px] relative w-full">
           <H1Wrap />
           <DecorativeElementCat />
         </div>
@@ -872,7 +872,7 @@ function Frame12() {
 
 function BenefitsTable() {
   return (
-    <div className="bg-[#2B2B2B] border-[2px] border-white content-stretch flex gap-3 md:gap-[clamp(30px,4.5vw,60px)] items-center px-4 md:px-[clamp(30px,4vw,60px)] py-[10px] md:py-[clamp(8px,1vw,16px)] relative rounded-[80px] md:rounded-[100px] flex-nowrap justify-center" data-name="benefits-table">
+    <div className="bg-[#2B2B2B] border-[2px] border-white content-stretch flex gap-4 md:gap-[clamp(30px,4.5vw,60px)] items-center px-6 md:px-[clamp(30px,4vw,60px)] py-[10px] md:py-[clamp(8px,1vw,16px)] relative rounded-[80px] md:rounded-[100px] flex-nowrap justify-center w-full max-w-full md:w-auto md:max-w-none mx-auto" data-name="benefits-table">
       <Frame />
       <Frame9 />
       <Frame10 />
@@ -1120,7 +1120,7 @@ function BenefitsWrap() {
   const smoothX4 = useSpring(x4, { stiffness: 50, damping: 20 });
 
   return (
-    <div ref={containerRef} className="relative w-full overflow-visible z-50 flex justify-center -mt-[40px] md:-mt-[170px] mb-[100px] md:mb-[280px]" data-name="benefits-wrap">
+    <div ref={containerRef} className="relative w-full overflow-visible z-50 flex justify-center -mt-[120px] md:-mt-[170px] mb-[100px] md:mb-[280px]" data-name="benefits-wrap">
       <div className="grid grid-cols-1 md:flex md:flex-row md:flex-nowrap justify-items-center justify-center items-center gap-6 md:gap-4 lg:gap-8 w-full max-w-[500px] md:max-w-none md:w-fit px-10 md:px-10 lg:px-20">
         <motion.div 
           style={{ x: isMobile ? 0 : smoothX1 }}
@@ -1720,7 +1720,7 @@ function NewsletterSignupWrap() {
 
 function ScrollingBar1() {
   return (
-    <div className="relative w-full h-[60px] md:h-[81px] z-20 mt-[33px] md:mt-1" data-name="scrolling-bar-2">
+    <div className="relative w-full h-[60px] md:h-[81px] z-20 mt-[30px] md:mt-1" data-name="scrolling-bar-2">
       <div className="overflow-hidden flex flex-nowrap h-[60px] md:h-[81px] bg-white shadow-[0_10px_30px_rgba(0,0,0,0.5)] rotate-[1.5deg]">
         <ParallaxText baseVelocity={2}>
           <div className="flex items-center">
