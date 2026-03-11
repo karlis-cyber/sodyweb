@@ -378,7 +378,7 @@ function AboveFoldSection() {
         style={{ 
           position: isMobile ? "absolute" : ("fixed" as any),
           top: isMobile ? "auto" : logoTop,
-          bottom: isMobile ? (isHovered ? "110px" : "100px") : "auto",
+          bottom: isMobile ? (isHovered ? "70px" : "60px") : "auto",
           left: "50%",
           translateY: 0,
           x: "-50%",
