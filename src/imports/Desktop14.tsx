@@ -257,7 +257,7 @@ function Group4({ logoWidth, windowWidth, isHovered, setIsHovered }: { logoWidth
             }}
             animate={{ 
               rotate: isHovered ? -5 : 0,
-              y: isHovered ? -2 : 0
+              y: isHovered ? (windowWidth && windowWidth < 768 ? -40 : -2) : 0
             }}
             transition={{ type: "spring", stiffness: 200, damping: 25 }}
           >
@@ -378,7 +378,7 @@ function AboveFoldSection() {
         style={{ 
           position: isMobile ? "absolute" : ("fixed" as any),
           top: isMobile ? "auto" : logoTop,
-          bottom: isMobile ? (isHovered ? "70px" : "60px") : "auto",
+          bottom: isMobile ? (isHovered ? "110px" : "100px") : "auto",
           left: "50%",
           translateY: 0,
           x: "-50%",
