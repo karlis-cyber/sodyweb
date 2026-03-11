@@ -377,7 +377,7 @@ function AboveFoldSection() {
       <motion.div 
         style={{ 
           position: isMobile ? "absolute" : ("fixed" as any),
-          top: isMobile ? (isHovered ? "40%" : "45%") : logoTop,
+          top: isMobile ? (isHovered ? "28%" : "32%") : logoTop,
           bottom: isMobile ? "auto" : "auto",
           left: "50%",
           x: "-50%",
