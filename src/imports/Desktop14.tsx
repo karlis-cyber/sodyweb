@@ -6,16 +6,14 @@ import imgSodyStacked from "../assets/SODY_STACKED.svg";
 import imgSodyHead from "../assets/SODY_HEAD.svg";
 
 import { motion, useScroll, useTransform, useVelocity, useAnimationFrame, useSpring, useMotionValue } from "motion/react";
+import React, { useRef, useMemo, useState, Suspense, lazy } from "react";
+import { Link } from "react-router";
 import { useInView } from "react-intersection-observer";
-import { CatCursorAnimation } from "../app/components/CatCursorAnimation";
-import { CatCursorFollower } from "../app/components/CatPixelSprite";
-import { FlavorPickerSection } from "../app/components/FlavorPicker";
+
+const FlavorPickerSection = lazy(() => import("../app/components/FlavorPicker").then(module => ({ default: module.FlavorPickerSection })));
+
 import InstagramIcon from "@mui/icons-material/Instagram";
-import FacebookIcon from "@mui/icons-material/Facebook";
-import LinkedInIcon from "@mui/icons-material/LinkedIn";
-import EmailIcon from "@mui/icons-material/Email";
-import PhoneIcon from "@mui/icons-material/Phone";
-import React, { useRef, useMemo, useState } from "react";
+import { Helmet } from "react-helmet-async";
 
 const PREMIUM_EASE = [0.21, 0.47, 0.32, 0.98] as const;
 
@@ -445,7 +443,7 @@ function ScrollingBar() {
           <div className="flex items-center">
             <p className="font-primary text-[32px] md:text-[48px] text-white uppercase px-5 -mt-1 md:-mt-2 leading-none">FUNCTIONAL SODA FOR CLARITY & CALM ENERGY</p>
             <div className="flex items-center justify-center">
-              <img src={imgImage200} alt="" width={90} height={90} aria-hidden="true" className="w-[60px] md:w-[90px] flex-shrink-0" />
+              <img src={imgImage200} alt="Sody Soda Can" width={90} height={90} className="w-[60px] md:w-[90px] flex-shrink-0" />
             </div>
           </div>
         </ParallaxText>
@@ -623,11 +621,14 @@ function H1Wrap() {
   return (
     <div className="content-stretch flex flex-col gap-[20px] md:gap-[30px] items-center mb-[-100px] md:mb-[-170px] relative shrink-0 w-full md:max-w-[65%]" data-name="h1-wrap">
       <FadeInView>
-        <h1 className="font-primary leading-[0.9] not-italic relative shrink-0 text-[48px] md:text-[80px] lg:text-[100px] text-black text-center tracking-[-0.02em] uppercase w-full whitespace-pre-wrap">{`BUILT FOR THE FLOW STATE. WITHOUT THE NOISE`}</h1>
+        <h1 className="font-primary leading-[0.9] not-italic relative shrink-0 text-[48px] md:text-[80px] lg:text-[100px] text-black text-center tracking-[-0.02em] uppercase w-full whitespace-pre-wrap flex flex-col">
+          <span className="text-[20px] md:text-[32px] tracking-normal mb-2 text-black/60">THE NOOTROPIC FUNCTIONAL SODA</span>
+          <span>BUILT FOR THE FLOW STATE.</span>
+        </h1>
       </FadeInView>
       <FadeInView className="flex items-center justify-center relative shrink-0 w-full max-w-[600px]">
         <div className="rotate-[0.43deg] w-full">
-          <p className="font-secondary-regular leading-[1.4] not-italic relative text-[16px] md:text-[16px] text-black text-center tracking-normal whitespace-pre-wrap px-4">Field-tested during the search for Sody, now officially released. Engineered for the focus required to locate the impossible. No sugar spikes. No jitters.</p>
+          <h2 className="font-secondary-regular leading-[1.4] not-italic relative text-[16px] md:text-[16px] text-black text-center tracking-normal whitespace-pre-wrap px-4">Field-tested during the search for Sody, now officially released. Engineered with L-Theanine and Lion's Mane for the focus required to locate the impossible. Zero added sugar. No spikes. No jitters.</h2>
         </div>
       </FadeInView>
       <FadeInView>
@@ -998,11 +999,13 @@ function Section1() {
   return (
     <div className="bg-white content-stretch flex flex-col gap-0 h-auto items-center pb-0 pt-[80px] md:pt-[100px] relative shrink-0 w-full" data-name="section-2">
       <ContentWrap />
-      <div className="mt-0 mb-0 w-full relative z-0">
-        <FlavorPickerSection
-          flavors={MOCK_FLAVORS}
-          className="w-full bg-transparent"
-        />
+      <div className="mt-0 mb-0 w-full relative z-0 min-h-[100vh]">
+        <Suspense fallback={<div className="h-full min-h-[100vh] flex flex-col items-center justify-center bg-[#060707]"><p className="text-[#e5ef19] font-primary text-[24px] uppercase tracking-wide animate-pulse">Loading 3D Experience...</p></div>}>
+          <FlavorPickerSection
+            flavors={MOCK_FLAVORS}
+            className="w-full bg-transparent"
+          />
+        </Suspense>
       </div>
     </div>
   );
@@ -1025,7 +1028,7 @@ function ImageWrap() {
 function BenefitsImageWrap({ icon }: { icon: string }) {
   return (
     <div className="flex flex-col items-center justify-center relative shrink-0 w-[clamp(100px,12.5vw,160px)] h-[clamp(100px,12.5vw,160px)]" data-name="benefits-image-wrap">
-      <img src={icon} alt="" width={40} height={40} aria-hidden="true" className="w-full h-full object-contain" />
+      <img src={icon} alt="Benefit icon" width={40} height={40} className="w-full h-full object-contain" />
     </div>
   );
 }
@@ -1614,7 +1617,7 @@ function ScrollingInstagramVideos() {
                 <div className="absolute flex h-[46px] md:h-[100.309px] items-center justify-center left-[13px] md:left-[29.1px] top-[-40px] md:top-[-78.48px] w-[160px] md:w-[349.273px] z-40 pointer-events-none scale-[0.7] origin-bottom-left" style={{ "--transform-inner-width": "1185", "--transform-inner-height": "21" } as React.CSSProperties}>
                   <div className="flex-none rotate-[1.76deg]">
                     <div className="h-[41px] md:h-[89.686px] relative w-[158px] md:w-[346.678px]" data-name="decorative-cat-element">
-                      <img alt="" aria-hidden="true" width={100} height={100} className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgDecorativeCatElement} />
+                      <img alt="Decorative cat paw element" width={100} height={100} className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgDecorativeCatElement} />
                     </div>
                   </div>
                 </div>
@@ -1633,7 +1636,7 @@ function ScrollingInstagramVideos() {
                 <div className="absolute flex h-[46px] md:h-[100.309px] items-center justify-center left-[13px] md:left-[29.1px] top-[-40px] md:top-[-78.48px] w-[160px] md:w-[349.273px] z-40 pointer-events-none scale-[0.7] origin-bottom-left" style={{ "--transform-inner-width": "1185", "--transform-inner-height": "21" } as React.CSSProperties}>
                   <div className="flex-none rotate-[1.76deg]">
                     <div className="h-[41px] md:h-[89.686px] relative w-[158px] md:w-[346.678px]" data-name="decorative-cat-element">
-                      <img alt="" aria-hidden="true" width={100} height={100} className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgDecorativeCatElement} />
+                      <img alt="Decorative cat paw element" width={100} height={100} className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgDecorativeCatElement} />
                     </div>
                   </div>
                 </div>
@@ -1837,7 +1840,7 @@ function ScrollingBar1() {
           <div className="flex items-center">
             <p className="font-primary text-[32px] md:text-[48px] text-black uppercase px-5 -mt-1 md:-mt-2 leading-none">BUILT FOR THE FLOW STATE. WITHOUT THE NOISE</p>
             <div className="flex items-center justify-center">
-              <img src={imgImage200} alt="" width={90} height={90} aria-hidden="true" className="w-[60px] md:w-[90px] flex-shrink-0" />
+              <img src={imgImage200} alt="Sody Soda Can" width={90} height={90} className="w-[60px] md:w-[90px] flex-shrink-0" />
             </div>
           </div>
         </ParallaxText>
@@ -1960,8 +1963,8 @@ function FooterWhiteFullWidth() {
       <div className="w-full max-w-[1440px] pt-6 md:pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
         <p className="font-secondary-medium text-black/50 text-[13px] text-center md:text-left">© 2026 Sody. All rights reserved.<br className="md:hidden" /> (what does this even mean?)</p>
         <div className="flex gap-6">
-          <a href="#" className="font-secondary-medium text-black/50 hover:text-black hover:underline transition-colors text-[13px]">Privacy Policy</a>
-          <a href="#" className="font-secondary-medium text-black/50 hover:text-black hover:underline transition-colors text-[13px]">Terms of Service</a>
+          <Link to="/privacy" className="font-secondary-medium text-black/50 hover:text-black hover:underline transition-colors text-[13px]">Privacy Policy</Link>
+          <Link to="/terms" className="font-secondary-medium text-black/50 hover:text-black hover:underline transition-colors text-[13px]">Terms of Service</Link>
         </div>
       </div>
     </footer>
@@ -2078,8 +2081,22 @@ function MainPageWrap() {
 }
 
 export default function Desktop() {
+  const structuredData = {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Sody",
+    "url": "https://sodysodas.com",
+    "logo": "https://sodysodas.com/og-image.jpg",
+    "description": "Functional Soda for Clarity & Calm Energy with Nootropics",
+  };
+
   return (
     <NavInvertedProvider>
+      <Helmet>
+        <title>Sody - Functional Soda for Clarity & Calm Energy</title>
+        <meta name="description" content="Sody is the functional soda for the modern creative. Zero added sugar, real fruit, and a clean nootropic stack of L-Theanine and Lion's Mane." />
+        <script type="application/ld+json">{JSON.stringify(structuredData)}</script>
+      </Helmet>
       <div className="bg-white relative w-full overflow-x-hidden min-h-screen" data-name="Desktop - 14">
         <p className="-translate-x-1/2 absolute font-secondary-regular leading-none left-[27px] not-italic text-[16px] text-center text-white top-[-618px] uppercase w-[56px] whitespace-pre-wrap">SHOP</p>
         <div className="absolute h-0 left-[1.5px] top-[-594px] w-[51px]">

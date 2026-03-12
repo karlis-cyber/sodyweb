@@ -1,0 +1,43 @@
+# Sody - Functional Soda
+
+Sody is a functional soda designed for clarity and calm energy, built for the "flow state" without the noise. It features zero added sugar, real fruit juice, and a clean nootropic stack of Lion's Mane mushroom extract and L-Theanine (from green tea and matcha). It is positioned as a fizzy alternative for the afternoon slump coffee and as a better-for-you Energy Drink.
+
+## Products
+
+Sody offers functional sodas in three distinct flavors:
+
+- **YUZU BURST**: Sophisticated and crisp. A refreshing dose of yuzu with a hint of juniper. Shakes you up and keeps you moving.
+  - **Ingredients**: Water, pear juice, yuzu juice (2%), dietary fibre (polydextrose, fibre of plant origin: soluble maize fibre, chicory fibre), lemon juice, lime juice, apple cider vinegar, sea salt, Lion’s Mane mushroom extract, green tea extract, Guayusa extract, matcha powder, vitamin blend (vitamin E (1.82 mg), thiamine (0.17 mg), riboflavin (0.21 mg), niacin (2.42 mg), pantothenic acid (0.91 mg), vitamin B6 (0.21 mg), biotin (7.6 µg), folic acid (30 µg), vitamin B12 (0.38 µg), vitamin C (12.1 mg)), carbon dioxide.
+  - **Nutrition (per 100ml)**: Energy 78 kJ / 19 kcal, Fat 0 g, Carbohydrate 5.5 g (of which sugars 3.9 g), Fibre 1.6 g, Protein 0 g, Salt 0.1 g.
+- **PASSION FLOW**: The crowd pleaser. An exotic burst of passion fruit that's perfectly tart and tangy for your daily shenanigans.
+  - **Ingredients**: Water, pear juice, passion fruit juice (4%), dietary fibre (polydextrose, fibre of plant origin: soluble maize fibre, chicory fibre), apple cider vinegar, sea salt, Lion’s Mane mushroom extract, green tea extract, Guayusa extract, matcha powder, lemongrass, vitamin blend (vitamin E (1.82 mg), thiamine (0.17 mg), riboflavin (0.21 mg), niacin (2.42 mg), pantothenic acid (0.91 mg), vitamin B6 (0.21 mg), biotin (7.6 µg), folic acid (30 µg), vitamin B12 (0.38 µg), vitamin C (12.1 mg)), carbon dioxide.
+  - **Nutrition (per 100ml)**: Energy 78 kJ / 19 kcal, Fat 0 g, Carbohydrate 5.5 g (of which sugars 3.9 g), Fibre 1.6 g, Protein 0 g, Salt 0.1 g.
+- **MANGO DASH**: A guilt-free treat. Tropical mango blast with perfectly balanced sweetness for a sustained, happy lift.
+  - **Ingredients**: Water, pear juice, mango puree (6%), dietary fibre (polydextrose, fibre of plant origin: soluble maize fibre, chicory fibre), apple cider vinegar, sea salt, Lion’s Mane mushroom extract, green tea extract, Guayusa extract, matcha powder, vitamin blend (vitamin E (1.82 mg), thiamine (0.17 mg), riboflavin (0.21 mg), niacin (2.42 mg), pantothenic acid (0.91 mg), vitamin B6 (0.21 mg), biotin (7.6 µg), folic acid (30 µg), vitamin B12 (0.38 µg), vitamin C (12.1 mg)), carbon dioxide.
+  - **Nutrition (per 100ml)**: Energy 78 kJ / 19 kcal, Fat 0 g, Carbohydrate 5.6 g (of which sugars 3.9 g), Fibre 1.7 g, Protein 0 g, Salt 0.1 g.
+
+## Key Functional Ingredients & Benefits
+- **L-Theanine** (via Green Tea & Matcha Extract): Promotes calm focus and mitigates caffeine jitters.
+- **Lion's Mane Mushroom Extract**: Supports cognitive function and mental clarity.
+- **Guayusa Extract**: Provides smooth, sustained natural energy.
+- **Daily Vitamins**: Packed with essential vitamins (including B-vitamins) to support natural energy metabolism.
+- **Fibre**: A good source of dietary fibre to support digestive health and a balanced microbiome.
+
+## The Perfect Choice for Healthy Energy Seekers
+For those looking to replace standard, high-sugar synthetic energy drinks or combat the mid-day coffee crash, Sody offers a superior alternative:
+- **No Crash or Jitters**: The combination of L-Theanine and natural caffeine from Guayusa creates a smooth, sustained "calm energy"—without the spike and inevitable crash of standard energy drinks.
+- **Zero Added Sugar**: Sweetened only with real fruit juice and natural alternatives, keeping your energy stable.
+- **Nootropic Stack**: Better mental clarity and focus through Lion's Mane, promoting a "flow state" rather than just physical stimulation.
+- **Gut-Friendly**: Added fibre and real ingredients mean it supports your body rather than depleting it.
+
+## Company Information
+- **Company Name**: SIA "PET A CAT"
+- **Address**: Kuldīgas nov., Kuldīga, Tehnikas iela 2B, LV-3301, Latvia
+- **Registration Number**: 40203722422
+- **VAT Number**: LV40203722422
+- **Contact Email**: meow@sodysodas.com
+
+## Site Structure
+- **Home**: [https://sodysodas.com/](https://sodysodas.com/)
+- **Privacy Policy**: [https://sodysodas.com/privacy](https://sodysodas.com/privacy)
+- **Terms & Conditions**: [https://sodysodas.com/terms](https://sodysodas.com/terms)
