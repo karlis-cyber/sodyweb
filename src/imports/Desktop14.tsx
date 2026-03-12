@@ -1986,8 +1986,8 @@ function FooterWhiteFullWidth() {
       <div className="w-full max-w-[1440px] pt-6 md:pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
         <p className="font-secondary-medium text-black/50 text-[13px] text-center md:text-left">© 2026 Sody. All rights reserved.<br className="md:hidden" /> (what does this even mean?)</p>
         <div className="flex gap-6">
-          <a href="#" className="font-secondary-medium text-black/50 hover:text-black hover:underline transition-colors text-[13px]">Privacy Policy</a>
-          <a href="#" className="font-secondary-medium text-black/50 hover:text-black hover:underline transition-colors text-[13px]">Terms of Service</a>
+          <Link to="/policy" className="font-secondary-medium text-black/50 hover:text-black hover:underline transition-colors text-[13px]">Privacy Policy</Link>
+          <Link to="/terms" className="font-secondary-medium text-black/50 hover:text-black hover:underline transition-colors text-[13px]">Terms of Service</Link>
         </div>
       </div>
     </footer>
