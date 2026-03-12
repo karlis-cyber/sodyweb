@@ -2025,7 +2025,7 @@ function PostFooterTeaser() {
           Is this really it?
         </h2>
         <p className="font-secondary-regular leading-[1.4] text-[16px] md:text-[16px] text-black tracking-normal max-w-[460px]">
-          Of course not. We'll expand the website soon.<br />
+          No. We're still working on the website.<br /><br />
           But it's just enough to get you curious, right?
         </p>
 
