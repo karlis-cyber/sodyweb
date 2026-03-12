@@ -7,6 +7,7 @@ import imgSodyHead from "../assets/SODY_HEAD.svg";
 
 import { motion, useScroll, useTransform, useVelocity, useAnimationFrame, useSpring, useMotionValue } from "motion/react";
 import { Link } from "react-router-dom";
+import { trackEvent } from "../app/analytics";
 import { useInView } from "react-intersection-observer";
 import { CatCursorAnimation } from "../app/components/CatCursorAnimation";
 import { CatCursorFollower } from "../app/components/CatPixelSprite";
@@ -135,7 +136,10 @@ function MainButton({ inverted }: { inverted: boolean }) {
     <div
       className={`cursor-pointer group content-stretch flex items-center justify-center px-6 md:px-[32px] py-3 md:py-[16px] relative rounded-[100px] shrink-0 transition-colors duration-300 ${inverted ? 'bg-white' : 'bg-black'}`}
       data-name="main-button"
-      onClick={() => setTapped((v) => !v)}
+      onClick={() => {
+        trackEvent('click', { link_id: 'sody_store', location: 'nav_bar' });
+        setTapped((v) => !v);
+      }}
       onMouseLeave={() => setTapped(false)}
     >
       <p className={`font-primary leading-none not-italic relative shrink-0 text-[16px] text-center tracking-[-0.2px] uppercase transition-all duration-300 group-hover:scale-95 ${inverted ? 'text-black' : 'text-white'}`}>SODY STORE</p>
@@ -167,6 +171,7 @@ function HeroNewsletter() {
         body: formData
       });
       setStatus('success');
+      trackEvent('generate_lead', { method: 'newsletter', location: 'hero' });
     } catch (error) {
       console.error('Error!', error);
       setStatus('error');
@@ -183,6 +188,7 @@ function HeroNewsletter() {
             href="https://www.findsody.com/"
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() => trackEvent('click', { link_id: 'sody_search_party', link_url: 'https://findsody.com', location: 'hero' })}
             className="underline decoration-1 underline-offset-4 font-bold transition-all duration-300 hover:text-white"
           >
             Sody Search Party
@@ -1778,6 +1784,7 @@ function NewsletterSignupContent() {
         body: formData
       });
       setStatus('success');
+      trackEvent('generate_lead', { method: 'newsletter', location: 'middle' });
     } catch (error) {
       console.error('Error!', error);
       setStatus('error');
@@ -2018,6 +2025,7 @@ function PostFooterTeaser() {
         body: formData
       });
       setStatus('success');
+      trackEvent('generate_lead', { method: 'newsletter', location: 'bottom' });
     } catch (error) {
       console.error('Error!', error);
       setStatus('error');
@@ -2126,3 +2134,4 @@ export default function Desktop() {
     </NavInvertedProvider>
   );
 }
+
