@@ -972,7 +972,7 @@ function ContentWrap() {
       </FadeInView>
       <FadeInView className="flex h-auto items-center justify-center relative shrink-0 w-full max-w-[600px]">
         <div className="rotate-[0.43deg] w-full">
-          <p className="font-secondary-regular leading-[1.4] not-italic relative text-[16px] md:text-[16px] text-black text-center tracking-normal w-full whitespace-pre-wrap px-4">We do too. The first cup is a ritual. The third one? More of a cry for help. That’s why we made Sody. A fizzy alternative to your daily fuel that delivers on flavor and function. <span className="font-semibold">Zero added sugar. No artificial sweeteners.</span></p>
+          <p className="font-secondary-regular leading-[1.4] not-italic relative text-[16px] md:text-[16px] text-black text-center tracking-normal w-full whitespace-pre-wrap px-4">We do too. The first cup is a ritual. The third one? More of a cry for help. That’s why we made Sody. A fizzy alternative to your daily fuel that delivers on flavor and goes beyond in function. <span className="font-semibold">Zero added sugar. No artificial sweeteners.</span></p>
         </div>
       </FadeInView>
       <FadeInView className="flex h-auto items-center justify-center relative shrink-0 w-full">
