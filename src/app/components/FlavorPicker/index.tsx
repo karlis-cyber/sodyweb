@@ -5,7 +5,29 @@ import React, { useState, useEffect, useCallback } from "react";
 import { FlavorUI, FlavorDetails, FloatingPills } from "./FlavorUI";
 import { FlavorScene } from "./FlavorScene";
 
-// ... (FlavorData and FlavorPickerProps remain same)
+// ... FlavorData type
+export interface FlavorData {
+  name: string;
+  price: string;
+  description: string;
+  model_url: string;
+  color: string;
+  label_url: string;
+  metallic_url: string;
+  roughness_url: string;
+  sweetness: number;
+  ingredients?: {
+    list: string;
+    storage: string;
+  };
+  nutritionFacts?: { nutrient: string; value: string; indent?: boolean }[];
+}
+
+interface FlavorPickerProps {
+  flavors: FlavorData[];
+  className?: string;
+  style?: React.CSSProperties;
+}
 
 export function FlavorPickerSection({ flavors, className = "bg-dark-100", style }: FlavorPickerProps) {
   const [currentFlavor, setCurrentFlavor] = useState(0);
@@ -16,7 +38,7 @@ export function FlavorPickerSection({ flavors, className = "bg-dark-100", style 
     if (isChanging) return;
     setIsChanging(true);
     setCurrentFlavor(newIndex);
-    
+
     // Duration matches the quick spin animation
     setTimeout(() => {
       setIsChanging(false);
@@ -51,18 +73,18 @@ export function FlavorPickerSection({ flavors, className = "bg-dark-100", style 
     <section className={`relative w-full flex flex-col md:flex-row items-center justify-center max-w-[1400px] mx-auto py-0 gap-0 md:gap-8 ${className}`} style={style}>
       {/* 3D Scene Layer (Left side on desktop) */}
       <div className="relative w-full md:w-[60%] flex items-center justify-center p-0 md:p-4">
-        <FlavorScene 
-          flavorIndex={currentFlavor} 
+        <FlavorScene
+          flavorIndex={currentFlavor}
           flavors={flavors}
           isChanging={isChanging}
           onNext={nextFlavor}
           onPrev={prevFlavor}
         />
       </div>
-      
+
       {/* Narrative Layer (Right side on desktop) */}
       <div className="w-full md:w-[40%] flex justify-center md:justify-start px-4 md:px-0 mt-0 md:mt-0">
-        <FlavorDetails 
+        <FlavorDetails
           flavor={flavors[currentFlavor]}
           onNext={nextFlavor}
           onPrev={prevFlavor}

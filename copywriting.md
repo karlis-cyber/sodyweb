@@ -3,17 +3,17 @@
 This file contains all the text used across the SODY website. You can make edits here, and then ask me to pull the new copy into the codebase!
 
 ## Global / Common
-- **Buy Button:** BUY NOW
+- **Buy Button:** VISIT STORE
 
 ## Newsletter Sign Ups (Top and Bottom)
 - **Input Placeholder:** meow@sodysodas.com
 - **Sending Status:** Sending...
 <!-- - **Consent Text:** By submitting this form, you agree to receive future updates about Sody. You can unsubscribe at any time. -->
-- **Success Message:** YOU'RE IN THE CREW!
+- **Success Message:** 
 
 ## Top Callout Banner
-- **Message:** The search tool that found Sody is now yours.
-- **Sub-message:** Get it on Wolt now & sign up for priority access to our official portal launch.
+- **Message:** The fuel behind the Sody Search Party is now yours (almost).
+- **Sub-message:** Drop your e-mail to get on the first batch.
 
 ## Scrolling Marquee 1
 - **Text:** FUNCTIONAL SODA FOR CLARITY & CALM ENERGY
@@ -24,8 +24,8 @@ This file contains all the text used across the SODY website. You can make edits
 - **Button:** explore flavors
 
 ## The Wall (Benefits Section)
-- **Headline:** THE 2PM WALL. IT’S TALLER THAN IT LOOKS
-- **Description:** Most energy drinks want you to 'crush' your day. We’d rather you just finish your work so you can go home. Sody provides a grounded, calm energy—the kind that helps you actually solve a problem instead of just vibrating near it.
+- **Headline:** LOVE COFFEE?
+- **Description:** We do too. The first cup is a ritual. The third one? More of a cry for help. That's why we made Sody. A fizzy alternative to your daily fuel that delivers on flavor and function. Zero added sugar. No artificial sweeteners.
 
 ### Ingredients Table
 - **CAFFEINE:** 100MG
@@ -33,39 +33,23 @@ This file contains all the text used across the SODY website. You can make edits
 - **LION’S MANE:** 500MG
 - **L-THEANINE:** 100MG
 
-### Features Cards
-- **Card 1 Title:** NATURAL CAFFEINE
-- **Card 1 Desc:** Guayusa caffeine for a clean, sustained lift.
-- **Card 2 Title:** FORTIFIED NUTRITION
-- **Card 2 Desc:** Vitamins B1, B2, B6, B12, C, E
-- **Card 3 Title:** REAL FRUITS
-- **Card 3 Desc:** For authentic taste, texture, and a dose of fibre
-- **Card 4 Title:** NOOTROPICS
-- **Card 4 Desc:** Lion's Mane + L-Theanine for focus, clarity, and calm energy.
-
 ## Flavors (Mockup Descriptions)
 - **Price Tag:** FROM 2.95
 - **Button:** SHOP NOW
 
-**Flavor 1 - PASSION FLOW:**
-- **Component Text:** A delightful blend of mango and other delicious flavors that truly satisfies.
-- *(3D Model Text: Exotic passionfruit - tart and tangy for ultimate clarity and calm focus.)*
+**Flavor 1 - YUZU BURST:**
+- **Component Text:** Sophisticated and crisp. A refreshing dose of yuzu with a hint of juniper. Shakes you up and keeps you moving.
 
-**Flavor 2 - YUZU BURST:**
-- **Component Text:** Crisp, citrusy, and just the right amount of tart to keep you moving.
-- *(3D Model Text: Refreshing dose of yuzu - our least sweet flavour - perfect as a refreshing drink.)*
+**Flavor 2 - PASSION FLOW:**
+- **Component Text:** The crowd pleaser. An exotic burst of passion fruit that's perfectly tart and tangy for your daily shenanigans.
 
 **Flavor 3 - MANGO DASH:**
-- **Component Text:** Golden sunshine in a can. Tropical mango for a sustained, happy lift.
-- *(3D Model Text: Tropical mango blast - perfectly balanced sweetness for an energetic lift.)*
-
-## Scrolling Marquee 2
-- **Text:** BUILT FOR THE FLOW STATE. WITHOUT THE NOISE
+- **Component Text:** A guilt-free treat. Tropical mango blast with perfectly balanced sweetness for a sustained, happy lift.
 
 ## Community / Socials Section
-- **Headline:** TESTED ON HUMANS
-- **Subheadline:** Spotted in the wild. Documented across the internet.
-- **Button:** JOIN THE COMMUNITY
+- **Headline:** HAVE YOU SEEN SODY?
+- **Subheadline:** We lost him recently. Turns out he just took a stroll around the concrete jungle.
+- **Button:** WATCH THE STORY
 
 ### Testimonial Placeholders
 - **Reviewer:** JOHN JOHNSON (Repeated 4 times)

@@ -47,7 +47,7 @@
   --brand-green-text: #8E9D4B;
 
   /* Centralized Flavor Colors */
-  --flavor-purple: #C8A0D0;
+  --flavor-purple: #CA80D9;
   --flavor-orange: #FFBB12;
 
   /* Centralized Dark Scales (Contextual Grays) */
@@ -179,6 +179,19 @@
   --font-primary: 'Decalotype:Bold', sans-serif;
   --font-secondary-regular: 'Neutral_Sans:Regular', sans-serif;
   --font-secondary-medium: 'Neutral_Sans:Medium', sans-serif;
+
+  /* Animations */
+  --animate-liquid: liquid 3s ease-in-out infinite alternate;
+}
+
+@keyframes liquid {
+  0% {
+    clip-path: inset(0 100% 0 0);
+  }
+
+  100% {
+    clip-path: inset(0 0 0 0);
+  }
 }
 
 @layer base {

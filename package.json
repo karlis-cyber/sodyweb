@@ -82,6 +82,7 @@
     "@types/fs-extra": "^11.0.4",
     "@vitejs/plugin-react": "4.7.0",
     "fs-extra": "^11.3.4",
+    "puppeteer": "^24.39.0",
     "r3f-perf": "^7.2.3",
     "tailwindcss": "4.1.12",
     "vite": "6.3.5"

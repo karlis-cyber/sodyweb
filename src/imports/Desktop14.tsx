@@ -15,7 +15,7 @@ import FacebookIcon from "@mui/icons-material/Facebook";
 import LinkedInIcon from "@mui/icons-material/LinkedIn";
 import EmailIcon from "@mui/icons-material/Email";
 import PhoneIcon from "@mui/icons-material/Phone";
-import React, { useRef, useMemo } from "react";
+import React, { useRef, useMemo, useState } from "react";
 
 const PREMIUM_EASE = [0.21, 0.47, 0.32, 0.98] as const;
 
@@ -127,15 +127,19 @@ function NavBarItemsWrap() {
   );
 }
 
-function MainButton() {
+function MainButton({ inverted }: { inverted: boolean }) {
+  const [tapped, setTapped] = useState(false);
+
   return (
     <div
-      className="bg-black cursor-pointer group content-stretch flex items-center justify-center px-6 md:px-[32px] py-3 md:py-[16px] relative rounded-[100px] shrink-0"
+      className={`cursor-pointer group content-stretch flex items-center justify-center px-6 md:px-[32px] py-3 md:py-[16px] relative rounded-[100px] shrink-0 transition-colors duration-300 ${inverted ? 'bg-white' : 'bg-black'}`}
       data-name="main-button"
+      onClick={() => setTapped((v) => !v)}
+      onMouseLeave={() => setTapped(false)}
     >
-      <p className="font-primary leading-none not-italic relative shrink-0 text-[14px] md:text-[16px] text-center text-white tracking-[-0.2px] uppercase transition-transform duration-150 group-hover:scale-95">SODY STORE</p>
-      <div className="absolute -bottom-12 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity duration-150 pointer-events-none">
-        <div className="relative bg-[#FFBB12] text-black text-[14px] md:text-[16px] font-primary px-3 py-1.5 rounded-lg whitespace-nowrap tracking-wide">
+      <p className={`font-primary leading-none not-italic relative shrink-0 text-[16px] text-center tracking-[-0.2px] uppercase transition-all duration-300 group-hover:scale-95 ${inverted ? 'text-black' : 'text-white'}`}>SODY STORE</p>
+      <div className={`absolute -bottom-12 left-1/2 -translate-x-1/2 transition-opacity duration-150 pointer-events-none ${tapped ? 'opacity-100' : 'opacity-0 md:group-hover:opacity-100'}`}>
+        <div className="relative bg-[#FFBB12] text-black text-[16px] font-primary px-3 py-1.5 rounded-lg whitespace-nowrap tracking-wide">
           VERY SOON™
           <div className="absolute -top-[6px] left-1/2 -translate-x-1/2 w-0 h-0 border-l-[6px] border-l-transparent border-r-[6px] border-r-transparent border-b-[6px] border-b-[#FFBB12]" />
         </div>
@@ -168,18 +172,9 @@ function HeroNewsletter() {
     }
   };
 
-  if (status === 'success') {
-    return (
-      <div className="flex flex-col items-center gap-4 w-full max-w-[600px] px-8 md:px-6 relative z-[200] animate-in fade-in zoom-in duration-500">
-        <div className="bg-brand-yellow-light rounded-full px-12 py-6">
-          {/* <p className="font-primary text-[24px] text-brand-green-text uppercase tracking-tight">YOU'RE IN THE CREW!</p> */}
-        </div>
-      </div>
-    );
-  }
-
   return (
     <div className="flex flex-col items-center gap-8 w-full max-w-[600px] px-8 md:px-6 relative z-[200]">
+      <CountUpTimer />
       <div className="flex flex-col text-center">
         <p className="font-secondary-regular leading-[1.4] text-[16px] md:text-[16px] text-black tracking-normal">
           The fuel behind the Sody Search Party is now yours (almost). <br className="hidden md:block" />
@@ -193,24 +188,36 @@ function HeroNewsletter() {
         method="POST"
         className="flex flex-col items-center gap-4 w-full justify-center"
       >
-        <div className="relative w-full max-w-[400px]">
+        <div aria-live="polite" className={`relative isolate w-full max-w-[400px] overflow-hidden rounded-full transition-colors duration-500 ease-out ${status === 'success' ? 'bg-black' : 'bg-white'}`}>
+          <div className={`absolute inset-0 bg-black pointer-events-none z-0 transition-opacity duration-500 ${status === 'loading' ? 'opacity-100 animate-liquid' : 'opacity-0'}`} />
           <input
             type="email"
             name="email"
             required
-            disabled={status === 'loading'}
+            autoComplete="email"
+            pattern="[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}"
+            title="Please enter a valid email address with a domain (e.g., .com)"
+            disabled={status === 'loading' || status === 'success'}
             placeholder={status === 'loading' ? "Sending..." : "meow@sodysodas.com"}
-            className="w-full h-[56px] bg-white border-none rounded-full px-8 py-4 text-black placeholder-black/30 font-secondary-regular text-[16px] md:text-[16px] tracking-normal text-left focus:outline-none focus:ring-2 focus:ring-black/10 transition-all disabled:opacity-50"
+            className={`relative z-10 w-full h-[56px] border-none bg-transparent rounded-full px-8 py-4 font-secondary-regular text-[16px] md:text-[16px] tracking-normal text-left focus:outline-none focus:ring-2 transition-colors duration-500 ${status === 'success' ? 'text-[#e5ef19] placeholder-[#e5ef19]/50 opacity-100' :
+              status === 'loading' ? 'text-white placeholder-white opacity-100' :
+                'text-black placeholder-black/30 focus:ring-black/10 disabled:opacity-100'
+              }`}
           />
           <button
             type="submit"
-            disabled={status === 'loading'}
-            className="absolute right-[6px] top-1/2 -translate-y-1/2 bg-black cursor-pointer group/arrow flex items-center justify-center w-[44px] h-[44px] rounded-full shrink-0 border-none disabled:bg-neutral-600 z-10"
+            aria-label="Submit newsletter form"
+            disabled={status === 'loading' || status === 'success'}
+            className={`absolute right-[6px] top-1/2 -translate-y-1/2 cursor-pointer group/arrow flex items-center justify-center w-[44px] h-[44px] rounded-full shrink-0 border-none z-10 transition-colors duration-500 ${status === 'success' ? 'bg-[#e5ef19] text-black opacity-100' : status === 'loading' ? 'bg-transparent text-white opacity-100' : 'bg-black disabled:bg-neutral-600'}`}
           >
             {status === 'loading' ? (
-              <span className="text-white text-[12px]">...</span>
+              <span className="text-inherit text-[12px]">...</span>
+            ) : status === 'success' ? (
+              <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M20 6L9 17l-5-5" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
             ) : (
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className="transition-transform duration-150 group-hover/arrow:translate-x-[2px]">
+              <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className="transition-transform duration-150 group-hover/arrow:translate-x-[2px]">
                 <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="white" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
             )}
@@ -224,29 +231,75 @@ function HeroNewsletter() {
   );
 }
 
-function NavBar() {
+const NavInvertedContext = React.createContext(false);
+
+function NavInvertedProvider({ children }: { children: React.ReactNode }) {
+  const [inverted, setInverted] = React.useState(false);
+
+  React.useEffect(() => {
+    const darkSelectors = '[data-nav-dark]';
+    const targets = document.querySelectorAll(darkSelectors);
+    if (targets.length === 0) return;
+
+    const activeSet = new Set<Element>();
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            activeSet.add(entry.target);
+          } else {
+            activeSet.delete(entry.target);
+          }
+        });
+        setInverted(activeSet.size > 0);
+      },
+      {
+        rootMargin: '0px 0px -95% 0px',
+        threshold: 0,
+      }
+    );
+
+    targets.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <div className="content-stretch flex items-center justify-between relative shrink-0 w-full" data-name="nav-bar">
+    <NavInvertedContext.Provider value={inverted}>
+      {children}
+    </NavInvertedContext.Provider>
+  );
+}
+
+function useNavInverted() {
+  return React.useContext(NavInvertedContext);
+}
+
+function NavBar() {
+  const inverted = useNavInverted();
+
+  return (
+    <div className="content-stretch flex items-center justify-between relative shrink-0 w-full pointer-events-auto" data-name="nav-bar">
       <NavBarItemsWrap />
-      <MainButton />
+      <MainButton inverted={inverted} />
     </div>
   );
 }
 
-function Group4({ logoWidth, windowWidth, isHovered, setIsHovered }: { logoWidth?: any, windowWidth?: number, isHovered?: boolean, setIsHovered?: (v: boolean) => void }) {
+function Group4() {
+  const inverted = useNavInverted();
   return (
     <div className="h-auto aspect-[1322.75/351] relative shrink-0 w-full max-w-none">
       <svg className="absolute block size-full" fill="none" viewBox="0 0 1322.75 351" preserveAspectRatio="xMidYMax meet">
-        <g id="Group 57">
-          <path d={svgPaths.p2b1c5a00} fill="var(--fill-0, black)" id="Vector" />
-          <path d={svgPaths.p30671800} fill="var(--fill-0, black)" id="Vector_2" />
+        <g id="Group 57" className="transition-[fill] duration-300" fill={inverted ? 'white' : 'black'}>
+          <path d={svgPaths.p2b1c5a00} id="Vector" />
+          <path d={svgPaths.p30671800} id="Vector_2" />
           <path
             d={svgPaths.p7febf80}
-            fill="var(--fill-0, black)"
             id="Vector_29"
             className="pointer-events-auto cursor-default"
           />
-          <path d={svgPaths.p2468b000} fill="var(--fill-0, black)" id="Vector_30" />
+          <path d={svgPaths.p2468b000} id="Vector_30" />
         </g>
       </svg>
     </div>
@@ -255,17 +308,25 @@ function Group4({ logoWidth, windowWidth, isHovered, setIsHovered }: { logoWidth
 
 function AboveFoldSection() {
   const { scrollY } = useScroll();
-  const dummyMotionValue = useMotionValue(0);
-  const [windowSize, setWindowSize] = React.useState({ h: 800, w: 1200 });
-  const [isHovered, setIsHovered] = React.useState(false);
+  const [windowSize, setWindowSize] = React.useState(() => ({
+    h: typeof window !== 'undefined' ? window.innerHeight : 800,
+    w: typeof window !== 'undefined' ? window.innerWidth : 1200
+  }));
 
   React.useEffect(() => {
+    let timeoutId: number;
     const handleResize = () => {
-      setWindowSize({ h: window.innerHeight, w: window.innerWidth });
+      clearTimeout(timeoutId);
+      timeoutId = window.setTimeout(() => {
+        setWindowSize({ h: window.innerHeight, w: window.innerWidth });
+      }, 100);
     };
-    handleResize();
+
     window.addEventListener("resize", handleResize);
-    return () => window.removeEventListener("resize", handleResize);
+    return () => {
+      window.removeEventListener("resize", handleResize);
+      clearTimeout(timeoutId);
+    };
   }, []);
 
   const logoHeight = (351 / 1322) * (windowSize.w * 0.9);
@@ -304,12 +365,11 @@ function AboveFoldSection() {
   const isMobile = windowSize.w < 768;
   const logoWidth = isMobile ? (windowSize.w * 0.7) : logoWidthTranslate;
   const logoTop = isMobile ? "50%" : top;
-  const logoTranslateY = isMobile ? "-50%" : "0%";
 
   return (
-    <div className="bg-[#e5ef19] relative shrink-0 w-full h-svh md:h-screen flex flex-col items-center justify-center md:justify-start pt-0 md:pt-[15vh]" data-name="above-fold-section">
+    <div className="bg-[#e5ef19] relative shrink-0 w-full h-svh md:h-screen flex flex-col items-center justify-center md:justify-start pt-0 md:pt-[10vh]" data-name="above-fold-section">
       {/* Background/Navbar wrapper */}
-      <div className="fixed top-0 left-0 w-full p-6 md:p-8 lg:px-[60px] lg:py-[15px] z-[9999]">
+      <div className="fixed top-0 left-0 w-full p-6 md:p-8 lg:px-[60px] lg:py-[15px] z-[9999] pointer-events-none">
         <NavBar />
       </div>
 
@@ -333,7 +393,7 @@ function AboveFoldSection() {
         className="flex justify-center pointer-events-none"
       >
         <div className="w-full h-full flex items-center justify-center">
-          <Group4 logoWidth={isMobile ? dummyMotionValue : logoWidth} windowWidth={windowSize.w} isHovered={isHovered} setIsHovered={setIsHovered} />
+          <Group4 />
         </div>
       </motion.div>
     </div>
@@ -385,7 +445,7 @@ function ScrollingBar() {
           <div className="flex items-center">
             <p className="font-primary text-[32px] md:text-[48px] text-white uppercase px-5 -mt-1 md:-mt-2 leading-none">FUNCTIONAL SODA FOR CLARITY & CALM ENERGY</p>
             <div className="flex items-center justify-center">
-              <img src={imgImage200} alt="" className="w-[60px] md:w-[90px] flex-shrink-0" />
+              <img src={imgImage200} alt="" width={90} height={90} aria-hidden="true" className="w-[60px] md:w-[90px] flex-shrink-0" />
             </div>
           </div>
         </ParallaxText>
@@ -467,7 +527,94 @@ function Button() {
       className="bg-black content-stretch flex items-center justify-center px-8 md:px-[32px] py-3 md:py-[16px] relative rounded-[100px] shrink-0 z-50 cursor-pointer group"
       data-name="button-1"
     >
-      <p className="font-primary leading-none not-italic relative shrink-0 text-[14px] md:text-[16px] text-center text-white tracking-[-0.2px] uppercase transition-transform duration-150 group-hover:scale-95">explore flavors</p>
+      <p className="font-primary leading-none not-italic relative shrink-0 text-[16px] text-center text-white tracking-[-0.2px] uppercase transition-transform duration-150 group-hover:scale-95">explore flavors</p>
+    </div>
+  );
+}
+
+
+function TimerTooltip() {
+  const [open, setOpen] = useState(false);
+
+  return (
+    <div
+      className="relative flex items-center translate-y-[3px] md:translate-y-[3px]"
+      onMouseEnter={() => setOpen(true)}
+      onMouseLeave={() => setOpen(false)}
+    >
+      <button
+        onClick={() => setOpen((v) => !v)}
+        className="w-[20px] h-[20px] md:w-[24px] md:h-[24px] rounded-full border-[1.5px] border-black/30 flex items-center justify-center cursor-pointer hover:border-black/60 transition-colors"
+        aria-label="What is this counter?"
+      >
+        <span className="font-secondary-medium text-[11px] md:text-[13px] text-black/40 leading-none select-none">?</span>
+      </button>
+
+      {open && (
+        <>
+          {/* Mobile: above the icon */}
+          <div className="md:hidden absolute left-0 bottom-full mb-2 w-[220px] bg-white rounded-[8px] px-3 py-2.5 shadow-lg z-50 pointer-events-none">
+            <p className="font-secondary-regular text-[12px] leading-[1.5] text-black/80">
+              A reverse countdown? Yes. We're counting how long it takes us to launch the store. Shame we don't get paid by the hour.
+            </p>
+            <div className="absolute left-[8px] -bottom-[5px] w-[10px] h-[10px] bg-white rotate-45" />
+          </div>
+          {/* Desktop: to the left of the icon */}
+          <div className="hidden md:block absolute right-full mr-2 top-1/2 -translate-y-1/2 w-[220px] bg-white rounded-[8px] px-3 py-2.5 shadow-lg z-50 pointer-events-none">
+            <p className="font-secondary-regular text-[12px] leading-[1.5] text-black/80">
+              A reverse countdown? Yes. We're counting how long it takes us to launch the store. Shame we don't get paid by the hour.
+            </p>
+            <div className="absolute top-1/2 -translate-y-1/2 -right-[5px] w-[10px] h-[10px] bg-white rotate-45" />
+          </div>
+        </>
+      )}
+    </div>
+  );
+}
+
+function CountUpTimer() {
+  const startDate = new Date("2026-03-12T09:00:00+02:00").getTime();
+  const [timePassed, setTimePassed] = React.useState({ days: 0, hours: 0, minutes: 0, seconds: 0 });
+
+  React.useEffect(() => {
+    const updateTime = () => {
+      const now = new Date().getTime();
+      const difference = now - startDate;
+
+      if (difference > 0) {
+        setTimePassed({
+          days: Math.floor(difference / (1000 * 60 * 60 * 24)),
+          hours: Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)),
+          minutes: Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60)),
+          seconds: Math.floor((difference % (1000 * 60)) / 1000),
+        });
+      } else {
+        setTimePassed({ days: 0, hours: 0, minutes: 0, seconds: 0 });
+      }
+    };
+
+    updateTime();
+    const interval = setInterval(updateTime, 1000);
+    return () => clearInterval(interval);
+  }, []);
+
+  return (
+    <div className="flex flex-col items-center justify-center relative w-full">
+      <div className="relative flex items-center gap-2">
+        <TimerTooltip />
+        <div className="justify-center font-primary text-[36px] md:text-[40px] text-black tracking-[1px] leading-none flex items-center whitespace-nowrap">
+          {(() => {
+            const timeStr = `${String(timePassed.days).padStart(2, '0')}:${String(timePassed.hours).padStart(2, '0')}:${String(timePassed.minutes).padStart(2, '0')}:${String(timePassed.seconds).padStart(2, '0')}`;
+            return timeStr.split('').map((char, index) => (
+              <span key={index} className={char === ':' ? 'text-center w-[10px] md:w-[12px]' : 'inline-block text-center w-[20px] md:w-[23px]'}>
+                {char}
+              </span>
+            ));
+          })()}
+        </div>
+        {/* Invisible counterbalance so timer stays visually centered */}
+        <div className="w-[20px] md:w-[24px]" aria-hidden="true" />
+      </div>
     </div>
   );
 }
@@ -779,10 +926,10 @@ import iconRealFruits from "../assets/icons/icon-fibre.svg";
 function BenefitItem({ label, value, icon }: { label: string; value: string; icon: string }) {
   return (
     <div className="content-stretch flex flex-col h-auto items-center not-italic relative shrink-0 text-center text-black uppercase w-fit gap-2">
-      <img src={icon} alt={label} className="w-[40px] h-[40px] md:w-[60px] md:h-[60px] object-contain" />
+      <img src={icon} alt={label} width={60} height={60} className="w-[48px] h-[48px] md:w-[60px] md:h-[60px] object-contain" />
       <div className="flex flex-col items-center gap-0">
-        <p className="font-secondary-medium leading-[normal] relative shrink-0 text-[8px] md:text-[clamp(10px,1.1vw,13px)] tracking-[-0.3444px]">{label}</p>
-        <p className="font-primary leading-[0.84] relative shrink-0 text-[18px] md:text-[30px]">{value}</p>
+        <p className="font-secondary-medium leading-[normal] relative shrink-0 text-[10px] md:text-[clamp(10px,1.1vw,13px)] tracking-[-0.3444px]">{label}</p>
+        <p className="font-primary leading-[0.84] relative shrink-0 text-[22px] md:text-[30px]">{value}</p>
       </div>
     </div>
   );
@@ -790,13 +937,28 @@ function BenefitItem({ label, value, icon }: { label: string; value: string; ico
 
 function BenefitsTable() {
   return (
-    <div className="bg-transparent content-stretch flex gap-4 md:gap-[clamp(30px,4.5vw,60px)] items-center px-6 md:px-[clamp(30px,4vw,60px)] py-[10px] md:py-[clamp(8px,1vw,16px)] relative flex-wrap md:flex-nowrap justify-center w-full max-w-full md:w-auto md:max-w-none mx-auto" data-name="benefits-table">
-      <BenefitItem label="PLANT CAFFEINE" value="100MG" icon={iconNaturalCaffeine} />
-      <BenefitItem label="LION'S MANE" value="500MG" icon={iconNoootropics} />
-      <BenefitItem label="L-THEANINE" value="100MG" icon={iconLTheanine} />
-      <BenefitItem label="C, E, B COMPLEX" value="VITAMINS" icon={iconFortifiedNutrition} />
-      <BenefitItem label="SOURCE OF" value="FIBRE" icon={iconRealFruits} />
-    </div>
+    <>
+      {/* Desktop: single row */}
+      <div className="hidden md:flex bg-transparent gap-[clamp(30px,4.5vw,60px)] items-center px-[clamp(30px,4vw,60px)] py-[clamp(8px,1vw,16px)] relative justify-center" data-name="benefits-table">
+        <BenefitItem label="PLANT CAFFEINE" value="100MG" icon={iconNaturalCaffeine} />
+        <BenefitItem label="LION'S MANE" value="500MG" icon={iconNoootropics} />
+        <BenefitItem label="L-THEANINE" value="100MG" icon={iconLTheanine} />
+        <BenefitItem label="C, E, B COMPLEX" value="VITAMINS" icon={iconFortifiedNutrition} />
+        <BenefitItem label="SOURCE OF" value="FIBRE" icon={iconRealFruits} />
+      </div>
+      {/* Mobile: 2 on top, 3 on bottom */}
+      <div className="flex md:hidden flex-col items-center gap-6 px-6 py-[10px]" data-name="benefits-table-mobile">
+        <div className="flex justify-center gap-8">
+          <BenefitItem label="PLANT CAFFEINE" value="100MG" icon={iconNaturalCaffeine} />
+          <BenefitItem label="LION'S MANE" value="500MG" icon={iconNoootropics} />
+        </div>
+        <div className="flex justify-center gap-8">
+          <BenefitItem label="L-THEANINE" value="100MG" icon={iconLTheanine} />
+          <BenefitItem label="C, E, B COMPLEX" value="VITAMINS" icon={iconFortifiedNutrition} />
+          <BenefitItem label="SOURCE OF" value="FIBRE" icon={iconRealFruits} />
+        </div>
+      </div>
+    </>
   );
 }
 
@@ -814,7 +976,7 @@ function ContentWrap() {
         </div>
       </FadeInView>
       <FadeInView className="flex h-auto items-center justify-center relative shrink-0 w-full">
-        <div className="rotate-[0.3deg] scale-90 md:scale-100">
+        <div className="rotate-[0.3deg] md:scale-100">
           <BenefitsTable />
         </div>
       </FadeInView>
@@ -863,7 +1025,7 @@ function ImageWrap() {
 function BenefitsImageWrap({ icon }: { icon: string }) {
   return (
     <div className="flex flex-col items-center justify-center relative shrink-0 w-[clamp(100px,12.5vw,160px)] h-[clamp(100px,12.5vw,160px)]" data-name="benefits-image-wrap">
-      <img src={icon} alt="" className="w-full h-full object-contain" />
+      <img src={icon} alt="" width={40} height={40} aria-hidden="true" className="w-full h-full object-contain" />
     </div>
   );
 }
@@ -1324,7 +1486,7 @@ function CanFlavoursWrap() {
 
 function Button2() {
   const handleClick = () => {
-    window.open('https://www.youtube.com/watch?v=dQw4w9WgXcQ', '_blank', 'noopener,noreferrer');
+    window.location.href = 'https://www.instagram.com/findsody';
   };
 
   return (
@@ -1333,7 +1495,7 @@ function Button2() {
       className="bg-white cursor-pointer group content-stretch flex items-center justify-center px-8 md:px-[32px] py-3 md:py-[16px] relative rounded-[100px] mt-6 z-[1] shrink-0"
       data-name="button-2"
     >
-      <p className="font-primary leading-none not-italic relative shrink-0 text-[14px] md:text-[16px] text-center text-black tracking-[-0.2px] uppercase transition-transform duration-150 group-hover:scale-95">WATCH THE STORY</p>
+      <p className="font-primary leading-none not-italic relative shrink-0 text-[16px] text-center text-black tracking-[-0.2px] uppercase transition-transform duration-150 group-hover:scale-95">WATCH THE STORY</p>
     </div>
   );
 }
@@ -1342,7 +1504,7 @@ function ContentWrap1() {
   return (
     <div className="content-stretch flex flex-col gap-[20px] md:gap-[30px] items-center px-6 md:px-0 pt-0 md:pt-0 relative shrink-0 w-full md:max-w-[65%]" data-name="content-wrap">
       <FadeInView>
-        <h2 className="font-primary leading-[0.9] min-w-full not-italic relative shrink-0 text-[48px] md:text-[80px] lg:text-[100px] text-white text-center tracking-[-0.02em] uppercase w-full whitespace-pre-wrap">HAVE YOU SEEN SODY?</h2>
+        <h2 className="font-primary leading-[0.9] min-w-full not-italic relative shrink-0 text-[48px] md:text-[80px] lg:text-[100px] text-white text-center tracking-[-0.02em] uppercase w-full whitespace-pre-wrap">SEEN SODY?</h2>
       </FadeInView>
       <FadeInView className="flex h-auto items-center justify-center relative shrink-0 w-full max-w-[600px]">
         <div className="rotate-[0.43deg] w-full">
@@ -1356,7 +1518,7 @@ function ContentWrap1() {
   );
 }
 
-function InstagramVideoWrap({ url, username }: { url: string, username: string }) {
+function InstagramVideoWrap({ url, username, link }: { url: string, username: string, link?: string }) {
   const isVideo = url.toLowerCase().endsWith('.mp4') || url.toLowerCase().endsWith('.webm');
   const { ref, inView } = useInView({
     threshold: 0.1,
@@ -1400,18 +1562,30 @@ function InstagramVideoWrap({ url, username }: { url: string, username: string }
         <div className="absolute bg-gradient-to-t from-[rgba(0,0,0,0.6)] via-transparent to-transparent inset-[4px] md:inset-[6px] rounded-[10px]" />
       </div>
       <div aria-hidden="true" className="absolute border-[4px] md:border-[6px] border-solid border-black inset-0 pointer-events-none rounded-card z-10" />
-      <p className="font-primary leading-[0.93] not-italic relative shrink-0 text-[18px] md:text-[32px] text-center text-white tracking-[-0.64px] uppercase z-20 mb-1 md:mb-2 ml-1 md:ml-2">{username}</p>
+      <a
+        href={link}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="flex items-center gap-1.5 md:gap-2 relative z-20 mb-1 md:mb-2 ml-1 md:ml-2 no-underline"
+      >
+        <svg viewBox="0 0 24 24" fill="none" className="w-[14px] h-[14px] md:w-[24px] md:h-[24px] shrink-0">
+          <rect x="2" y="2" width="20" height="20" rx="5" stroke="white" strokeWidth="2" />
+          <circle cx="12" cy="12" r="5" stroke="white" strokeWidth="2" />
+          <circle cx="17.5" cy="6.5" r="1.5" fill="white" />
+        </svg>
+        <span className="font-primary leading-[0.93] not-italic shrink-0 text-[14px] md:text-[24px] text-white tracking-[-0.64px] uppercase">{username}</span>
+      </a>
     </div>
   );
 }
 
 function ScrollingInstagramVideos() {
   const videoData = useMemo(() => [
-    { url: "/instagram/08. TUNNEL V4.webm", user: "@SODY_OFFICIAL" },
-    { url: "/instagram/09. CAT_HIDE_SEEK_V2.webm", user: "@SODY_LIFE" },
-    { url: "/instagram/13. CAT REFLECTION.webm", user: "JUSTS__MUSIC" },
-    { url: "/instagram/MrBalins_Instagram.jpg", user: "@MRBALINS" },
-    { url: "/instagram/08. TUNNEL V4.webm", user: "@SODY_WORLD" },
+    { url: "/instagram/06. CAFE LUNCH_1.webm", user: "ingus_r", link: "https://www.instagram.com/reel/DVTOMBsDSgE/" },
+    { url: "/instagram/07. CAT GANG v2_1.webm", user: "kiwie", link: "https://www.instagram.com/reel/DVV69rBjKjr/" },
+    { url: "/instagram/08. TUNNEL V4_1.webm", user: "lindasamsonova", link: "https://www.instagram.com/reel/DVQJO7vjIJp/" },
+    { url: "/instagram/11. CAT IN MARKET v2_1.webm", user: "divradzis", link: "https://www.instagram.com/reel/DVQduovjRRERVyyhMiBg6Ydb5F7DOQNi0Z9XOc0/" },
+    { url: "/instagram/13. CAT REFLECTION_1.webm", user: "justs__music", link: "https://www.instagram.com/reel/DVLg9YdjCoi/" },
   ], []);
 
   const items = useMemo(() => [
@@ -1435,12 +1609,12 @@ function ScrollingInstagramVideos() {
               key={index}
               className={`${item.width} ${item.height} ${item.rotation} shrink-0 mx-0 md:mx-[-5px] transition-transform hover:scale-105 hover:z-30 duration-300 relative transform-gpu will-change-transform`}
             >
-              <InstagramVideoWrap url={item.video.url} username={item.video.user} />
+              <InstagramVideoWrap url={item.video.url} username={item.video.user} link={item.video.link} />
               {item.hasCat && (
                 <div className="absolute flex h-[46px] md:h-[100.309px] items-center justify-center left-[13px] md:left-[29.1px] top-[-40px] md:top-[-78.48px] w-[160px] md:w-[349.273px] z-40 pointer-events-none scale-[0.7] origin-bottom-left" style={{ "--transform-inner-width": "1185", "--transform-inner-height": "21" } as React.CSSProperties}>
                   <div className="flex-none rotate-[1.76deg]">
                     <div className="h-[41px] md:h-[89.686px] relative w-[158px] md:w-[346.678px]" data-name="decorative-cat-element">
-                      <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgDecorativeCatElement} />
+                      <img alt="" aria-hidden="true" width={100} height={100} className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgDecorativeCatElement} />
                     </div>
                   </div>
                 </div>
@@ -1454,12 +1628,12 @@ function ScrollingInstagramVideos() {
               key={`dup-${index}`}
               className={`${item.width} ${item.height} ${item.rotation} shrink-0 mx-0 md:mx-[-5px] transition-transform hover:scale-105 hover:z-30 duration-300 relative transform-gpu will-change-transform`}
             >
-              <InstagramVideoWrap url={item.video.url} username={item.video.user} />
+              <InstagramVideoWrap url={item.video.url} username={item.video.user} link={item.video.link} />
               {item.hasCat && (
                 <div className="absolute flex h-[46px] md:h-[100.309px] items-center justify-center left-[13px] md:left-[29.1px] top-[-40px] md:top-[-78.48px] w-[160px] md:w-[349.273px] z-40 pointer-events-none scale-[0.7] origin-bottom-left" style={{ "--transform-inner-width": "1185", "--transform-inner-height": "21" } as React.CSSProperties}>
                   <div className="flex-none rotate-[1.76deg]">
                     <div className="h-[41px] md:h-[89.686px] relative w-[158px] md:w-[346.678px]" data-name="decorative-cat-element">
-                      <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgDecorativeCatElement} />
+                      <img alt="" aria-hidden="true" width={100} height={100} className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgDecorativeCatElement} />
                     </div>
                   </div>
                 </div>
@@ -1484,7 +1658,7 @@ function CurveOverlayBlack() {
 
 function Section2() {
   return (
-    <div className="bg-black content-stretch flex flex-col gap-8 md:gap-[10px] items-center pt-[50px] md:pt-[60px] pb-[80px] md:pb-[100px] mt-[40px] md:mt-[60px] relative shrink-0 w-full" data-name="section-3">
+    <div className="bg-black content-stretch flex flex-col gap-8 md:gap-[10px] items-center pt-[50px] md:pt-[60px] pb-[80px] md:pb-[100px] mt-[40px] md:mt-[60px] relative shrink-0 w-full" data-name="section-3" data-nav-dark>
       <CurveOverlayBlack />
       <ContentWrap1 />
       <ScrollingInstagramVideos />
@@ -1581,45 +1755,55 @@ function NewsletterSignupContent() {
   return (
     <div className="content-stretch flex flex-col gap-4 items-center justify-center relative shrink-0 w-full max-w-[1000px]" data-name="newsletter-signup-content">
       <Frame5 />
-      {status === 'success' ? (
-        <div className="bg-brand-yellow-light rounded-full px-12 py-6 animate-in fade-in zoom-in duration-500">
-          {/* <p className="font-primary text-[24px] text-brand-green-text uppercase tracking-tight">YOU'RE IN THE CREW!</p> */}
+      <form
+        onSubmit={handleSubmit}
+        action="https://script.google.com/macros/s/AKfycbwqVpVEtYb8X7-PxVWWKnnJot_XrBkevxwnuqp1rKvzDMPZ7029kvM2wz7XnE2pNoieoQ/exec"
+        method="POST"
+        className="flex flex-col items-center gap-4 w-full justify-center max-w-[600px]"
+      >
+        <div className={`relative w-full max-w-[400px] overflow-hidden rounded-full transition-colors duration-500 ease-out ${status === 'success' ? 'bg-black' : 'bg-white'}`}>
+          <div
+            className="absolute left-0 top-0 bottom-0 bg-black pointer-events-none z-0"
+            style={{
+              width: status === 'idle' || status === 'error' ? '0%' : status === 'loading' ? '85%' : '100%',
+              transition: status === 'loading' ? 'width 3.5s cubic-bezier(0.2, 0.8, 0.4, 1)' : status === 'success' ? 'width 0.4s ease-in-out' : 'none'
+            }}
+          />
+          <input
+            type="email"
+            name="email"
+            required
+            pattern="[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}"
+            title="Please enter a valid email address with a domain (e.g., .com)"
+            disabled={status === 'loading' || status === 'success'}
+            placeholder={status === 'loading' ? "Sending..." : "meow@sodysodas.com"}
+            className={`relative z-10 w-full h-[56px] border-none bg-transparent rounded-full px-8 py-4 font-secondary-regular text-[16px] md:text-[16px] tracking-normal text-left focus:outline-none focus:ring-2 transition-all duration-500 ${status === 'success' ? 'text-[#e5ef19] placeholder-[#e5ef19]/50 opacity-100' :
+              status === 'loading' ? 'text-white placeholder-white opacity-100 mix-blend-difference' :
+                'text-black placeholder-black/30 focus:ring-black/10 disabled:opacity-100'
+              }`}
+          />
+          <button
+            type="submit"
+            disabled={status === 'loading' || status === 'success'}
+            className={`absolute right-[6px] top-1/2 -translate-y-1/2 cursor-pointer group/arrow flex items-center justify-center w-[44px] h-[44px] rounded-full shrink-0 border-none z-10 transition-all duration-500 ${status === 'success' ? 'bg-[#e5ef19] text-black opacity-100' : status === 'loading' ? 'bg-transparent text-white mix-blend-difference opacity-100' : 'bg-black disabled:bg-neutral-600'}`}
+          >
+            {status === 'loading' ? (
+              <span className="text-inherit text-[12px]">...</span>
+            ) : status === 'success' ? (
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M20 6L9 17l-5-5" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            ) : (
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className="transition-transform duration-150 group-hover/arrow:translate-x-[2px]">
+                <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="white" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            )}
+          </button>
         </div>
-      ) : (
-        <form
-          onSubmit={handleSubmit}
-          action="https://script.google.com/macros/s/AKfycbwqVpVEtYb8X7-PxVWWKnnJot_XrBkevxwnuqp1rKvzDMPZ7029kvM2wz7XnE2pNoieoQ/exec"
-          method="POST"
-          className="flex flex-col items-center gap-4 w-full justify-center max-w-[600px]"
-        >
-          <div className="relative w-full max-w-[400px]">
-            <input
-              type="email"
-              name="email"
-              required
-              disabled={status === 'loading'}
-              placeholder={status === 'loading' ? "Sending..." : "meow@sodysodas.com"}
-              className="w-full h-[56px] bg-white border-none rounded-full px-8 py-4 text-black placeholder-black/30 font-secondary-regular text-[16px] md:text-[16px] tracking-normal text-left focus:outline-none focus:ring-2 focus:ring-black/10 transition-all disabled:opacity-50"
-            />
-            <button
-              type="submit"
-              disabled={status === 'loading'}
-              className="absolute right-[6px] top-1/2 -translate-y-1/2 bg-black cursor-pointer group/arrow flex items-center justify-center w-[44px] h-[44px] rounded-full shrink-0 border-none disabled:bg-neutral-600 z-10"
-            >
-              {status === 'loading' ? (
-                <span className="text-white text-[12px]">...</span>
-              ) : (
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className="transition-transform duration-150 group-hover/arrow:translate-x-[2px]">
-                  <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="white" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-              )}
-            </button>
-          </div>
-          <p className="font-secondary-regular text-[12px] text-black/40 text-center max-w-[400px]">
-            {/* By submitting this form, you agree to receive future updates about Sody. You can unsubscribe at any time. */}
-          </p>
-        </form>
-      )}
+        <p className="font-secondary-regular text-[12px] text-black/40 text-center max-w-[400px]">
+          {/* By submitting this form, you agree to receive future updates about Sody. You can unsubscribe at any time. */}
+        </p>
+      </form>
     </div>
   );
 }
@@ -1653,7 +1837,7 @@ function ScrollingBar1() {
           <div className="flex items-center">
             <p className="font-primary text-[32px] md:text-[48px] text-black uppercase px-5 -mt-1 md:-mt-2 leading-none">BUILT FOR THE FLOW STATE. WITHOUT THE NOISE</p>
             <div className="flex items-center justify-center">
-              <img src={imgImage200} alt="" className="w-[60px] md:w-[90px] flex-shrink-0" />
+              <img src={imgImage200} alt="" width={90} height={90} aria-hidden="true" className="w-[60px] md:w-[90px] flex-shrink-0" />
             </div>
           </div>
         </ParallaxText>
@@ -1759,42 +1943,13 @@ function FooterWhiteFullWidth() {
         </div>
       </div>
 
-      {/* Big Logo */}
-      <div className="w-full max-w-[1440px] mb-8 md:mb-12">
-        <svg className="w-full h-auto" fill="none" viewBox="0 0 1322.75 351" preserveAspectRatio="xMidYMax meet">
+      {/* Big Logo with peeking cat */}
+      <div className="w-full max-w-[1440px] mb-8 md:mb-12 relative">
+        {/* SODY text on top */}
+        <svg className="w-full h-auto relative z-10" fill="none" viewBox="0 0 1322.75 351" preserveAspectRatio="xMidYMax meet">
           <g id="Group 57">
             <path d={svgPaths.p2b1c5a00} fill="var(--fill-0, black)" />
             <path d={svgPaths.p30671800} fill="var(--fill-0, black)" />
-
-            <g transform="translate(300, -110)">
-              <path d={svgPaths.pfa26cb0} fill="var(--fill-0, white)" />
-              <path d={svgPaths.p327c9a80} fill="var(--fill-0, white)" />
-              <path d={svgPaths.p2cc3d700} fill="var(--fill-0, white)" />
-              <path d={svgPaths.p28193980} fill="var(--fill-0, white)" />
-              <path d={svgPaths.p218b4c80} fill="var(--fill-0, white)" />
-              <path d={svgPaths.p38897500} fill="var(--fill-0, white)" />
-              <path d={svgPaths.p37dab700} fill="var(--fill-0, white)" />
-              <path d={svgPaths.p2161dc00} fill="var(--fill-0, white)" />
-              <path d={svgPaths.p28bb5400} fill="var(--fill-0, black)" />
-              <path d={svgPaths.p29f56df0} fill="var(--fill-0, black)" />
-              <path d={svgPaths.p245c4e72} fill="var(--fill-0, black)" />
-              <path d={svgPaths.p3cd53200} fill="var(--fill-0, black)" />
-              <path d={svgPaths.p2de00f00} fill="var(--fill-0, black)" />
-              <path d={svgPaths.p364d6920} fill="var(--fill-0, black)" />
-              <path d={svgPaths.p34328700} fill="var(--fill-0, black)" />
-              <path d={svgPaths.pba18d80} fill="var(--fill-0, black)" />
-              <path d={svgPaths.p1ae89d00} fill="var(--fill-0, black)" />
-              <path d={svgPaths.pdac4a80} fill="var(--fill-0, black)" />
-              <path d={svgPaths.p3717eb00} fill="var(--fill-0, black)" />
-              <path d={svgPaths.p9e49e80} fill="var(--fill-0, black)" />
-              <path d={svgPaths.p3efe3400} fill="var(--fill-0, black)" />
-              <path d={svgPaths.p3a880c00} fill="var(--fill-0, black)" />
-              <path d={svgPaths.pc5b6c80} fill="var(--fill-0, black)" />
-              <path d={svgPaths.p3d391f00} fill="var(--fill-0, black)" />
-              <path d={svgPaths.p25af3080} fill="var(--fill-0, black)" />
-              <path d={svgPaths.p2333fb80} fill="var(--fill-0, black)" />
-            </g>
-
             <path d={svgPaths.p7febf80} fill="var(--fill-0, black)" />
             <path d={svgPaths.p2468b000} fill="var(--fill-0, black)" />
           </g>
@@ -1803,7 +1958,7 @@ function FooterWhiteFullWidth() {
 
       {/* Bottom Bar */}
       <div className="w-full max-w-[1440px] pt-6 md:pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
-        <p className="font-secondary-medium text-black/50 text-[13px]">© 2026 Sody. All rights reserved. (what does this even mean?)</p>
+        <p className="font-secondary-medium text-black/50 text-[13px] text-center md:text-left">© 2026 Sody. All rights reserved.<br className="md:hidden" /> (what does this even mean?)</p>
         <div className="flex gap-6">
           <a href="#" className="font-secondary-medium text-black/50 hover:text-black hover:underline transition-colors text-[13px]">Privacy Policy</a>
           <a href="#" className="font-secondary-medium text-black/50 hover:text-black hover:underline transition-colors text-[13px]">Terms of Service</a>
@@ -1848,42 +2003,52 @@ function PostFooterTeaser() {
           But it's just enough to get you curious, right?
         </p>
 
-        {status === 'success' ? (
-          <div className="bg-[#e5ef19] rounded-full px-8 py-4 mt-2 animate-in fade-in zoom-in duration-500">
-            <p className="font-primary text-[18px] text-black uppercase tracking-tight m-0">You're in the crew!</p>
+        <form
+          onSubmit={handleSubmit}
+          action="https://script.google.com/macros/s/AKfycbwqVpVEtYb8X7-PxVWWKnnJot_XrBkevxwnuqp1rKvzDMPZ7029kvM2wz7XnE2pNoieoQ/exec"
+          method="POST"
+          className="flex flex-col items-center gap-4 w-full justify-center max-w-[400px] mt-2"
+        >
+          <div className={`relative w-full overflow-hidden rounded-full transition-colors duration-500 ease-out ${status === 'success' ? 'bg-[#e5ef19]' : 'bg-black'}`}>
+            <div
+              className="absolute left-0 top-0 bottom-0 bg-[#e5ef19] pointer-events-none z-0"
+              style={{
+                width: status === 'idle' || status === 'error' ? '0%' : status === 'loading' ? '85%' : '100%',
+                transition: status === 'loading' ? 'width 3.5s cubic-bezier(0.2, 0.8, 0.4, 1)' : status === 'success' ? 'width 0.4s ease-in-out' : 'none'
+              }}
+            />
+            <input
+              type="email"
+              name="email"
+              required
+              pattern="[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}"
+              title="Please enter a valid email address with a domain (e.g., .com)"
+              disabled={status === 'loading' || status === 'success'}
+              placeholder={status === 'loading' ? "Sending..." : "meow@sodysodas.com"}
+              className={`relative z-10 w-full h-[56px] border-none bg-transparent rounded-full px-8 py-4 font-secondary-regular text-[16px] md:text-[16px] tracking-normal text-left focus:outline-none focus:ring-2 transition-all duration-500 ${status === 'success' ? 'text-black placeholder-black/50 opacity-100' :
+                status === 'loading' ? 'text-[#e5ef19] placeholder-[#e5ef19] opacity-100 mix-blend-difference' :
+                  'text-white placeholder-white/40 focus:ring-black/10 disabled:opacity-100'
+                }`}
+            />
+            <button
+              type="submit"
+              disabled={status === 'loading' || status === 'success'}
+              className={`absolute right-[6px] top-1/2 -translate-y-1/2 cursor-pointer group/arrow flex items-center justify-center w-[44px] h-[44px] rounded-full shrink-0 border-none z-10 transition-all duration-500 ${status === 'success' ? 'bg-black text-[#e5ef19] opacity-100' : status === 'loading' ? 'bg-transparent text-[#e5ef19] mix-blend-difference opacity-100' : 'bg-white disabled:bg-neutral-600'}`}
+            >
+              {status === 'loading' ? (
+                <span className="text-inherit text-[12px]">...</span>
+              ) : status === 'success' ? (
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M20 6L9 17l-5-5" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              ) : (
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className="transition-transform duration-150 group-hover/arrow:translate-x-[2px]">
+                  <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="black" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              )}
+            </button>
           </div>
-        ) : (
-          <form
-            onSubmit={handleSubmit}
-            action="https://script.google.com/macros/s/AKfycbwqVpVEtYb8X7-PxVWWKnnJot_XrBkevxwnuqp1rKvzDMPZ7029kvM2wz7XnE2pNoieoQ/exec"
-            method="POST"
-            className="flex flex-col items-center gap-4 w-full justify-center max-w-[400px] mt-2"
-          >
-            <div className="relative w-full">
-              <input
-                type="email"
-                name="email"
-                required
-                disabled={status === 'loading'}
-                placeholder={status === 'loading' ? "Sending..." : "meow@sodysodas.com"}
-                className="w-full h-[56px] bg-[#e5ef19] border-none rounded-full px-8 py-4 text-black placeholder-[#b7c006] font-secondary-regular text-[16px] md:text-[16px] tracking-normal text-left focus:outline-none focus:ring-2 focus:ring-black/10 transition-all disabled:opacity-50"
-              />
-              <button
-                type="submit"
-                disabled={status === 'loading'}
-                className="absolute right-[6px] top-1/2 -translate-y-1/2 bg-black cursor-pointer group/arrow flex items-center justify-center w-[44px] h-[44px] rounded-full shrink-0 border-none disabled:bg-neutral-600 z-10"
-              >
-                {status === 'loading' ? (
-                  <span className="text-white text-[12px]">...</span>
-                ) : (
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className="transition-transform duration-150 group-hover/arrow:translate-x-[2px]">
-                    <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="white" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
-                )}
-              </button>
-            </div>
-          </form>
-        )}
+        </form>
       </div>
     </div>
   );
@@ -1914,17 +2079,18 @@ function MainPageWrap() {
 
 export default function Desktop() {
   return (
-    <div className="bg-white relative w-full overflow-x-hidden min-h-screen" data-name="Desktop - 14">
-      <p className="-translate-x-1/2 absolute font-secondary-regular leading-none left-[27px] not-italic text-[16px] text-center text-white top-[-618px] uppercase w-[56px] whitespace-pre-wrap">SHOP</p>
-      <div className="absolute h-0 left-[1.5px] top-[-594px] w-[51px]">
-        <div className="absolute inset-[-1px_0_0_0]">
-          <svg className="block size-full" fill="none" preserveAspectRatio="none" viewBox="0 0 51 1">
-            <line id="Line 1" stroke="var(--stroke-0, white)" x2="51" y1="0.5" y2="0.5" />
-          </svg>
+    <NavInvertedProvider>
+      <div className="bg-white relative w-full overflow-x-hidden min-h-screen" data-name="Desktop - 14">
+        <p className="-translate-x-1/2 absolute font-secondary-regular leading-none left-[27px] not-italic text-[16px] text-center text-white top-[-618px] uppercase w-[56px] whitespace-pre-wrap">SHOP</p>
+        <div className="absolute h-0 left-[1.5px] top-[-594px] w-[51px]">
+          <div className="absolute inset-[-1px_0_0_0]">
+            <svg className="block size-full" fill="none" preserveAspectRatio="none" viewBox="0 0 51 1">
+              <line id="Line 1" stroke="var(--stroke-0, white)" x2="51" y1="0.5" y2="0.5" />
+            </svg>
+          </div>
         </div>
+        <MainPageWrap />
       </div>
-      <MainPageWrap />
-    </div>
-
+    </NavInvertedProvider>
   );
 }
