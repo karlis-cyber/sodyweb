@@ -1004,15 +1004,23 @@ function CurveOverlay() {
 }
 
 function Section1() {
+  const { ref, inView } = useInView({ triggerOnce: true, rootMargin: '200px 0px' });
+  
   return (
-    <div className="bg-white content-stretch flex flex-col gap-0 h-auto items-center pb-0 pt-[80px] md:pt-[100px] relative shrink-0 w-full" data-name="section-2">
-      <ContentWrap />
-      <div className="mt-0 mb-0 w-full relative z-0">
-        <FlavorPickerSection
-          flavors={MOCK_FLAVORS}
-          className="w-full bg-transparent"
-        />
-      </div>
+    <div ref={ref} className="bg-white content-stretch flex flex-col gap-0 h-auto items-center pb-0 pt-[80px] md:pt-[100px] relative shrink-0 w-full" data-name="section-2">
+      {inView ? (
+        <>
+          <ContentWrap />
+          <div className="mt-0 mb-0 w-full relative z-0">
+            <FlavorPickerSection
+              flavors={MOCK_FLAVORS}
+              className="w-full bg-transparent"
+            />
+          </div>
+        </>
+      ) : (
+        <div className="h-[600px] w-full" />
+      )}
     </div>
   );
 }
@@ -1666,11 +1674,19 @@ function CurveOverlayBlack() {
 }
 
 function Section2() {
+  const { ref, inView } = useInView({ triggerOnce: true, rootMargin: '200px 0px' });
+
   return (
-    <div className="bg-black content-stretch flex flex-col gap-8 md:gap-[10px] items-center pt-[50px] md:pt-[60px] pb-[80px] md:pb-[100px] mt-[40px] md:mt-[60px] relative shrink-0 w-full" data-name="section-3" data-nav-dark>
-      <CurveOverlayBlack />
-      <ContentWrap1 />
-      <ScrollingInstagramVideos />
+    <div ref={ref} className="bg-black content-stretch flex flex-col gap-8 md:gap-[10px] items-center pt-[50px] md:pt-[60px] pb-[80px] md:pb-[100px] mt-[40px] md:mt-[60px] relative shrink-0 w-full" data-name="section-3" data-nav-dark>
+      {inView ? (
+        <>
+          <CurveOverlayBlack />
+          <ContentWrap1 />
+          <ScrollingInstagramVideos />
+        </>
+      ) : (
+        <div className="h-[400px] w-full" />
+      )}
     </div>
   );
 }
