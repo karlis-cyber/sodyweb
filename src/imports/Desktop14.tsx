@@ -328,7 +328,13 @@ function AboveFoldSection() {
     const handleResize = () => {
       clearTimeout(timeoutId);
       timeoutId = window.setTimeout(() => {
-        setWindowSize({ h: window.innerHeight, w: window.innerWidth });
+        setWindowSize(prev => {
+          // Ignore height-only changes on mobile (e.g. browser UI hiding) to prevent layout jumps
+          if (window.innerWidth < 768 && window.innerWidth === prev.w) {
+            return prev;
+          }
+          return { h: window.innerHeight, w: window.innerWidth };
+        });
       }, 100);
     };
 
@@ -2025,7 +2031,7 @@ function PostFooterTeaser() {
           Is this really it?
         </h2>
         <p className="font-secondary-regular leading-[1.4] text-[16px] md:text-[16px] text-black tracking-normal max-w-[460px]">
-          No. We're still working on the website.<br /><br />
+          No. We're still working on the website.<br />
           But it's just enough to get you curious, right?
         </p>
 
@@ -2106,7 +2112,7 @@ function MainPageWrap() {
 export default function Desktop() {
   return (
     <NavInvertedProvider>
-      <div className="bg-white relative w-full overflow-x-hidden min-h-screen" data-name="Desktop - 14">
+      <div className="bg-white relative w-full overflow-x-hidden min-h-[100svh]" data-name="Desktop - 14">
         <p className="-translate-x-1/2 absolute font-secondary-regular leading-none left-[27px] not-italic text-[16px] text-center text-white top-[-618px] uppercase w-[56px] whitespace-pre-wrap">SHOP</p>
         <div className="absolute h-0 left-[1.5px] top-[-594px] w-[51px]">
           <div className="absolute inset-[-1px_0_0_0]">

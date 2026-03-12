@@ -9,7 +9,7 @@ interface LegalLayoutProps {
 
 export default function LegalLayout({ children, title }: LegalLayoutProps) {
   return (
-    <div className="bg-white min-h-screen flex flex-col font-sans">
+    <div className="bg-white min-h-[100svh] flex flex-col font-sans">
       <nav className="w-full h-20 px-6 md:px-10 flex items-center justify-between border-b border-black/5 sticky top-0 bg-white z-50">
         <Link to="/" className="hover:opacity-70 transition-opacity">
           <svg className="h-8 w-auto block" fill="none" viewBox="0 0 1322.75 351" preserveAspectRatio="xMidYMid meet">
