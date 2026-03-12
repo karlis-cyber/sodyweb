@@ -1,0 +1,1 @@
+﻿        <p className="font-secondary-medium text-black/50 text-[13px] text-center md:text-left">Â© 2026 Sody. All rights reserved.<br className="md:hidden" /> (what does this even mean?)</p>

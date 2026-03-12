@@ -6,6 +6,7 @@ import imgSodyStacked from "../assets/SODY_STACKED.svg";
 import imgSodyHead from "../assets/SODY_HEAD.svg";
 
 import { motion, useScroll, useTransform, useVelocity, useAnimationFrame, useSpring, useMotionValue } from "motion/react";
+import { Link } from "react-router-dom";
 import { useInView } from "react-intersection-observer";
 import { CatCursorAnimation } from "../app/components/CatCursorAnimation";
 import { CatCursorFollower } from "../app/components/CatPixelSprite";

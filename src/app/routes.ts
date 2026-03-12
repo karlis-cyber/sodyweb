@@ -9,7 +9,7 @@ export const router = createBrowserRouter([
     Component: Home,
   },
   {
-    path: "/privacy",
+    path: "/policy",
     Component: Privacy,
   },
   {
