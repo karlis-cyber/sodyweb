@@ -79,7 +79,11 @@ function SingleCan({ modelUrl, labelUrl, metallicUrl, roughnessUrl, visible }: S
     return clone;
   }, [scene, textures, metallicUrl, roughnessUrl]);
 
-  return <primitive object={clonedScene} visible={visible} />;
+  return (
+    <group position={[0, -0.065, 0]}>
+      <primitive object={clonedScene} visible={visible} />
+    </group>
+  );
 }
 
 function SodaCanGroup({ flavors, flavorIndex, isChanging }: { flavors: FlavorData[], flavorIndex: number, isChanging: boolean }) {
@@ -216,18 +220,18 @@ function BackgroundCircle({ color }: { color: string }) {
 
 function AnimatedLights() {
   const groupRef = useRef<THREE.Group>(null);
-  const ambientIntensity = 1.4;
+  const ambientIntensity = 1.1;
   const orbitSpeed = 1.2;
   
-  const spotIntensity = 2.0;
+  const spotIntensity = 1.2;
   const spotPos: [number, number, number] = [-20, 10, 10];
   const spotAngle = 0.15;
   const spotPenumbra = 1.0;
   
-  const dirIntensity = 1.5;
+  const dirIntensity = 1.0;
   const dirPos: [number, number, number] = [5, 5, 5];
   
-  const pointIntensity = 3.5;
+  const pointIntensity = 2.0;
   const pointPos: [number, number, number] = [0, 5, 5];
   const pointDistance = 20;
   const pointDecay = 2.0;
@@ -304,7 +308,7 @@ export function FlavorScene({
           <BackgroundCircle color={currentFlavor.color} />
         </Suspense>
 
-        <Environment preset="city" />
+        <Environment files="/textures/potsdamer_platz_1k_bw.hdr" />
       </Canvas>
 
       {/* Mobile Arrows positioned on the circle */}
