@@ -28,7 +28,7 @@ export function Home() {
   }, []);
 
   return (
-    <div className="w-full min-h-[100svh] bg-black overflow-x-hidden">
+    <div className="w-full min-h-[100svh] bg-black overflow-x-clip">
       <Desktop />
     </div>
   );

@@ -3,6 +3,7 @@
 
 import React, { useState, useEffect, useCallback } from "react";
 import { FlavorUI, FlavorDetails, FloatingPills } from "./FlavorUI";
+export { FlavorDetails } from "./FlavorUI";
 import { FlavorScene } from "./FlavorScene";
 
 // ... FlavorData type
@@ -27,9 +28,10 @@ interface FlavorPickerProps {
   flavors: FlavorData[];
   className?: string;
   style?: React.CSSProperties;
+  onFlavorChange?: (index: number) => void;
 }
 
-export function FlavorPickerSection({ flavors, className = "bg-dark-100", style }: FlavorPickerProps) {
+export function FlavorPickerSection({ flavors, className = "bg-dark-100", style, onFlavorChange }: FlavorPickerProps) {
   const [currentFlavor, setCurrentFlavor] = useState(0);
   const [isChanging, setIsChanging] = useState(false);
   const flavorCount = flavors.length > 0 ? flavors.length : 1;
@@ -38,12 +40,13 @@ export function FlavorPickerSection({ flavors, className = "bg-dark-100", style 
     if (isChanging) return;
     setIsChanging(true);
     setCurrentFlavor(newIndex);
+    onFlavorChange?.(newIndex);
 
     // Duration matches the quick spin animation
     setTimeout(() => {
       setIsChanging(false);
     }, 800);
-  }, [isChanging]);
+  }, [isChanging, onFlavorChange]);
 
   const nextFlavor = useCallback(() => {
     triggerTransition((currentFlavor + 1) % flavorCount);

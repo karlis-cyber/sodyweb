@@ -5,19 +5,20 @@ import imgCatSpriteSheet from "../assets/cat-sprite-sheet.png";
 import imgSodyStacked from "../assets/SODY_STACKED.svg";
 import imgSodyHead from "../assets/SODY_HEAD.svg";
 
-import { motion, useScroll, useTransform, useVelocity, useAnimationFrame, useSpring, useMotionValue } from "motion/react";
+import { motion, useScroll, useTransform, useVelocity, useAnimationFrame, useSpring, useMotionValue, useMotionValueEvent } from "motion/react";
 import { Link } from "react-router-dom";
 import { trackEvent } from "../app/analytics";
 import { useInView } from "react-intersection-observer";
 import { CatCursorAnimation } from "../app/components/CatCursorAnimation";
 import { CatCursorFollower } from "../app/components/CatPixelSprite";
-import { FlavorPickerSection } from "../app/components/FlavorPicker";
+import { FlavorDetails } from "../app/components/FlavorPicker";
+import { FlavorScene } from "../app/components/FlavorPicker/FlavorScene";
 import InstagramIcon from "@mui/icons-material/Instagram";
 import FacebookIcon from "@mui/icons-material/Facebook";
 import LinkedInIcon from "@mui/icons-material/LinkedIn";
 import EmailIcon from "@mui/icons-material/Email";
 import PhoneIcon from "@mui/icons-material/Phone";
-import React, { useRef, useMemo, useState } from "react";
+import React, { useRef, useMemo, useState, useCallback, useEffect } from "react";
 
 const PREMIUM_EASE = [0.21, 0.47, 0.32, 0.98] as const;
 
@@ -1018,22 +1019,203 @@ function CurveOverlay() {
 
 function Section1() {
   const { ref, inView } = useInView({ triggerOnce: true, rootMargin: '200px 0px' });
-  
+
   return (
-    <div ref={ref} className="bg-white content-stretch flex flex-col gap-0 h-auto items-center pb-0 pt-[80px] md:pt-[100px] relative shrink-0 w-full" data-name="section-2">
+    <div ref={ref} className="bg-white content-stretch flex flex-col gap-0 h-auto items-center pb-[60px] md:pb-[80px] pt-[80px] md:pt-[100px] relative shrink-0 w-full" data-name="section-2">
       {inView ? (
-        <>
-          <ContentWrap />
-          <div className="mt-0 mb-0 w-full relative z-0">
-            <FlavorPickerSection
-              flavors={MOCK_FLAVORS}
-              className="w-full bg-transparent"
+        <ContentWrap />
+      ) : (
+        <div className="h-[400px] w-full" />
+      )}
+    </div>
+  );
+}
+
+
+// 400vh outer, 100vh sticky → 300vh of locked scroll.
+// Transition animations finish by progress 0.25 (~100vh).
+// Daily ritual content then stays fully visible for ~200vh before unpinning.
+function FlavorTransitionBlock() {
+  const [currentFlavor, setCurrentFlavor] = useState(0);
+  const [isChanging, setIsChanging] = useState(false);
+  const flavorCount = MOCK_FLAVORS.length;
+
+  const triggerTransition = useCallback((newIndex: number) => {
+    if (isChanging) return;
+    setIsChanging(true);
+    setCurrentFlavor(newIndex);
+    setTimeout(() => setIsChanging(false), 800);
+  }, [isChanging]);
+
+  const nextFlavor = useCallback(() => {
+    triggerTransition((currentFlavor + 1) % flavorCount);
+  }, [currentFlavor, flavorCount, triggerTransition]);
+
+  const prevFlavor = useCallback(() => {
+    triggerTransition((currentFlavor - 1 + flavorCount) % flavorCount);
+  }, [currentFlavor, flavorCount, triggerTransition]);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "ArrowRight") nextFlavor();
+      if (e.key === "ArrowLeft") prevFlavor();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [nextFlavor, prevFlavor]);
+
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: scrollRef,
+    offset: ["start 20%", "end start"],
+  });
+
+  const BG_X = -1.84;
+  const canX       = useTransform(scrollYProgress, [0.05, 0.25], [BG_X, -9.0]);
+  const canRotateZ = useTransform(scrollYProgress, [0.05, 0.25], [0, -Math.PI * 1.5]);
+  const bgScale    = useTransform(scrollYProgress, [0.05, 0.30], [1.0, 3.8]);
+
+  // Staggered slide-in from the right — each column enters one by one, no fade.
+  // Spring config mirrors Lenis duration:1.2 exponential easing — critically damped, no bounce.
+  const slideSpring = { stiffness: 45, damping: 22, mass: 0.5 };
+
+  // Col 3 is symmetric so a plain useTransform suffices.
+  const col3XRaw = useTransform(scrollYProgress, [0.07, 0.17], [110, 0]);
+  const col3XNum = useSpring(col3XRaw, slideSpring);
+
+  // Heading, Col 1, Col 2 all have asymmetric entry/exit — handled in one event listener.
+  const headingXManual = useMotionValue(110);
+  const col1XManual    = useMotionValue(110);
+  const col2XManual    = useMotionValue(110);
+  const lastProgress   = useRef(0);
+
+  useMotionValueEvent(scrollYProgress, "change", (latest: number) => {
+    const down = latest >= lastProgress.current;
+    lastProgress.current = latest;
+
+    // Heading — entry: 0.05→0.15, exit: 0.12→0.02
+    if (down) {
+      headingXManual.set(110 * (1 - Math.max(0, Math.min(1, (latest - 0.05) / 0.10))));
+    } else {
+      headingXManual.set(110 * (1 - Math.max(0, Math.min(1, (latest - 0.02) / 0.10))));
+    }
+
+    // Col 1 — entry: 0.00→0.10, exit: 0.135→0.035
+    if (down) {
+      col1XManual.set(110 * (1 - Math.max(0, Math.min(1, latest / 0.10))));
+    } else {
+      col1XManual.set(110 * (1 - Math.max(0, Math.min(1, (latest - 0.035) / 0.10))));
+    }
+
+    // Col 2 — entry: 0.035→0.135, exit: 0.15→0.05
+    if (down) {
+      col2XManual.set(110 * (1 - Math.max(0, Math.min(1, (latest - 0.035) / 0.10))));
+    } else {
+      col2XManual.set(110 * (1 - Math.max(0, Math.min(1, (latest - 0.05)  / 0.10))));
+    }
+  });
+
+  const headingXNum = useSpring(headingXManual, slideSpring);
+  const col1XNum    = useSpring(col1XManual,    slideSpring);
+  const col2XNum    = useSpring(col2XManual,    slideSpring);
+  const headingX = useTransform(headingXNum, v => `${v}vw`);
+  const col1X    = useTransform(col1XNum,    v => `${v}vw`);
+  const col2X    = useTransform(col2XNum,    v => `${v}vw`);
+  const col3X    = useTransform(col3XNum,    v => `${v}vw`);
+  // Clip-path computed per-frame from actual viewport dimensions so it stays locked to
+  // the Three.js circle regardless of aspect ratio.
+  // Camera: fov=32° (half=16°), z=10. Circle: radius=2.55, center=(BG_X, 0, -1), distance=11.
+  // Vertical radius: 2.55 / (2*tan(16°)*11) * 100vh = 40.4vh (independent of aspect).
+  // Horizontal center: ndc_x = BG_X / 11 / (tan(16°)*aspect), then (ndc_x+1)/2*100%.
+  const clipPath = useTransform(bgScale, v => {
+    const aspect = window.innerWidth / window.innerHeight;
+    const tanHalfH = Math.tan((16 * Math.PI) / 180) * aspect;
+    const cx = ((BG_X / 11 / tanHalfH) + 1) / 2 * 100;
+    return `circle(${40.4 * v}vh at ${cx}% 50%)`;
+  });
+
+  return (
+    <div ref={scrollRef} className="relative w-full" style={{ height: "400vh" }}>
+      <div className="sticky top-0 h-screen w-full overflow-hidden bg-white">
+
+        {/* Full-screen Three.js canvas — z-20 so the expanding circle paints over the FlavorDetails below */}
+        <div className="absolute inset-0 z-20 pointer-events-none">
+          <FlavorScene
+            flavorIndex={currentFlavor}
+            flavors={MOCK_FLAVORS}
+            isChanging={isChanging}
+            onNext={nextFlavor}
+            onPrev={prevFlavor}
+            canX={canX}
+            canRotateZ={canRotateZ}
+            bgScale={bgScale}
+            bgOffsetX={BG_X}
+            fullscreen={true}
+          />
+        </div>
+
+        {/* FlavorDetails panel — stays in place, gets covered by expanding circle */}
+        <div className="absolute right-0 top-0 h-full z-10 flex items-center w-full md:w-[40%] justify-center md:justify-start px-6 md:px-8 lg:px-12 pointer-events-none">
+          <div className="pointer-events-auto">
+            <FlavorDetails
+              flavor={MOCK_FLAVORS[currentFlavor]}
+              onNext={nextFlavor}
+              onPrev={prevFlavor}
             />
           </div>
-        </>
-      ) : (
-        <div className="h-[600px] w-full" />
-      )}
+        </div>
+
+        {/* Clip mask — stays fixed at the circle's screen position, never transforms */}
+        <motion.div
+          className="absolute inset-0 z-30 pointer-events-none overflow-hidden"
+          style={{ clipPath }}
+        >
+          <div className="absolute inset-0 flex flex-col items-center justify-center px-8 pointer-events-none">
+            <motion.h2
+              className="font-primary text-[clamp(28px,4vw,52px)] text-black uppercase leading-none mb-[clamp(32px,5vh,64px)]"
+              style={{ x: headingX }}
+            >
+              Catch Your Flow
+            </motion.h2>
+            <div className="flex flex-row items-start justify-center gap-[clamp(24px,4vw,64px)] w-full max-w-[900px]">
+              {/* Mental Clarity */}
+              <motion.div
+                className="flex flex-col items-center text-center gap-4 flex-1"
+                style={{ x: col1X }}
+              >
+                <img src={iconNoootropics} alt="" aria-hidden="true" className="w-[clamp(64px,8vw,100px)] h-[clamp(64px,8vw,100px)] object-contain" />
+                <h3 className="font-primary text-[clamp(16px,2vw,22px)] text-black uppercase leading-none">Mental Clarity</h3>
+                <p className="font-secondary-regular text-black/60 text-[clamp(13px,1.4vw,15px)] leading-[1.6] max-w-[200px]">
+                  Lion's mane mushroom sharpens focus and keeps your mind dialled in. Think clearer, stay sharper.
+                </p>
+              </motion.div>
+              {/* Calm Energy */}
+              <motion.div
+                className="flex flex-col items-center text-center gap-4 flex-1"
+                style={{ x: col2X }}
+              >
+                <img src={iconNaturalCaffeine} alt="" aria-hidden="true" className="w-[clamp(64px,8vw,100px)] h-[clamp(64px,8vw,100px)] object-contain" />
+                <h3 className="font-primary text-[clamp(16px,2vw,22px)] text-black uppercase leading-none">Calm Energy</h3>
+                <p className="font-secondary-regular text-black/60 text-[clamp(13px,1.4vw,15px)] leading-[1.6] max-w-[200px]">
+                  Natural plant caffeine paired with L-theanine for a smooth, steady lift. No spike, no crash.
+                </p>
+              </motion.div>
+              {/* Body Support */}
+              <motion.div
+                className="flex flex-col items-center text-center gap-4 flex-1"
+                style={{ x: col3X }}
+              >
+                <img src={iconFortifiedNutrition} alt="" aria-hidden="true" className="w-[clamp(64px,8vw,100px)] h-[clamp(64px,8vw,100px)] object-contain" />
+                <h3 className="font-primary text-[clamp(16px,2vw,22px)] text-black uppercase leading-none">Body Support</h3>
+                <p className="font-secondary-regular text-black/60 text-[clamp(13px,1.4vw,15px)] leading-[1.6] max-w-[200px]">
+                  Essential vitamins and fibre to keep your gut and body thriving. Good stuff, inside and out.
+                </p>
+              </motion.div>
+            </div>
+          </div>
+        </motion.div>
+
+      </div>
     </div>
   );
 }
@@ -2102,6 +2284,7 @@ function MainPageWrap() {
         <ScrollingBar />
       </div>
       <Section1 />
+      <FlavorTransitionBlock />
       {/* <BenefitsWrap /> */}
       {/* <Section /> */}
       {/* <div className="mt-[-40px] md:mt-[-60px] relative z-20 w-full">
@@ -2120,7 +2303,7 @@ function MainPageWrap() {
 export default function Desktop() {
   return (
     <NavInvertedProvider>
-      <div className="bg-white relative w-full overflow-x-hidden min-h-[100svh]" data-name="Desktop - 14">
+      <div className="bg-white relative w-full overflow-x-clip min-h-[100svh]" data-name="Desktop - 14">
         <p className="-translate-x-1/2 absolute font-secondary-regular leading-none left-[27px] not-italic text-[16px] text-center text-white top-[-618px] uppercase w-[56px] whitespace-pre-wrap">SHOP</p>
         <div className="absolute h-0 left-[1.5px] top-[-594px] w-[51px]">
           <div className="absolute inset-[-1px_0_0_0]">
