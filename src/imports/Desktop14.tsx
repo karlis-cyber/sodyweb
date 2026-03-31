@@ -162,15 +162,15 @@ function HeroNewsletter() {
     setStatus('loading');
 
     const form = e.currentTarget;
-    const formData = new FormData(form);
-    const url = form.action;
+    const email = (form.elements.namedItem('email') as HTMLInputElement).value;
 
     try {
-      await fetch(url, {
+      const res = await fetch('/api/subscribe', {
         method: 'POST',
-        mode: 'no-cors',
-        body: formData
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email }),
       });
+      if (!res.ok) throw new Error('Failed');
       setStatus('success');
       trackEvent('generate_lead', { method: 'newsletter', location: 'hero' });
     } catch (error) {
@@ -201,8 +201,6 @@ function HeroNewsletter() {
 
       <form
         onSubmit={handleSubmit}
-        action="https://script.google.com/macros/s/AKfycbwqVpVEtYb8X7-PxVWWKnnJot_XrBkevxwnuqp1rKvzDMPZ7029kvM2wz7XnE2pNoieoQ/exec"
-        method="POST"
         className="flex flex-col items-center gap-4 w-full justify-center"
       >
         <div aria-live="polite" className={`relative isolate w-full max-w-[400px] overflow-hidden rounded-full transition-colors duration-500 ease-out ${status === 'success' ? 'bg-black' : 'bg-white'}`}>
@@ -1956,15 +1954,15 @@ function NewsletterSignupContent() {
     setStatus('loading');
 
     const form = e.currentTarget;
-    const formData = new FormData(form);
-    const url = form.action;
+    const email = (form.elements.namedItem('email') as HTMLInputElement).value;
 
     try {
-      await fetch(url, {
+      const res = await fetch('/api/subscribe', {
         method: 'POST',
-        mode: 'no-cors',
-        body: formData
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email }),
       });
+      if (!res.ok) throw new Error('Failed');
       setStatus('success');
       trackEvent('generate_lead', { method: 'newsletter', location: 'middle' });
     } catch (error) {
@@ -1978,8 +1976,6 @@ function NewsletterSignupContent() {
       <Frame5 />
       <form
         onSubmit={handleSubmit}
-        action="https://script.google.com/macros/s/AKfycbwqVpVEtYb8X7-PxVWWKnnJot_XrBkevxwnuqp1rKvzDMPZ7029kvM2wz7XnE2pNoieoQ/exec"
-        method="POST"
         className="flex flex-col items-center gap-4 w-full justify-center max-w-[600px]"
       >
         <div className={`relative w-full max-w-[400px] overflow-hidden rounded-full transition-colors duration-500 ease-out ${status === 'success' ? 'bg-black' : 'bg-white'}`}>
@@ -2197,15 +2193,15 @@ function PostFooterTeaser() {
     setStatus('loading');
 
     const form = e.currentTarget;
-    const formData = new FormData(form);
-    const url = form.action;
+    const email = (form.elements.namedItem('email') as HTMLInputElement).value;
 
     try {
-      await fetch(url, {
+      const res = await fetch('/api/subscribe', {
         method: 'POST',
-        mode: 'no-cors',
-        body: formData
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email }),
       });
+      if (!res.ok) throw new Error('Failed');
       setStatus('success');
       trackEvent('generate_lead', { method: 'newsletter', location: 'bottom' });
     } catch (error) {
@@ -2227,8 +2223,6 @@ function PostFooterTeaser() {
 
         <form
           onSubmit={handleSubmit}
-          action="https://script.google.com/macros/s/AKfycbwqVpVEtYb8X7-PxVWWKnnJot_XrBkevxwnuqp1rKvzDMPZ7029kvM2wz7XnE2pNoieoQ/exec"
-          method="POST"
           className="flex flex-col items-center gap-4 w-full justify-center max-w-[400px] mt-2"
         >
           <div className={`relative w-full overflow-hidden rounded-full transition-colors duration-500 ease-out ${status === 'success' ? 'bg-[#e5ef19]' : 'bg-black'}`}>
